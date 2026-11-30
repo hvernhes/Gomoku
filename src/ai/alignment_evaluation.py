@@ -21,11 +21,11 @@ def _get_cell_state(
         0 <= row < NUMBER_OF_CELLS
         and 0 <= column < NUMBER_OF_CELLS
     ):
-        adjacent_cell = None
+        cell_state = None
     else:
-        adjacent_cell = grid[row][column]
+        cell_state = grid[row][column]
 
-    return adjacent_cell
+    return cell_state
 
 
 def _get_alignment_properties(

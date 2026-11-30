@@ -369,4 +369,25 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: \
  /usr/include/c++/16/stack /usr/include/c++/16/deque \
  /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
  /usr/include/c++/16/bits/stl_stack.h \
+ /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/stl.h \
+ /usr/include/c++/16/list /usr/include/c++/16/bits/stl_list.h \
+ /usr/include/c++/16/bits/list.tcc /usr/include/c++/16/map \
+ /usr/include/c++/16/bits/stl_tree.h /usr/include/c++/16/bits/stl_map.h \
+ /usr/include/c++/16/bits/stl_multimap.h /usr/include/c++/16/set \
+ /usr/include/c++/16/bits/stl_set.h \
+ /usr/include/c++/16/bits/stl_multiset.h /usr/include/c++/16/valarray \
+ /usr/include/c++/16/bits/valarray_array.h \
+ /usr/include/c++/16/bits/valarray_array.tcc \
+ /usr/include/c++/16/bits/valarray_before.h \
+ /usr/include/c++/16/bits/slice_array.h \
+ /usr/include/c++/16/bits/valarray_after.h \
+ /usr/include/c++/16/bits/gslice.h \
+ /usr/include/c++/16/bits/gslice_array.h \
+ /usr/include/c++/16/bits/mask_array.h \
+ /usr/include/c++/16/bits/indirect_array.h /usr/include/c++/16/variant \
+ /usr/include/c++/16/bits/monostate.h \
+ /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp \
+ /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
+ /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp \
+ /home/stouitou/Documents/Gomoku/cpp/include/evaluation.hpp \
  /home/stouitou/Documents/Gomoku/cpp/include/weights.hpp

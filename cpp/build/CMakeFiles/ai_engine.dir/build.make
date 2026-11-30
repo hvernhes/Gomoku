@@ -86,18 +86,66 @@ CMakeFiles/ai_engine.dir/bindings.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ai_engine.dir/bindings.cpp.s"
 	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/stouitou/Documents/Gomoku/cpp/bindings.cpp -o CMakeFiles/ai_engine.dir/bindings.cpp.s
 
+CMakeFiles/ai_engine.dir/src/constants.cpp.o: CMakeFiles/ai_engine.dir/flags.make
+CMakeFiles/ai_engine.dir/src/constants.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp
+CMakeFiles/ai_engine.dir/src/constants.cpp.o: CMakeFiles/ai_engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/ai_engine.dir/src/constants.cpp.o"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ai_engine.dir/src/constants.cpp.o -MF CMakeFiles/ai_engine.dir/src/constants.cpp.o.d -o CMakeFiles/ai_engine.dir/src/constants.cpp.o -c /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp
+
+CMakeFiles/ai_engine.dir/src/constants.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ai_engine.dir/src/constants.cpp.i"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp > CMakeFiles/ai_engine.dir/src/constants.cpp.i
+
+CMakeFiles/ai_engine.dir/src/constants.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ai_engine.dir/src/constants.cpp.s"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp -o CMakeFiles/ai_engine.dir/src/constants.cpp.s
+
+CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: CMakeFiles/ai_engine.dir/flags.make
+CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp
+CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: CMakeFiles/ai_engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ai_engine.dir/src/evaluation.cpp.o"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ai_engine.dir/src/evaluation.cpp.o -MF CMakeFiles/ai_engine.dir/src/evaluation.cpp.o.d -o CMakeFiles/ai_engine.dir/src/evaluation.cpp.o -c /home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp
+
+CMakeFiles/ai_engine.dir/src/evaluation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ai_engine.dir/src/evaluation.cpp.i"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp > CMakeFiles/ai_engine.dir/src/evaluation.cpp.i
+
+CMakeFiles/ai_engine.dir/src/evaluation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ai_engine.dir/src/evaluation.cpp.s"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp -o CMakeFiles/ai_engine.dir/src/evaluation.cpp.s
+
+CMakeFiles/ai_engine.dir/src/alignments.cpp.o: CMakeFiles/ai_engine.dir/flags.make
+CMakeFiles/ai_engine.dir/src/alignments.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp
+CMakeFiles/ai_engine.dir/src/alignments.cpp.o: CMakeFiles/ai_engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ai_engine.dir/src/alignments.cpp.o"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ai_engine.dir/src/alignments.cpp.o -MF CMakeFiles/ai_engine.dir/src/alignments.cpp.o.d -o CMakeFiles/ai_engine.dir/src/alignments.cpp.o -c /home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp
+
+CMakeFiles/ai_engine.dir/src/alignments.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ai_engine.dir/src/alignments.cpp.i"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp > CMakeFiles/ai_engine.dir/src/alignments.cpp.i
+
+CMakeFiles/ai_engine.dir/src/alignments.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ai_engine.dir/src/alignments.cpp.s"
+	/usr/lib64/ccache/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp -o CMakeFiles/ai_engine.dir/src/alignments.cpp.s
+
 # Object files for target ai_engine
 ai_engine_OBJECTS = \
-"CMakeFiles/ai_engine.dir/bindings.cpp.o"
+"CMakeFiles/ai_engine.dir/bindings.cpp.o" \
+"CMakeFiles/ai_engine.dir/src/constants.cpp.o" \
+"CMakeFiles/ai_engine.dir/src/evaluation.cpp.o" \
+"CMakeFiles/ai_engine.dir/src/alignments.cpp.o"
 
 # External object files for target ai_engine
 ai_engine_EXTERNAL_OBJECTS =
 
 ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/bindings.cpp.o
+ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/src/constants.cpp.o
+ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/src/evaluation.cpp.o
+ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/src/alignments.cpp.o
 ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/build.make
 ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/compiler_depend.ts
 ai_engine.cpython-314-x86_64-linux-gnu.so: CMakeFiles/ai_engine.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX shared module ai_engine.cpython-314-x86_64-linux-gnu.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX shared module ai_engine.cpython-314-x86_64-linux-gnu.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/ai_engine.dir/link.txt --verbose=$(VERBOSE)
 	/usr/bin/strip /home/stouitou/Documents/Gomoku/cpp/build/ai_engine.cpython-314-x86_64-linux-gnu.so
 

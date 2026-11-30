@@ -1,5 +1,8 @@
 #pragma once
 
+# include <array>
+# include <utility>
+
 
 enum   CellState {
     EMPTY,
@@ -8,5 +11,12 @@ enum   CellState {
 };
 
 
-std::array<std::pair<int, int>> AXES;
-AXES = 
+inline constexpr    std::array<std::pair<int, int>, 4> AXES {{
+    {0, 1},
+    {1, 0},
+    {1, 1},
+    {1, -1}
+}};
+
+
+CellState   opponent_of(CellState);

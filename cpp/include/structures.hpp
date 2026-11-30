@@ -6,6 +6,10 @@
 struct  Coordinate {
     int row;
     int column;
+
+    bool operator==(const Coordinate& other) const {
+        return row == other.row && column == other.column;
+    }
 };
 
 

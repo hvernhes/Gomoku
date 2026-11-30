@@ -153,6 +153,78 @@ bindings.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/bindings.cpp.s
 .PHONY : bindings.cpp.s
 
+src/alignments.o: src/alignments.cpp.o
+.PHONY : src/alignments.o
+
+# target to build an object file
+src/alignments.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/alignments.cpp.o
+.PHONY : src/alignments.cpp.o
+
+src/alignments.i: src/alignments.cpp.i
+.PHONY : src/alignments.i
+
+# target to preprocess a source file
+src/alignments.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/alignments.cpp.i
+.PHONY : src/alignments.cpp.i
+
+src/alignments.s: src/alignments.cpp.s
+.PHONY : src/alignments.s
+
+# target to generate assembly for a file
+src/alignments.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/alignments.cpp.s
+.PHONY : src/alignments.cpp.s
+
+src/constants.o: src/constants.cpp.o
+.PHONY : src/constants.o
+
+# target to build an object file
+src/constants.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/constants.cpp.o
+.PHONY : src/constants.cpp.o
+
+src/constants.i: src/constants.cpp.i
+.PHONY : src/constants.i
+
+# target to preprocess a source file
+src/constants.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/constants.cpp.i
+.PHONY : src/constants.cpp.i
+
+src/constants.s: src/constants.cpp.s
+.PHONY : src/constants.s
+
+# target to generate assembly for a file
+src/constants.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/constants.cpp.s
+.PHONY : src/constants.cpp.s
+
+src/evaluation.o: src/evaluation.cpp.o
+.PHONY : src/evaluation.o
+
+# target to build an object file
+src/evaluation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/evaluation.cpp.o
+.PHONY : src/evaluation.cpp.o
+
+src/evaluation.i: src/evaluation.cpp.i
+.PHONY : src/evaluation.i
+
+# target to preprocess a source file
+src/evaluation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/evaluation.cpp.i
+.PHONY : src/evaluation.cpp.i
+
+src/evaluation.s: src/evaluation.cpp.s
+.PHONY : src/evaluation.s
+
+# target to generate assembly for a file
+src/evaluation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/evaluation.cpp.s
+.PHONY : src/evaluation.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -165,6 +237,15 @@ help:
 	@echo "... bindings.o"
 	@echo "... bindings.i"
 	@echo "... bindings.s"
+	@echo "... src/alignments.o"
+	@echo "... src/alignments.i"
+	@echo "... src/alignments.s"
+	@echo "... src/constants.o"
+	@echo "... src/constants.i"
+	@echo "... src/constants.s"
+	@echo "... src/evaluation.o"
+	@echo "... src/evaluation.i"
+	@echo "... src/evaluation.s"
 .PHONY : help
 
 

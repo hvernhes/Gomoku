@@ -9,6 +9,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
 find_package(pybind11 CONFIG REQUIRED)
 
-pybind11_add_module(ai_engine bindings.cpp)
+pybind11_add_module(
+    ai_engine
+    bindings.cpp
+    src/constants.cpp
+    src/evaluation.cpp
+    src/alignments.cpp
+)
 
 target_include_directories(ai_engine PRIVATE include)
