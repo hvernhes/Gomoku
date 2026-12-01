@@ -25,21 +25,25 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: \
  /usr/include/c++/16/bits/functional_hash.h \
  /usr/include/c++/16/bits/stl_construct.h \
  /usr/include/c++/16/bits/stl_iterator_base_types.h \
+ /usr/include/c++/16/bits/iterator_concepts.h \
+ /usr/include/c++/16/concepts /usr/include/c++/16/bits/ptr_traits.h \
+ /usr/include/c++/16/bits/ranges_cmp.h \
  /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
  /usr/include/c++/16/bits/concept_check.h \
  /usr/include/c++/16/debug/assertions.h \
- /usr/include/c++/16/bits/utility.h /usr/include/c++/16/algorithm \
+ /usr/include/c++/16/bits/utility.h /usr/include/c++/16/compare \
+ /usr/include/c++/16/bits/invoke.h /usr/include/c++/16/algorithm \
  /usr/include/c++/16/bits/stl_algobase.h \
  /usr/include/c++/16/bits/cpp_type_traits.h \
  /usr/include/c++/16/ext/type_traits.h \
  /usr/include/c++/16/ext/numeric_traits.h \
  /usr/include/c++/16/bits/stl_pair.h \
  /usr/include/c++/16/bits/stl_iterator.h \
- /usr/include/c++/16/bits/ptr_traits.h /usr/include/c++/16/debug/debug.h \
+ /usr/include/c++/16/debug/debug.h \
  /usr/include/c++/16/bits/predefined_ops.h \
  /usr/include/c++/16/bits/stl_function.h \
  /usr/include/c++/16/backward/binders.h /usr/include/c++/16/bit \
- /usr/include/c++/16/concepts /usr/include/c++/16/bits/stl_algo.h \
+ /usr/include/c++/16/bits/stl_algo.h \
  /usr/include/c++/16/bits/algorithmfwd.h \
  /usr/include/c++/16/bits/stl_heap.h \
  /usr/include/c++/16/bits/uniform_int_dist.h \
@@ -65,12 +69,16 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: \
  /usr/include/bits/struct_rwlock.h /usr/include/alloca.h \
  /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-float.h \
  /usr/include/c++/16/bits/std_abs.h \
+ /usr/include/c++/16/bits/ranges_algo.h \
+ /usr/include/c++/16/bits/ranges_algobase.h \
+ /usr/include/c++/16/bits/ranges_base.h \
+ /usr/include/c++/16/bits/max_size_type.h /usr/include/c++/16/numbers \
+ /usr/include/c++/16/limits /usr/include/c++/16/bits/ranges_util.h \
  /usr/include/c++/16/pstl/glue_algorithm_defs.h \
  /usr/include/c++/16/pstl/execution_defs.h \
  /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp \
  /usr/include/c++/16/cstddef /usr/include/c++/16/tuple \
- /usr/include/c++/16/bits/uses_allocator.h \
- /usr/include/c++/16/bits/invoke.h /usr/include/c++/16/vector \
+ /usr/include/c++/16/bits/uses_allocator.h /usr/include/c++/16/vector \
  /usr/include/c++/16/bits/requires_hosted.h \
  /usr/include/c++/16/bits/allocator.h \
  /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h \
@@ -89,6 +97,6 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: \
  /usr/include/c++/16/bits/memory_resource.h \
  /usr/include/c++/16/bits/uses_allocator_args.h \
  /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
- /usr/include/c++/16/array /usr/include/c++/16/compare \
- /usr/include/c++/16/utility /usr/include/c++/16/bits/stl_relops.h \
+ /usr/include/c++/16/array /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/bits/intcmp.h \
  /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp

@@ -36,6 +36,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/trampoline_self_life_support.h \
   /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/typing.h \
   /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/captures.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/central_position.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/evaluation.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp \
@@ -156,10 +158,13 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/bits/allocator.h \
   /usr/include/c++/16/bits/atomic_base.h \
   /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+  /usr/include/c++/16/bits/atomic_timed_wait.h \
+  /usr/include/c++/16/bits/atomic_wait.h \
   /usr/include/c++/16/bits/basic_ios.h \
   /usr/include/c++/16/bits/basic_ios.tcc \
   /usr/include/c++/16/bits/basic_string.h \
   /usr/include/c++/16/bits/basic_string.tcc \
+  /usr/include/c++/16/bits/binders.h \
   /usr/include/c++/16/bits/char_traits.h \
   /usr/include/c++/16/bits/charconv.h \
   /usr/include/c++/16/bits/chrono.h \
@@ -183,9 +188,11 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/bits/hashtable.h \
   /usr/include/c++/16/bits/hashtable_policy.h \
   /usr/include/c++/16/bits/indirect_array.h \
+  /usr/include/c++/16/bits/intcmp.h \
   /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/ios_base.h \
   /usr/include/c++/16/bits/istream.tcc \
+  /usr/include/c++/16/bits/iterator_concepts.h \
   /usr/include/c++/16/bits/list.tcc \
   /usr/include/c++/16/bits/locale_classes.h \
   /usr/include/c++/16/bits/locale_classes.tcc \
@@ -193,6 +200,7 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/bits/locale_facets.tcc \
   /usr/include/c++/16/bits/localefwd.h \
   /usr/include/c++/16/bits/mask_array.h \
+  /usr/include/c++/16/bits/max_size_type.h \
   /usr/include/c++/16/bits/memory_resource.h \
   /usr/include/c++/16/bits/memoryfwd.h \
   /usr/include/c++/16/bits/monostate.h \
@@ -211,8 +219,15 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_algo.h \
+  /usr/include/c++/16/bits/ranges_algobase.h \
+  /usr/include/c++/16/bits/ranges_base.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_uninitialized.h \
+  /usr/include/c++/16/bits/ranges_util.h \
   /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
+  /usr/include/c++/16/bits/semaphore_base.h \
   /usr/include/c++/16/bits/shared_ptr.h \
   /usr/include/c++/16/bits/shared_ptr_atomic.h \
   /usr/include/c++/16/bits/shared_ptr_base.h \
@@ -240,6 +255,7 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/bits/stl_map.h \
   /usr/include/c++/16/bits/stl_multimap.h \
   /usr/include/c++/16/bits/stl_multiset.h \
+  /usr/include/c++/16/bits/stl_numeric.h \
   /usr/include/c++/16/bits/stl_pair.h \
   /usr/include/c++/16/bits/stl_raw_storage_iter.h \
   /usr/include/c++/16/bits/stl_relops.h \
@@ -310,18 +326,25 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/c++/16/memory \
   /usr/include/c++/16/mutex \
   /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
+  /usr/include/c++/16/numeric \
   /usr/include/c++/16/optional \
   /usr/include/c++/16/ostream \
   /usr/include/c++/16/pstl/execution_defs.h \
   /usr/include/c++/16/pstl/glue_algorithm_defs.h \
   /usr/include/c++/16/pstl/glue_memory_defs.h \
+  /usr/include/c++/16/pstl/glue_numeric_defs.h \
   /usr/include/c++/16/pstl/pstl_config.h \
+  /usr/include/c++/16/ranges \
   /usr/include/c++/16/ratio \
+  /usr/include/c++/16/semaphore \
   /usr/include/c++/16/set \
+  /usr/include/c++/16/span \
   /usr/include/c++/16/sstream \
   /usr/include/c++/16/stack \
   /usr/include/c++/16/stdexcept \
   /usr/include/c++/16/stdlib.h \
+  /usr/include/c++/16/stop_token \
   /usr/include/c++/16/streambuf \
   /usr/include/c++/16/string \
   /usr/include/c++/16/string_view \
@@ -517,6 +540,7 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o: /home/stouitou/Documents/Gomoku/cpp/bin
   /usr/include/sys/select.h \
   /usr/include/sys/single_threaded.h \
   /usr/include/sys/stat.h \
+  /usr/include/sys/time.h \
   /usr/include/sys/types.h \
   /usr/include/time.h \
   /usr/include/unistd.h \
@@ -585,7 +609,10 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/c++/16/bits/exception_ptr.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/intcmp.h \
   /usr/include/c++/16/bits/invoke.h \
+  /usr/include/c++/16/bits/iterator_concepts.h \
+  /usr/include/c++/16/bits/max_size_type.h \
   /usr/include/c++/16/bits/memory_resource.h \
   /usr/include/c++/16/bits/memoryfwd.h \
   /usr/include/c++/16/bits/move.h \
@@ -596,6 +623,11 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_algo.h \
+  /usr/include/c++/16/bits/ranges_algobase.h \
+  /usr/include/c++/16/bits/ranges_base.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_util.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/std_abs.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
@@ -631,7 +663,9 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/type_traits.h \
   /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/limits \
   /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
   /usr/include/c++/16/optional \
   /usr/include/c++/16/pstl/execution_defs.h \
   /usr/include/c++/16/pstl/glue_algorithm_defs.h \
@@ -657,6 +691,322 @@ CMakeFiles/ai_engine.dir/src/alignments.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/sys/types.h \
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h
 
+CMakeFiles/ai_engine.dir/src/captures.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/captures.cpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/captures.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp \
+  /usr/include/alloca.h \
+  /usr/include/asm-generic/bitsperlong.h \
+  /usr/include/asm-generic/errno-base.h \
+  /usr/include/asm-generic/errno.h \
+  /usr/include/asm-generic/int-ll64.h \
+  /usr/include/asm-generic/posix_types.h \
+  /usr/include/asm-generic/types.h \
+  /usr/include/asm/bitsperlong.h \
+  /usr/include/asm/errno.h \
+  /usr/include/asm/posix_types.h \
+  /usr/include/asm/posix_types_64.h \
+  /usr/include/asm/types.h \
+  /usr/include/bits/atomic_wide_counter.h \
+  /usr/include/bits/byteswap.h \
+  /usr/include/bits/cpu-set.h \
+  /usr/include/bits/endian.h \
+  /usr/include/bits/endianness.h \
+  /usr/include/bits/errno.h \
+  /usr/include/bits/floatn-common.h \
+  /usr/include/bits/floatn.h \
+  /usr/include/bits/libc-header-start.h \
+  /usr/include/bits/locale.h \
+  /usr/include/bits/long-double.h \
+  /usr/include/bits/pthread_stack_min-dynamic.h \
+  /usr/include/bits/pthreadtypes-arch.h \
+  /usr/include/bits/pthreadtypes.h \
+  /usr/include/bits/sched.h \
+  /usr/include/bits/select.h \
+  /usr/include/bits/setjmp.h \
+  /usr/include/bits/stdint-intn.h \
+  /usr/include/bits/stdio.h \
+  /usr/include/bits/stdio_lim.h \
+  /usr/include/bits/stdlib-bsearch.h \
+  /usr/include/bits/stdlib-float.h \
+  /usr/include/bits/struct_mutex.h \
+  /usr/include/bits/struct_rwlock.h \
+  /usr/include/bits/thread-shared-types.h \
+  /usr/include/bits/time.h \
+  /usr/include/bits/time64.h \
+  /usr/include/bits/timesize.h \
+  /usr/include/bits/timex.h \
+  /usr/include/bits/types.h \
+  /usr/include/bits/types/FILE.h \
+  /usr/include/bits/types/__FILE.h \
+  /usr/include/bits/types/__fpos64_t.h \
+  /usr/include/bits/types/__fpos_t.h \
+  /usr/include/bits/types/__locale_t.h \
+  /usr/include/bits/types/__mbstate_t.h \
+  /usr/include/bits/types/__sigset_t.h \
+  /usr/include/bits/types/clock_t.h \
+  /usr/include/bits/types/clockid_t.h \
+  /usr/include/bits/types/cookie_io_functions_t.h \
+  /usr/include/bits/types/error_t.h \
+  /usr/include/bits/types/locale_t.h \
+  /usr/include/bits/types/mbstate_t.h \
+  /usr/include/bits/types/sigset_t.h \
+  /usr/include/bits/types/struct_FILE.h \
+  /usr/include/bits/types/struct___jmp_buf_tag.h \
+  /usr/include/bits/types/struct_itimerspec.h \
+  /usr/include/bits/types/struct_sched_param.h \
+  /usr/include/bits/types/struct_timespec.h \
+  /usr/include/bits/types/struct_timeval.h \
+  /usr/include/bits/types/struct_tm.h \
+  /usr/include/bits/types/time_t.h \
+  /usr/include/bits/types/timer_t.h \
+  /usr/include/bits/types/wint_t.h \
+  /usr/include/bits/typesizes.h \
+  /usr/include/bits/uintn-identity.h \
+  /usr/include/bits/waitflags.h \
+  /usr/include/bits/waitstatus.h \
+  /usr/include/bits/wchar.h \
+  /usr/include/bits/wctype-wchar.h \
+  /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/array \
+  /usr/include/c++/16/backward/binders.h \
+  /usr/include/c++/16/bit \
+  /usr/include/c++/16/bits/alloc_traits.h \
+  /usr/include/c++/16/bits/allocator.h \
+  /usr/include/c++/16/bits/basic_ios.h \
+  /usr/include/c++/16/bits/basic_ios.tcc \
+  /usr/include/c++/16/bits/basic_string.h \
+  /usr/include/c++/16/bits/basic_string.tcc \
+  /usr/include/c++/16/bits/char_traits.h \
+  /usr/include/c++/16/bits/charconv.h \
+  /usr/include/c++/16/bits/concept_check.h \
+  /usr/include/c++/16/bits/cpp_type_traits.h \
+  /usr/include/c++/16/bits/cxxabi_forced.h \
+  /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
+  /usr/include/c++/16/bits/erase_if.h \
+  /usr/include/c++/16/bits/exception.h \
+  /usr/include/c++/16/bits/exception_defines.h \
+  /usr/include/c++/16/bits/exception_ptr.h \
+  /usr/include/c++/16/bits/functexcept.h \
+  /usr/include/c++/16/bits/functional_hash.h \
+  /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/intcmp.h \
+  /usr/include/c++/16/bits/invoke.h \
+  /usr/include/c++/16/bits/ios_base.h \
+  /usr/include/c++/16/bits/istream.tcc \
+  /usr/include/c++/16/bits/iterator_concepts.h \
+  /usr/include/c++/16/bits/locale_classes.h \
+  /usr/include/c++/16/bits/locale_classes.tcc \
+  /usr/include/c++/16/bits/locale_facets.h \
+  /usr/include/c++/16/bits/locale_facets.tcc \
+  /usr/include/c++/16/bits/localefwd.h \
+  /usr/include/c++/16/bits/max_size_type.h \
+  /usr/include/c++/16/bits/memory_resource.h \
+  /usr/include/c++/16/bits/memoryfwd.h \
+  /usr/include/c++/16/bits/move.h \
+  /usr/include/c++/16/bits/nested_exception.h \
+  /usr/include/c++/16/bits/new_allocator.h \
+  /usr/include/c++/16/bits/new_except.h \
+  /usr/include/c++/16/bits/new_throw.h \
+  /usr/include/c++/16/bits/ostream.h \
+  /usr/include/c++/16/bits/ostream.tcc \
+  /usr/include/c++/16/bits/ostream_insert.h \
+  /usr/include/c++/16/bits/ostream_print.h \
+  /usr/include/c++/16/bits/postypes.h \
+  /usr/include/c++/16/bits/predefined_ops.h \
+  /usr/include/c++/16/bits/ptr_traits.h \
+  /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_base.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_util.h \
+  /usr/include/c++/16/bits/requires_hosted.h \
+  /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/stdexcept_except.h \
+  /usr/include/c++/16/bits/stdexcept_throw.h \
+  /usr/include/c++/16/bits/stdexcept_throwfwd.h \
+  /usr/include/c++/16/bits/stl_algobase.h \
+  /usr/include/c++/16/bits/stl_bvector.h \
+  /usr/include/c++/16/bits/stl_construct.h \
+  /usr/include/c++/16/bits/stl_function.h \
+  /usr/include/c++/16/bits/stl_iterator.h \
+  /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
+  /usr/include/c++/16/bits/stl_iterator_base_types.h \
+  /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_relops.h \
+  /usr/include/c++/16/bits/stl_uninitialized.h \
+  /usr/include/c++/16/bits/stl_vector.h \
+  /usr/include/c++/16/bits/streambuf.tcc \
+  /usr/include/c++/16/bits/streambuf_iterator.h \
+  /usr/include/c++/16/bits/string_view.tcc \
+  /usr/include/c++/16/bits/stringfwd.h \
+  /usr/include/c++/16/bits/uses_allocator.h \
+  /usr/include/c++/16/bits/uses_allocator_args.h \
+  /usr/include/c++/16/bits/utility.h \
+  /usr/include/c++/16/bits/vector.tcc \
+  /usr/include/c++/16/bits/version.h \
+  /usr/include/c++/16/cctype \
+  /usr/include/c++/16/cerrno \
+  /usr/include/c++/16/clocale \
+  /usr/include/c++/16/compare \
+  /usr/include/c++/16/concepts \
+  /usr/include/c++/16/cstddef \
+  /usr/include/c++/16/cstdio \
+  /usr/include/c++/16/cstdlib \
+  /usr/include/c++/16/cwchar \
+  /usr/include/c++/16/cwctype \
+  /usr/include/c++/16/debug/assertions.h \
+  /usr/include/c++/16/debug/debug.h \
+  /usr/include/c++/16/exception \
+  /usr/include/c++/16/ext/alloc_traits.h \
+  /usr/include/c++/16/ext/atomicity.h \
+  /usr/include/c++/16/ext/numeric_traits.h \
+  /usr/include/c++/16/ext/string_conversions.h \
+  /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/ios \
+  /usr/include/c++/16/iosfwd \
+  /usr/include/c++/16/iostream \
+  /usr/include/c++/16/istream \
+  /usr/include/c++/16/limits \
+  /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
+  /usr/include/c++/16/optional \
+  /usr/include/c++/16/ostream \
+  /usr/include/c++/16/pstl/pstl_config.h \
+  /usr/include/c++/16/stdexcept \
+  /usr/include/c++/16/streambuf \
+  /usr/include/c++/16/string \
+  /usr/include/c++/16/string_view \
+  /usr/include/c++/16/system_error \
+  /usr/include/c++/16/tuple \
+  /usr/include/c++/16/type_traits \
+  /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/utility \
+  /usr/include/c++/16/vector \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/atomic_word.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/c++config.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/c++locale.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/cpu_defines.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/ctype_base.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/ctype_inline.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/error_constants.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/gthr-default.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/gthr.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/os_defines.h \
+  /usr/include/ctype.h \
+  /usr/include/endian.h \
+  /usr/include/errno.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/gnu/stubs-64.h \
+  /usr/include/gnu/stubs.h \
+  /usr/include/linux/errno.h \
+  /usr/include/linux/posix_types.h \
+  /usr/include/linux/sched/types.h \
+  /usr/include/linux/stddef.h \
+  /usr/include/linux/types.h \
+  /usr/include/locale.h \
+  /usr/include/pthread.h \
+  /usr/include/sched.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdio.h \
+  /usr/include/stdlib.h \
+  /usr/include/sys/cdefs.h \
+  /usr/include/sys/select.h \
+  /usr/include/sys/single_threaded.h \
+  /usr/include/sys/types.h \
+  /usr/include/time.h \
+  /usr/include/wchar.h \
+  /usr/include/wctype.h \
+  /usr/lib/gcc/x86_64-redhat-linux/16/include/stdarg.h \
+  /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h
+
+CMakeFiles/ai_engine.dir/src/central_position.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/central_position.cpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/central_position.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp \
+  /usr/include/bits/long-double.h \
+  /usr/include/bits/timesize.h \
+  /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/array \
+  /usr/include/c++/16/backward/binders.h \
+  /usr/include/c++/16/bit \
+  /usr/include/c++/16/bits/alloc_traits.h \
+  /usr/include/c++/16/bits/allocator.h \
+  /usr/include/c++/16/bits/concept_check.h \
+  /usr/include/c++/16/bits/cpp_type_traits.h \
+  /usr/include/c++/16/bits/erase_if.h \
+  /usr/include/c++/16/bits/exception.h \
+  /usr/include/c++/16/bits/exception_defines.h \
+  /usr/include/c++/16/bits/functional_hash.h \
+  /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/intcmp.h \
+  /usr/include/c++/16/bits/invoke.h \
+  /usr/include/c++/16/bits/iterator_concepts.h \
+  /usr/include/c++/16/bits/max_size_type.h \
+  /usr/include/c++/16/bits/memory_resource.h \
+  /usr/include/c++/16/bits/memoryfwd.h \
+  /usr/include/c++/16/bits/move.h \
+  /usr/include/c++/16/bits/new_allocator.h \
+  /usr/include/c++/16/bits/new_except.h \
+  /usr/include/c++/16/bits/new_throw.h \
+  /usr/include/c++/16/bits/predefined_ops.h \
+  /usr/include/c++/16/bits/ptr_traits.h \
+  /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_base.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_util.h \
+  /usr/include/c++/16/bits/requires_hosted.h \
+  /usr/include/c++/16/bits/stdexcept_throw.h \
+  /usr/include/c++/16/bits/stdexcept_throwfwd.h \
+  /usr/include/c++/16/bits/stl_algobase.h \
+  /usr/include/c++/16/bits/stl_bvector.h \
+  /usr/include/c++/16/bits/stl_construct.h \
+  /usr/include/c++/16/bits/stl_function.h \
+  /usr/include/c++/16/bits/stl_iterator.h \
+  /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
+  /usr/include/c++/16/bits/stl_iterator_base_types.h \
+  /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_relops.h \
+  /usr/include/c++/16/bits/stl_uninitialized.h \
+  /usr/include/c++/16/bits/stl_vector.h \
+  /usr/include/c++/16/bits/uses_allocator.h \
+  /usr/include/c++/16/bits/uses_allocator_args.h \
+  /usr/include/c++/16/bits/utility.h \
+  /usr/include/c++/16/bits/vector.tcc \
+  /usr/include/c++/16/bits/version.h \
+  /usr/include/c++/16/compare \
+  /usr/include/c++/16/concepts \
+  /usr/include/c++/16/cstddef \
+  /usr/include/c++/16/debug/assertions.h \
+  /usr/include/c++/16/debug/debug.h \
+  /usr/include/c++/16/ext/alloc_traits.h \
+  /usr/include/c++/16/ext/numeric_traits.h \
+  /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/limits \
+  /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
+  /usr/include/c++/16/pstl/pstl_config.h \
+  /usr/include/c++/16/tuple \
+  /usr/include/c++/16/type_traits \
+  /usr/include/c++/16/utility \
+  /usr/include/c++/16/vector \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/c++config.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/cpu_defines.h \
+  /usr/include/c++/16/x86_64-redhat-linux/bits/os_defines.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/gnu/stubs-64.h \
+  /usr/include/gnu/stubs.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h
+
 CMakeFiles/ai_engine.dir/src/constants.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp \
   /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
   /usr/include/bits/long-double.h \
@@ -667,14 +1017,20 @@ CMakeFiles/ai_engine.dir/src/constants.cpp.o: /home/stouitou/Documents/Gomoku/cp
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/concept_check.h \
   /usr/include/c++/16/bits/cpp_type_traits.h \
+  /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
+  /usr/include/c++/16/bits/intcmp.h \
+  /usr/include/c++/16/bits/iterator_concepts.h \
   /usr/include/c++/16/bits/move.h \
+  /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
   /usr/include/c++/16/bits/stl_algobase.h \
+  /usr/include/c++/16/bits/stl_construct.h \
   /usr/include/c++/16/bits/stl_function.h \
   /usr/include/c++/16/bits/stl_iterator.h \
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
@@ -690,6 +1046,7 @@ CMakeFiles/ai_engine.dir/src/constants.cpp.o: /home/stouitou/Documents/Gomoku/cp
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/type_traits.h \
   /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/new \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/utility \
@@ -704,33 +1061,48 @@ CMakeFiles/ai_engine.dir/src/constants.cpp.o: /home/stouitou/Documents/Gomoku/cp
   /usr/include/sys/cdefs.h
 
 CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: /home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/captures.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/central_position.hpp \
+  /home/stouitou/Documents/Gomoku/cpp/include/constants.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/evaluation.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp \
   /home/stouitou/Documents/Gomoku/cpp/include/weights.hpp \
   /usr/include/bits/long-double.h \
   /usr/include/bits/timesize.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/array \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/alloc_traits.h \
   /usr/include/c++/16/bits/allocator.h \
   /usr/include/c++/16/bits/concept_check.h \
   /usr/include/c++/16/bits/cpp_type_traits.h \
+  /usr/include/c++/16/bits/cxxabi_init_exception.h \
+  /usr/include/c++/16/bits/enable_special_members.h \
   /usr/include/c++/16/bits/erase_if.h \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
+  /usr/include/c++/16/bits/exception_ptr.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/intcmp.h \
   /usr/include/c++/16/bits/invoke.h \
+  /usr/include/c++/16/bits/iterator_concepts.h \
+  /usr/include/c++/16/bits/max_size_type.h \
   /usr/include/c++/16/bits/memory_resource.h \
   /usr/include/c++/16/bits/memoryfwd.h \
   /usr/include/c++/16/bits/move.h \
+  /usr/include/c++/16/bits/nested_exception.h \
   /usr/include/c++/16/bits/new_allocator.h \
   /usr/include/c++/16/bits/new_except.h \
   /usr/include/c++/16/bits/new_throw.h \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
   /usr/include/c++/16/bits/range_access.h \
+  /usr/include/c++/16/bits/ranges_base.h \
+  /usr/include/c++/16/bits/ranges_cmp.h \
+  /usr/include/c++/16/bits/ranges_util.h \
   /usr/include/c++/16/bits/requires_hosted.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -742,6 +1114,7 @@ CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
   /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_relops.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
   /usr/include/c++/16/bits/uses_allocator.h \
@@ -749,18 +1122,25 @@ CMakeFiles/ai_engine.dir/src/evaluation.cpp.o: /home/stouitou/Documents/Gomoku/c
   /usr/include/c++/16/bits/utility.h \
   /usr/include/c++/16/bits/vector.tcc \
   /usr/include/c++/16/bits/version.h \
+  /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
   /usr/include/c++/16/cstddef \
   /usr/include/c++/16/debug/assertions.h \
   /usr/include/c++/16/debug/debug.h \
+  /usr/include/c++/16/exception \
   /usr/include/c++/16/ext/alloc_traits.h \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/type_traits.h \
   /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/limits \
   /usr/include/c++/16/new \
+  /usr/include/c++/16/numbers \
+  /usr/include/c++/16/optional \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
+  /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/utility \
   /usr/include/c++/16/vector \
   /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h \
   /usr/include/c++/16/x86_64-redhat-linux/bits/c++config.h \
@@ -794,6 +1174,8 @@ ai_engine.cpython-314-x86_64-linux-gnu.so: /lib64/ld-linux-x86-64.so.2 \
   /usr/lib64/libc_nonshared.a \
   CMakeFiles/ai_engine.dir/bindings.cpp.o \
   CMakeFiles/ai_engine.dir/src/alignments.cpp.o \
+  CMakeFiles/ai_engine.dir/src/captures.cpp.o \
+  CMakeFiles/ai_engine.dir/src/central_position.cpp.o \
   CMakeFiles/ai_engine.dir/src/constants.cpp.o \
   CMakeFiles/ai_engine.dir/src/evaluation.cpp.o
 
@@ -801,6 +1183,10 @@ ai_engine.cpython-314-x86_64-linux-gnu.so: /lib64/ld-linux-x86-64.so.2 \
 CMakeFiles/ai_engine.dir/src/evaluation.cpp.o:
 
 CMakeFiles/ai_engine.dir/src/constants.cpp.o:
+
+CMakeFiles/ai_engine.dir/src/central_position.cpp.o:
+
+CMakeFiles/ai_engine.dir/src/captures.cpp.o:
 
 CMakeFiles/ai_engine.dir/src/alignments.cpp.o:
 
@@ -816,21 +1202,45 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libatomic_asneeded.so:
 
+/usr/lib/gcc/x86_64-redhat-linux/16/libatomic.so:
+
+/usr/lib/gcc/x86_64-redhat-linux/16/crtendS.o:
+
+/usr/lib64/libm.so:
+
+/usr/lib64/libc.so:
+
+/lib64/libgcc_s.so.1:
+
+/lib64/ld-linux-x86-64.so.2:
+
+/home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp:
+
 /home/stouitou/Documents/Gomoku/cpp/src/constants.cpp:
 
-/usr/include/c++/16/bits/streambuf_iterator.h:
+/home/stouitou/Documents/Gomoku/cpp/src/central_position.cpp:
 
-/usr/include/c++/16/bits/streambuf.tcc:
+/usr/include/c++/16/iostream:
 
-/home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/cpp_conduit.h:
+/home/stouitou/Documents/Gomoku/cpp/src/captures.cpp:
 
-/usr/include/python3.14/enumobject.h:
+/home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp:
 
-/usr/include/c++/16/bits/stl_vector.h:
+/usr/lib/gcc/x86_64-redhat-linux/16/include/syslimits.h:
 
-/usr/include/features-time64.h:
+/usr/lib/gcc/x86_64-redhat-linux/16/include/stdint.h:
 
-/usr/include/python3.14/refcount.h:
+/usr/lib/gcc/x86_64-redhat-linux/16/include/stdarg.h:
+
+/usr/lib/gcc/x86_64-redhat-linux/16/include/limits.h:
+
+/usr/include/wctype.h:
+
+/usr/include/wchar.h:
+
+/usr/include/unistd.h:
+
+/usr/include/time.h:
 
 /usr/include/c++/16/bits/stl_pair.h:
 
@@ -862,9 +1272,27 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/stdint-least.h:
 
-/usr/include/c++/16/bits/postypes.h:
+/usr/include/c++/16/bits/stl_vector.h:
 
-/usr/lib/gcc/x86_64-redhat-linux/16/include/stdarg.h:
+/usr/include/c++/16/bits/locale_classes.h:
+
+/usr/include/c++/16/concepts:
+
+/usr/include/c++/16/utility:
+
+/usr/include/c++/16/bits/ranges_uninitialized.h:
+
+/usr/include/c++/16/bits/ranges_cmp.h:
+
+/home/stouitou/Documents/Gomoku/cpp/include/evaluation.hpp:
+
+/usr/include/c++/16/tr1/poly_laguerre.tcc:
+
+/usr/include/c++/16/bits/ranges_algobase.h:
+
+/usr/include/sys/types.h:
+
+/usr/include/c++/16/bits/postypes.h:
 
 /usr/include/c++/16/bits/ostream_print.h:
 
@@ -876,19 +1304,19 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/bits/new_except.h:
 
+/usr/lib/gcc/x86_64-redhat-linux/16/crtbeginS.o:
+
+/usr/include/python3.14/cpython/frameobject.h:
+
 /usr/include/python3.14/cpython/lock.h:
+
+/lib64/libmvec.so.1:
+
+/usr/include/c++/16/bits/new_allocator.h:
 
 /usr/include/c++/16/map:
 
-/usr/include/c++/16/bits/move.h:
-
-/usr/include/c++/16/x86_64-redhat-linux/bits/ctype_inline.h:
-
-/usr/include/python3.14/cpython/unicodeobject.h:
-
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/buffer_info.h:
-
-/usr/include/c++/16/bits/unique_ptr.h:
 
 /usr/include/c++/16/bits/mask_array.h:
 
@@ -900,23 +1328,17 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/bits/new_throw.h:
 
-/usr/include/c++/16/bits/string_view.tcc:
-
-/usr/include/c++/16/ext/atomicity.h:
-
-/usr/include/c++/16/bits/locale_classes.h:
-
-/usr/include/c++/16/concepts:
-
-/usr/include/c++/16/utility:
-
 /usr/include/c++/16/bits/slice_array.h:
+
+/usr/include/c++/16/bits/move.h:
+
+/usr/include/c++/16/x86_64-redhat-linux/bits/ctype_inline.h:
+
+/usr/include/python3.14/cpython/unicodeobject.h:
 
 /usr/include/c++/16/bits/indirect_array.h:
 
 /usr/include/c++/16/bits/ptr_traits.h:
-
-/usr/include/c++/16/bits/stringfwd.h:
 
 /usr/include/c++/16/bits/refwrap.h:
 
@@ -925,12 +1347,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/c++/16/bits/stl_algobase.h:
 
 /usr/include/c++/16/bits/functexcept.h:
-
-/usr/include/python3.14/monitoring.h:
-
-/usr/include/c++/16/bits/nested_exception.h:
-
-/usr/include/c++/16/bits/forward_list.tcc:
 
 /usr/include/c++/16/bits/stl_bvector.h:
 
@@ -942,11 +1358,7 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/tr1/gamma.tcc:
 
-/home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp:
-
 /usr/include/c++/16/bits/deque.tcc:
-
-/usr/lib/gcc/x86_64-redhat-linux/16/include/limits.h:
 
 /usr/include/c++/16/bits/cxxabi_init_exception.h:
 
@@ -977,6 +1389,10 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/c++/16/bits/char_traits.h:
 
 /usr/include/bits/types/__fpos_t.h:
+
+/usr/include/c++/16/bits/nested_exception.h:
+
+/usr/include/c++/16/bits/forward_list.tcc:
 
 /usr/include/c++/16/bits/basic_string.h:
 
@@ -1016,6 +1432,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/libm-simd-decl-stubs.h:
 
+/usr/include/c++/16/stop_token:
+
 /usr/include/c++/16/tr1/bessel_function.tcc:
 
 /usr/include/c++/16/bit:
@@ -1034,6 +1452,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/array:
 
+/usr/include/c++/16/bits/ranges_base.h:
+
 /usr/include/bits/xopen_lim.h:
 
 /usr/include/python3.14/cpython/genobject.h:
@@ -1048,7 +1468,7 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/stdio.h:
 
-/usr/include/c++/16/bits/unique_lock.h:
+/usr/include/c++/16/bits/stringfwd.h:
 
 /usr/include/bits/unistd_ext.h:
 
@@ -1066,6 +1486,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/rangeobject.h:
 
+/usr/include/c++/16/bits/semaphore_base.h:
+
 /usr/include/c++/16/backward/binders.h:
 
 /usr/include/python3.14/pythread.h:
@@ -1076,17 +1498,23 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/types/struct_tm.h:
 
+/usr/include/c++/16/bits/binders.h:
+
 /usr/include/c++/16/cxxabi.h:
 
 /usr/include/endian.h:
 
 /usr/include/c++/16/iterator:
 
-/usr/include/bits/environments.h:
+/usr/include/bits/types/struct_timespec.h:
 
-/usr/include/bits/types/struct_FILE.h:
+/usr/include/c++/16/valarray:
 
-/usr/include/bits/endianness.h:
+/usr/include/python3.14/cpython/pystate.h:
+
+/usr/include/c++/16/bits/gslice_array.h:
+
+/usr/include/bits/types/struct_statx_timestamp.h:
 
 /usr/include/bits/endian.h:
 
@@ -1104,10 +1532,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/timesize.h:
 
-/usr/include/bits/statx-generic.h:
-
-/usr/include/c++/16/bits/atomic_lockfree_defines.h:
-
 /usr/include/bits/cpu-set.h:
 
 /usr/include/c++/16/bits/predefined_ops.h:
@@ -1117,6 +1541,10 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/cast.h:
 
 /usr/include/python3.14/lock.h:
+
+/usr/include/c++/16/bits/intcmp.h:
+
+/usr/include/c++/16/bits/max_size_type.h:
 
 /usr/include/bits/confname.h:
 
@@ -1136,13 +1564,9 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/stdint-intn.h:
 
+/home/stouitou/Documents/Gomoku/cpp/include/captures.hpp:
+
 /usr/include/c++/16/bits/exception_ptr.h:
-
-/usr/include/c++/16/bits/stl_set.h:
-
-/usr/include/python3.14/cpython/floatobject.h:
-
-/usr/include/asm/posix_types_64.h:
 
 /usr/include/c++/16/bits/valarray_after.h:
 
@@ -1157,6 +1581,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/alloca.h:
 
 /usr/include/asm/bitsperlong.h:
+
+/usr/include/c++/16/semaphore:
 
 /usr/include/bits/thread-shared-types.h:
 
@@ -1186,10 +1612,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/osmodule.h:
 
-/home/stouitou/Documents/Gomoku/cpp/include/evaluation.hpp:
-
-/usr/include/c++/16/tr1/poly_laguerre.tcc:
-
 /usr/include/c++/16/bits/stl_map.h:
 
 /usr/include/bits/types/__sigset_t.h:
@@ -1203,10 +1625,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/assert.h:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/internals.h:
-
-/usr/include/c++/16/bits/stl_tree.h:
-
-/usr/include/python3.14/object.h:
 
 /usr/include/c++/16/bits/istream.tcc:
 
@@ -1224,31 +1642,29 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/exception_translation.h:
 
-/usr/include/c++/16/bits/gslice_array.h:
-
-/usr/include/bits/types/struct_statx_timestamp.h:
-
 /usr/include/bits/stdio.h:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/ctype_base.h:
 
 /usr/include/asm/types.h:
 
-/usr/lib/gcc/x86_64-redhat-linux/16/include/syslimits.h:
-
 /home/stouitou/Documents/Gomoku/cpp/include/structures.hpp:
 
 /usr/include/c++/16/algorithm:
 
-/usr/include/c++/16/bits/valarray_array.h:
-
 /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h:
+
+/usr/include/c++/16/bits/valarray_array.h:
 
 /usr/include/c++/16/bits/stdexcept_except.h:
 
 /usr/include/c++/16/bits/node_handle.h:
 
 /usr/include/python3.14/cpython/pyatomic.h:
+
+/usr/include/bits/types/struct_FILE.h:
+
+/usr/include/bits/environments.h:
 
 /usr/include/python3.14/pystate.h:
 
@@ -1258,9 +1674,13 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/istream:
 
+/home/stouitou/Documents/Gomoku/cpp/include/central_position.hpp:
+
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/conduit/wrap_include_python_h.h:
 
 /usr/include/c++/16/bits/parse_numbers.h:
+
+/usr/include/c++/16/bits/stl_numeric.h:
 
 /home/stouitou/Documents/Gomoku/cpp/include/alignments.hpp:
 
@@ -1269,6 +1689,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/function_record_pyobject.h:
 
 /usr/include/c++/16/ext/alloc_traits.h:
+
+/usr/include/c++/16/ranges:
 
 /usr/include/python3.14/cpython/funcobject.h:
 
@@ -1286,15 +1708,13 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/conduit/pybind11_platform_abi_id.h:
 
+/usr/include/c++/16/bits/ranges_util.h:
+
 /usr/include/python3.14/fileobject.h:
 
 /usr/include/c++/16/bits/sstream.tcc:
 
 /home/stouitou/Documents/Gomoku/cpp/include/weights.hpp:
-
-/usr/include/python3.14/cpython/pyerrors.h:
-
-/usr/include/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/asm-generic/posix_types.h:
 
@@ -1303,6 +1723,12 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/c++/16/bits/uses_allocator.h:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/gil_safe_call_once.h:
+
+/usr/include/bits/endianness.h:
+
+/usr/include/bits/pthread_stack_min-dynamic.h:
+
+/usr/include/python3.14/cpython/pyerrors.h:
 
 /usr/include/bits/floatn.h:
 
@@ -1315,10 +1741,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/bits/fp-fast.h:
 
 /usr/include/python3.14/cpython/fileobject.h:
-
-/usr/include/wctype.h:
-
-/usr/include/wchar.h:
 
 /usr/include/bits/getopt_core.h:
 
@@ -1344,19 +1766,17 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/libc-header-start.h:
 
+/usr/include/c++/16/bits/iterator_concepts.h:
+
+/usr/include/string.h:
+
+/usr/include/python3.14/cpython/abstract.h:
+
 /usr/include/bits/local_lim.h:
 
 /usr/include/python3.14/abstract.h:
 
 /usr/include/bits/stdio_lim.h:
-
-/usr/include/c++/16/bits/this_thread_sleep.h:
-
-/usr/include/python3.14/pystrtod.h:
-
-/usr/include/c++/16/bits/stream_iterator.h:
-
-/usr/include/bits/types/__mbstate_t.h:
 
 /usr/include/bits/long-double.h:
 
@@ -1376,10 +1796,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/bits/mathcalls-macros.h:
 
-/usr/include/c++/16/bits/stl_iterator_base_types.h:
-
-/usr/include/c++/16/bits/stl_relops.h:
-
 /usr/include/bits/types/struct_statx.h:
 
 /usr/include/bits/posix2_lim.h:
@@ -1389,6 +1805,24 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/python3.14/cpython/listobject.h:
 
 /usr/include/bits/pthreadtypes-arch.h:
+
+/usr/include/c++/16/bits/atomic_wait.h:
+
+/home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/cpp_conduit.h:
+
+/usr/include/c++/16/bits/streambuf.tcc:
+
+/usr/include/python3.14/enumobject.h:
+
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+
+/usr/include/bits/statx-generic.h:
+
+/usr/include/python3.14/pystrtod.h:
+
+/usr/include/c++/16/bits/this_thread_sleep.h:
+
+/usr/include/python3.14/monitoring.h:
 
 /usr/include/bits/mathcalls.h:
 
@@ -1402,15 +1836,13 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/tr1/poly_hermite.tcc:
 
+/usr/include/c++/16/bits/ranges_algo.h:
+
 /usr/include/c++/16/bits/ostream_insert.h:
 
 /usr/include/python3.14/pythonrun.h:
 
 /usr/include/c++/16/bits/shared_ptr_atomic.h:
-
-/usr/include/c++/16/bits/uniform_int_dist.h:
-
-/usr/include/c++/16/bits/ostream.tcc:
 
 /usr/include/python3.14/cpython/pyframe.h:
 
@@ -1432,6 +1864,10 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/pybuffer.h:
 
+/usr/include/c++/16/bits/atomic_timed_wait.h:
+
+/usr/include/limits.h:
+
 /usr/include/c++/16/tr1/exp_integral.tcc:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/typeid.h:
@@ -1447,6 +1883,12 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/bits/timex.h:
 
 /usr/include/bits/flt-eval-method.h:
+
+/lib64/libc.so.6:
+
+/usr/include/python3.14/pyconfig-64.h:
+
+/usr/include/c++/16/bits/unordered_set.h:
 
 /usr/include/bits/types/FILE.h:
 
@@ -1465,18 +1907,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/c++/16/string_view:
 
 /usr/include/bits/types/__locale_t.h:
-
-/usr/include/python3.14/pystrcmp.h:
-
-/usr/include/c++/16/bits/stl_tempbuf.h:
-
-/usr/include/ctype.h:
-
-/usr/lib64/libc.so:
-
-/usr/include/python3.14/cpython/pytime.h:
-
-/home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/using_smart_holder.h:
 
 /usr/include/bits/types/locale_t.h:
 
@@ -1502,17 +1932,51 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/audit.h:
 
-/usr/include/bits/types/struct_timespec.h:
+/usr/include/python3.14/cpython/floatobject.h:
 
-/usr/include/c++/16/valarray:
+/usr/include/asm/posix_types_64.h:
 
-/usr/include/python3.14/cpython/pystate.h:
+/usr/include/c++/16/bits/stl_set.h:
+
+/usr/include/features-time64.h:
+
+/usr/include/python3.14/refcount.h:
+
+/usr/include/python3.14/pystrcmp.h:
+
+/usr/include/c++/16/bits/stl_tempbuf.h:
+
+/usr/include/ctype.h:
+
+/usr/include/c++/16/bits/stl_tree.h:
+
+/usr/include/python3.14/object.h:
+
+/usr/include/bits/types/__mbstate_t.h:
+
+/usr/include/c++/16/bits/stream_iterator.h:
+
+/usr/include/c++/16/bits/streambuf_iterator.h:
+
+/home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/detail/using_smart_holder.h:
+
+/usr/include/python3.14/cpython/pytime.h:
+
+/usr/include/c++/16/ext/atomicity.h:
+
+/usr/include/c++/16/bits/string_view.tcc:
+
+/usr/include/c++/16/bits/ostream.tcc:
+
+/usr/include/c++/16/bits/uniform_int_dist.h:
+
+/usr/include/c++/16/bits/unique_lock.h:
+
+/usr/include/c++/16/bits/unique_ptr.h:
 
 /usr/include/c++/16/bits/uses_allocator_args.h:
 
 /usr/include/python3.14/cpython/pylifecycle.h:
-
-/usr/lib/gcc/x86_64-redhat-linux/16/crtendS.o:
 
 /usr/include/c++/16/bits/utility.h:
 
@@ -1568,8 +2032,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/deque:
 
-/lib64/libgcc_s.so.1:
-
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/attr.h:
 
 /usr/include/c++/16/ext/aligned_buffer.h:
@@ -1579,6 +2041,8 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/c++/16/ext/concurrence.h:
 
 /usr/include/c++/16/forward_list:
+
+/usr/include/c++/16/numeric:
 
 /usr/include/c++/16/bits/stl_stack.h:
 
@@ -1596,11 +2060,25 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/mutex:
 
+/usr/include/c++/16/numbers:
+
+/usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:
+
+/usr/include/python3.14/iterobject.h:
+
 /usr/include/c++/16/pstl/glue_memory_defs.h:
+
+/usr/include/c++/16/pstl/glue_numeric_defs.h:
 
 /usr/include/c++/16/ratio:
 
 /usr/include/c++/16/set:
+
+/usr/include/c++/16/bits/stl_iterator_base_types.h:
+
+/usr/include/c++/16/bits/stl_relops.h:
+
+/usr/include/c++/16/span:
 
 /usr/include/c++/16/bits/stdexcept_throwfwd.h:
 
@@ -1654,17 +2132,9 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/c++/16/variant:
 
-/usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:
-
-/usr/include/python3.14/iterobject.h:
-
 /usr/include/c++/16/x86_64-redhat-linux/bits/c++config.h:
 
 /usr/include/c++/16/x86_64-redhat-linux/bits/error_constants.h:
-
-/usr/include/python3.14/cpython/frameobject.h:
-
-/usr/lib/gcc/x86_64-redhat-linux/16/crtbeginS.o:
 
 /usr/include/c++/16/ios:
 
@@ -1683,8 +2153,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/linux/close_range.h:
 
 /usr/include/gnu/stubs-64.h:
-
-/usr/include/limits.h:
 
 /usr/include/c++/16/bits/stl_iterator.h:
 
@@ -1706,6 +2174,12 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/math.h:
 
+/usr/lib64/crtn.o:
+
+/usr/include/c++/16/bits/chrono.h:
+
+/usr/include/python3.14/traceback.h:
+
 /usr/include/python3.14/Python.h:
 
 /home/stouitou/Documents/Gomoku/.venv/lib/python3.14/site-packages/pybind11/include/pybind11/gil_simple.h:
@@ -1717,12 +2191,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 /usr/include/python3.14/codecs.h:
 
 /usr/include/python3.14/complexobject.h:
-
-/usr/include/string.h:
-
-/usr/include/python3.14/cpython/abstract.h:
-
-/usr/lib64/libm.so:
 
 /usr/include/python3.14/cpython/audit.h:
 
@@ -1780,8 +2248,6 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/cpython/pyhash.h:
 
-/usr/lib/gcc/x86_64-redhat-linux/16/include/stdint.h:
-
 /usr/include/python3.14/cpython/pymem.h:
 
 /usr/include/python3.14/cpython/pythonrun.h:
@@ -1804,13 +2270,9 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/python3.14/import.h:
 
-/usr/include/time.h:
-
 /usr/include/c++/16/bits/memoryfwd.h:
 
 /usr/include/python3.14/intrcheck.h:
-
-/usr/lib/gcc/x86_64-redhat-linux/16/libatomic.so:
 
 /usr/include/python3.14/listobject.h:
 
@@ -1876,26 +2338,4 @@ CMakeFiles/ai_engine.dir/bindings.cpp.o:
 
 /usr/include/sys/stat.h:
 
-/usr/include/sys/types.h:
-
-/usr/include/unistd.h:
-
-/home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp:
-
-/lib64/ld-linux-x86-64.so.2:
-
-/usr/include/python3.14/pyconfig-64.h:
-
-/usr/include/c++/16/bits/unordered_set.h:
-
-/lib64/libc.so.6:
-
-/usr/include/c++/16/bits/new_allocator.h:
-
-/lib64/libmvec.so.1:
-
-/usr/include/c++/16/bits/chrono.h:
-
-/usr/include/python3.14/traceback.h:
-
-/usr/lib64/crtn.o:
+/usr/include/sys/time.h:

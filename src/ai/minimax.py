@@ -1,14 +1,20 @@
 """Minimax avec elagage alpha-beta : choisit le coup du joueur courant."""
 import random
+import ai_engine
 
 from board import (
     EMPTY,
+    BLACK,
+    WHITE,
     NUMBER_OF_CELLS
 )
 from src.ai.candidates import candidate_cells
 from src.ai.heuristic import evaluation
 from src.ai.move_ordering import order_moves
-from src.ai.weights import HeuristicWeights
+from src.ai.weights import (
+    HeuristicWeights,
+    convert_weights
+)
 from src.game.Board import Board
 from src.game.Cell import Cell
 from src.helpers.computation import compute_result
@@ -26,14 +32,20 @@ DEFAULT_DEPTH = 2
 
 def evaluate(
         board: Board,
-        weights: HeuristicWeights,
+        weights: ai_engine.HeuristicWeights,
         ai_player: int
 ) -> float:
     """Note d'une position non terminale, du point de vue de `ai_player`
     (plus c'est grand, mieux c'est pour lui). Adaptateur vers l'heuristique,
     avec un tout petit hasard pour departager les coups a egalite."""
 
-    score = evaluation(board.grid, weights, board.captures, ai_player)
+    captures = [
+        board.captures[BLACK],
+        board.captures[WHITE]
+    ]
+    player = ai_engine.CellState(ai_player)
+    # score = evaluation(board.grid, weights, board.captures, ai_player)
+    score = ai_engine.evaluation(board.grid, weights, captures, player)
     if score != score:
         score = 0.0
     score = max(-EVALUATION_LIMIT, min(EVALUATION_LIMIT, score))
@@ -79,7 +91,7 @@ def _moves_to_try(
 
 def minimax(
         board: Board,
-        weights: HeuristicWeights,
+        weights: ai_engine.HeuristicWeights,
         depth: int,
         ai_player: int,
         alpha: float = -float("inf"),
@@ -144,6 +156,7 @@ def best_move(
     if depth < 1:
         raise ValueError("depth must be at least 1")
 
+    cpp_weights = convert_weights(weights)
     ai_player = board.current_player
     alpha = -float("inf")
     best_score = -float("inf")
@@ -151,7 +164,8 @@ def best_move(
     for cell in _moves_to_try(board):
         board.play(cell)
         try:
-            score = minimax(board, weights, depth - 1, ai_player, alpha, float("inf"))
+            # score = minimax(board, weights, depth - 1, ai_player, alpha, float("inf"))
+            score = minimax(board, cpp_weights, depth - 1, ai_player, alpha, float("inf"))
         finally:
             board.undo()
         if score > best_score:

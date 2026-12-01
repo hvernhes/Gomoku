@@ -85,12 +85,12 @@ clean: CMakeFiles/ai_engine.dir/clean
 CMakeFiles/ai_engine.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target ai_engine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target ai_engine"
 .PHONY : CMakeFiles/ai_engine.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ai_engine.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles 5
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ai_engine.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles 0
 .PHONY : CMakeFiles/ai_engine.dir/rule
@@ -102,7 +102,7 @@ ai_engine: CMakeFiles/ai_engine.dir/rule
 # codegen rule for target.
 CMakeFiles/ai_engine.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target ai_engine"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/stouitou/Documents/Gomoku/cpp/build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Finished codegen for target ai_engine"
 .PHONY : CMakeFiles/ai_engine.dir/codegen
 
 # clean rule for target.

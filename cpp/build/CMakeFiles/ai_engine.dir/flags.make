@@ -6,5 +6,5 @@ CXX_DEFINES = -Dai_engine_EXPORTS
 
 CXX_INCLUDES = -I/home/stouitou/Documents/Gomoku/cpp/include -isystem /usr/include/python3.14 -isystem /home/stouitou/Documents/Gomoku/.venv/lib64/python3.14/site-packages/pybind11/include
 
-CXX_FLAGS = -O3 -DNDEBUG -std=c++17 -fPIC -fvisibility=hidden -flto=auto -fno-fat-lto-objects
+CXX_FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -flto=auto -fno-fat-lto-objects
 

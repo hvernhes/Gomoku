@@ -177,6 +177,54 @@ src/alignments.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/alignments.cpp.s
 .PHONY : src/alignments.cpp.s
 
+src/captures.o: src/captures.cpp.o
+.PHONY : src/captures.o
+
+# target to build an object file
+src/captures.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/captures.cpp.o
+.PHONY : src/captures.cpp.o
+
+src/captures.i: src/captures.cpp.i
+.PHONY : src/captures.i
+
+# target to preprocess a source file
+src/captures.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/captures.cpp.i
+.PHONY : src/captures.cpp.i
+
+src/captures.s: src/captures.cpp.s
+.PHONY : src/captures.s
+
+# target to generate assembly for a file
+src/captures.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/captures.cpp.s
+.PHONY : src/captures.cpp.s
+
+src/central_position.o: src/central_position.cpp.o
+.PHONY : src/central_position.o
+
+# target to build an object file
+src/central_position.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/central_position.cpp.o
+.PHONY : src/central_position.cpp.o
+
+src/central_position.i: src/central_position.cpp.i
+.PHONY : src/central_position.i
+
+# target to preprocess a source file
+src/central_position.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/central_position.cpp.i
+.PHONY : src/central_position.cpp.i
+
+src/central_position.s: src/central_position.cpp.s
+.PHONY : src/central_position.s
+
+# target to generate assembly for a file
+src/central_position.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ai_engine.dir/build.make CMakeFiles/ai_engine.dir/src/central_position.cpp.s
+.PHONY : src/central_position.cpp.s
+
 src/constants.o: src/constants.cpp.o
 .PHONY : src/constants.o
 
@@ -240,6 +288,12 @@ help:
 	@echo "... src/alignments.o"
 	@echo "... src/alignments.i"
 	@echo "... src/alignments.s"
+	@echo "... src/captures.o"
+	@echo "... src/captures.i"
+	@echo "... src/captures.s"
+	@echo "... src/central_position.o"
+	@echo "... src/central_position.i"
+	@echo "... src/central_position.s"
 	@echo "... src/constants.o"
 	@echo "... src/constants.i"
 	@echo "... src/constants.s"

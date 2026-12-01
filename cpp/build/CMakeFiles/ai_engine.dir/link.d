@@ -5,6 +5,8 @@ ai_engine.cpython-314-x86_64-linux-gnu.so: \
   CMakeFiles/ai_engine.dir/src/constants.cpp.o \
   CMakeFiles/ai_engine.dir/src/evaluation.cpp.o \
   CMakeFiles/ai_engine.dir/src/alignments.cpp.o \
+  CMakeFiles/ai_engine.dir/src/captures.cpp.o \
+  CMakeFiles/ai_engine.dir/src/central_position.cpp.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
@@ -48,6 +50,10 @@ CMakeFiles/ai_engine.dir/src/constants.cpp.o:
 CMakeFiles/ai_engine.dir/src/evaluation.cpp.o:
 
 CMakeFiles/ai_engine.dir/src/alignments.cpp.o:
+
+CMakeFiles/ai_engine.dir/src/captures.cpp.o:
+
+CMakeFiles/ai_engine.dir/src/central_position.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
 

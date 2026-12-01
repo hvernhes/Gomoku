@@ -149,3 +149,31 @@ def test_add_alignment_properties():
     assert len(alignments) == 1
     assert alignments[0].broken is False
     assert alignments[0].free == 1
+
+
+def test_add_alignment_keeps_different_alignments():
+    grid = create_empty_grid()
+
+    grid[9][9] = BLACK
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+
+    grid[10][9] = BLACK
+    grid[10][10] = BLACK
+    grid[10][11] = BLACK
+
+    alignments = []
+
+    alignments = add_alignment(
+        alignments, grid,
+        Coordinate(9, 9), (0, 1),
+        BLACK, WHITE, False,
+    )
+
+    alignments = add_alignment(
+        alignments, grid,
+        Coordinate(10, 9), (0, 1),
+        BLACK, WHITE, False,
+    )
+
+    assert len(alignments) == 2

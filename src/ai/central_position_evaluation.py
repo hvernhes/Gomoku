@@ -5,7 +5,6 @@ from heuristic import (
 )
 from board import NUMBER_OF_CELLS
 from src.ai.player_situation import PlayerSituation
-from src.game.Cell import Cell
 
 
 CENTRAL_POSITION_SCORES = [

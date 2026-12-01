@@ -15,6 +15,7 @@ from heuristic import (
     STONE_CAPTURE,
     CENTRAL_POSITION
 )
+import ai_engine
 
 
 @dataclass
@@ -53,4 +54,26 @@ def generate_weights(
         capture_five=CAPTURE_FIVE,
         stone_capture=STONE_CAPTURE,
         central_position=CENTRAL_POSITION
+    )
+
+
+def convert_weights(
+    weights: HeuristicWeights
+) -> ai_engine.HeuristicWeights:
+
+    return ai_engine.HeuristicWeights(
+        weights.three_blocked_stones,
+        weights.three_half_blocked_stones,
+        weights.three_open_stones,
+        weights.four_blocked_stones,
+        weights.four_half_blocked_stones,
+        weights.four_open_stones,
+        weights.five_open_stones,
+        weights.capture_one,
+        weights.capture_two,
+        weights.capture_three,
+        weights.capture_four,
+        weights.capture_five,
+        weights.stone_capture,
+        weights.central_position
     )

@@ -10,6 +10,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/stouitou/Documents/Gomoku/cpp/bindings.cpp" "CMakeFiles/ai_engine.dir/bindings.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/bindings.cpp.o.d"
   "/home/stouitou/Documents/Gomoku/cpp/src/alignments.cpp" "CMakeFiles/ai_engine.dir/src/alignments.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/src/alignments.cpp.o.d"
+  "/home/stouitou/Documents/Gomoku/cpp/src/captures.cpp" "CMakeFiles/ai_engine.dir/src/captures.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/src/captures.cpp.o.d"
+  "/home/stouitou/Documents/Gomoku/cpp/src/central_position.cpp" "CMakeFiles/ai_engine.dir/src/central_position.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/src/central_position.cpp.o.d"
   "/home/stouitou/Documents/Gomoku/cpp/src/constants.cpp" "CMakeFiles/ai_engine.dir/src/constants.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/src/constants.cpp.o.d"
   "/home/stouitou/Documents/Gomoku/cpp/src/evaluation.cpp" "CMakeFiles/ai_engine.dir/src/evaluation.cpp.o" "gcc" "CMakeFiles/ai_engine.dir/src/evaluation.cpp.o.d"
   "" "ai_engine.cpython-314-x86_64-linux-gnu.so" "gcc" "CMakeFiles/ai_engine.dir/link.d"
