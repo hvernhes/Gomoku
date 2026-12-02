@@ -3,7 +3,7 @@ import ai_engine
 
 
 def create_weights() -> ai_engine.HeuristicWeights:
-    weights = ai_engine.HeuristicWeights(*([0] * 14))
+    weights = ai_engine.HeuristicWeights(*([0] * 13))
 
     weights.three_blocked_stones = 10
     weights.three_half_blocked_stones = 20

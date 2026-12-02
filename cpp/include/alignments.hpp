@@ -6,15 +6,25 @@
 #include "structures.hpp"
 
 
+void    get_capture_possibilities(
+    const std::vector<std::vector<int>>&,
+    const Coordinate,
+    const std::pair<int, int>,
+    CellState,
+    PlayerSituation&
+);
 std::optional<CellState>    get_cell_state(
-    const std::vector<std::vector<int>>&, int, int
+    const std::vector<std::vector<int>>&,
+    int,
+    int
 );
 std::tuple<std::vector<Coordinate>, bool, bool> get_alignment_properties(
     const std::vector<std::vector<int>>&,
     const Coordinate,
     const std::pair<int, int>,
     CellState,
-    CellState
+    CellState,
+    PlayerSituation&
 );
 std::tuple<int, bool>   start_of_alignment(
     const std::vector<std::vector<int>>&,
@@ -33,7 +43,8 @@ std::vector<Alignment>  add_alignment(
     const std::pair<int, int>,
     CellState,
     CellState,
-    bool
+    bool,
+    PlayerSituation&
 );
 std::vector<Alignment>  handle_blocked_adjacent_cell(
     std::vector<Alignment>&,
@@ -41,7 +52,9 @@ std::vector<Alignment>  handle_blocked_adjacent_cell(
     const Coordinate,
     const std::pair<int, int>,
     CellState,
-    CellState
+    CellState,
+    std::optional<Coordinate>,
+    PlayerSituation&
 );
 std::vector<Alignment>  handle_empty_adjacent_cell(
     std::vector<Alignment>&,
@@ -49,7 +62,8 @@ std::vector<Alignment>  handle_empty_adjacent_cell(
     const Coordinate,
     const std::pair<int, int>,
     CellState,
-    CellState
+    CellState,
+    PlayerSituation&
 );
 std::vector<Alignment>  handle_same_player_adjacent_cell(
     std::vector<Alignment>&,
@@ -57,12 +71,14 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
     const Coordinate,
     const std::pair<int, int>,
     CellState,
-    CellState
+    CellState,
+    PlayerSituation&
 );
 std::vector<Alignment>  get_alignment(
     const std::vector<std::vector<int>>&,
     const Coordinate,
-    CellState
+    CellState,
+    PlayerSituation&
 );
 PlayerSituation check_alignment(
     const std::vector<std::vector<int>>&,

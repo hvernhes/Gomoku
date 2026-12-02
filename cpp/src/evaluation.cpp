@@ -96,7 +96,7 @@ PlayerSituation player_evaluation(
     PlayerSituation &player_situation
 ) {
     player_situation = check_alignment(grid, cell, player, player_situation);
-    player_situation = check_captures(grid, cell, player, player_situation);
+    // player_situation = check_captures(grid, cell, player, player_situation);
     player_situation = check_central_position(cell, player_situation);
 
     return player_situation;

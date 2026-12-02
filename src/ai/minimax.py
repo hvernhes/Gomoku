@@ -33,6 +33,7 @@ DEFAULT_DEPTH = 2
 def evaluate(
         board: Board,
         weights: ai_engine.HeuristicWeights,
+        # weights: HeuristicWeights,
         ai_player: int
 ) -> float:
     """Note d'une position non terminale, du point de vue de `ai_player`

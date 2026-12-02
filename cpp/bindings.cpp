@@ -26,7 +26,7 @@ PYBIND11_MODULE(ai_engine, module) {
                 int, int, int,
                 int, int, int,
                 int,
-                int, int, int, int, int,
+                int, int, int, int,
                 int, int
             >()
         )
@@ -41,7 +41,6 @@ PYBIND11_MODULE(ai_engine, module) {
         .def_readwrite("capture_two", &HeuristicWeights::capture_two)
         .def_readwrite("capture_three", &HeuristicWeights::capture_three)
         .def_readwrite("capture_four", &HeuristicWeights::capture_four)
-        .def_readwrite("capture_five", &HeuristicWeights::capture_five)
         .def_readwrite("stone_capture", &HeuristicWeights::stone_capture)
         .def_readwrite("central_position", &HeuristicWeights::central_position);
 
@@ -90,9 +89,9 @@ PYBIND11_MODULE(ai_engine, module) {
     module.def("handle_same_player_adjacent_cell", &handle_same_player_adjacent_cell, "Handle alignment if adjacent cell is same player");
     module.def("get_alignment", &get_alignment, "Get alignments of cell");
     module.def("check_alignment", &check_alignment, "Add alignment in player situation if exists");
-
     module.def("get_capture_possibilities", &get_capture_possibilities, "Get if an alignment is a possibility of captures");
-    module.def("check_captures", &check_captures, "Get the count of possibilities of capture");
+
+    // module.def("check_captures", &check_captures, "Get the count of possibilities of capture");
 
     module.def("check_central_position", &check_central_position, "Get how a position is central or not");
 }

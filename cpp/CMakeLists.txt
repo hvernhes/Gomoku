@@ -15,7 +15,6 @@ pybind11_add_module(
     src/constants.cpp
     src/evaluation.cpp
     src/alignments.cpp
-    src/captures.cpp
     src/central_position.cpp
 )
 

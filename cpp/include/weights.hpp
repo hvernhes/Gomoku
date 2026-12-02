@@ -17,7 +17,6 @@ struct HeuristicWeights {
     int capture_two;
     int capture_three;
     int capture_four;
-    int capture_five;
 
     int stone_capture;
     int central_position;

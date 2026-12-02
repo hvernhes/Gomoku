@@ -1,5 +1,7 @@
+from src.ai.minimax import best_move
 from src.ai.weights import HeuristicWeights
 from src.game.Board import Board
+from board import BLACK
 
 
 def play_game(
@@ -9,13 +11,22 @@ def play_game(
 
     board = Board()
 
-    board.play(player1, player2)
-    result = board.compute_result()
+    while not board.is_full():
+        player = board.current_player
 
-    if result == 1:
-        return "loss"
-    elif result == 2:
-        return "win"
+        if player == BLACK:
+            weights = player1
+        else:
+            weights = player2
+
+        cell = best_move(board, weights)
+        board.play(cell)
+
+        winner = board.winner()
+        if winner == 1:
+            return "loss"
+        elif winner == 2:
+            return "win"
 
     return "draw"
 
@@ -24,7 +35,7 @@ def fitness(
         individual: HeuristicWeights,
         opponents: list[HeuristicWeights],
         number_of_games: int = 5
-) -> int:
+) -> float:
 
     wins = 0
     draws = 0
@@ -41,5 +52,7 @@ def fitness(
                 losses += 1
 
     total_games = wins + draws + losses
+    print(f"Total games: {total_games}, wins: {wins}, losses: {losses}, draws: {draws}")
 
+    print(f"Fitness score: {(wins + 0.5 * draws) / total_games}")
     return (wins + 0.5 * draws) / total_games

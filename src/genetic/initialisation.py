@@ -1,5 +1,4 @@
 import random
-import numpy as np
 from src.ai.weights import HeuristicWeights
 from heuristic import (
     THREE_BLOCKED_STONES,
@@ -13,11 +12,8 @@ from heuristic import (
     CAPTURE_TWO,
     CAPTURE_THREE,
     CAPTURE_FOUR,
-    STONE_CAPTURE,
-    CENTRAL_POSITION
+    STONE_CAPTURE
 )
-
-
 
 
 def _generate_individual(
@@ -25,19 +21,18 @@ def _generate_individual(
 
     return HeuristicWeights(
         three_blocked_stones=random.randint(0, THREE_BLOCKED_STONES),
-        three_half_blocked_stones=random.randint(0, THREE_HALF_BLOCKED_STONES),
-        three_open_stones=random.randint(0, THREE_OPEN_STONES),
-        four_blocked_stones=random.randint(0, FOUR_BLOCKED_STONES),
-        four_half_blocked_stones=random.randint(0, FOUR_HALF_BLOCKED_STONES),
-        four_open_stones=random.randint(0, FOUR_OPEN_STONES),
-        five_open_stones=random.randint(0, FIVE_OPEN_STONES),
+        three_half_blocked_stones=random.randint(THREE_BLOCKED_STONES, THREE_HALF_BLOCKED_STONES),
+        three_open_stones=random.randint(THREE_HALF_BLOCKED_STONES, THREE_OPEN_STONES),
+        four_blocked_stones=random.randint(THREE_BLOCKED_STONES, FOUR_BLOCKED_STONES),
+        four_half_blocked_stones=random.randint(FOUR_BLOCKED_STONES, FOUR_HALF_BLOCKED_STONES),
+        four_open_stones=random.randint(FOUR_HALF_BLOCKED_STONES, FOUR_OPEN_STONES),
+        five_open_stones=random.randint(FOUR_OPEN_STONES, FIVE_OPEN_STONES),
         capture_one=random.randint(0, CAPTURE_ONE),
-        capture_two=random.randint(0, CAPTURE_TWO),
-        capture_three=random.randint(0, CAPTURE_THREE),
-        capture_four=random.randint(0, CAPTURE_FOUR),
-        capture_five=np.inf,
+        capture_two=random.randint(CAPTURE_ONE, CAPTURE_TWO),
+        capture_three=random.randint(CAPTURE_TWO, CAPTURE_THREE),
+        capture_four=random.randint(CAPTURE_THREE, CAPTURE_FOUR),
         stone_capture=random.randint(0, STONE_CAPTURE),
-        central_position=random.randint(0, CENTRAL_POSITION),
+        central_position=random.randint(0, 10),
     )
 
 

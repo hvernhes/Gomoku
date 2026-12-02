@@ -11,6 +11,7 @@ def select_bests(
         key=lambda item: item[0],
         reverse=True
     )
+    print(ranked)
 
     return [
         individual

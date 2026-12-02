@@ -26,6 +26,9 @@ run: build
 tests: build
 	PYTHONPATH=.:$(BUILD_DIR) pytest -v -s
 
+train: build
+	PYTHONPATH=$(BUILD_DIR) $(PYTHON) -m src.genetic.genetic_algorithm
+
 # Remove generated build files
 clean:
 	rm -rf $(BUILD_DIR)

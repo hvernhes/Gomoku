@@ -5,6 +5,47 @@
 #include "structures.hpp"
 
 
+void    get_capture_possibilities(
+    const std::vector<std::vector<int>> &grid,
+    const Coordinate first_adjacent_cell,
+    const std::pair<int, int> direction,
+    CellState opponent,
+    PlayerSituation &player_situation
+) {
+    bool    valid_direction = true;
+
+    for (int i = 1; i < 3; i++) {
+        const auto  next_cell = get_cell_state(
+            grid,
+            first_adjacent_cell.row + i * direction.first,
+            first_adjacent_cell.column + i * direction.second
+        );
+
+        if (!next_cell) {
+            valid_direction = false;
+            break;
+        }
+
+        if (i == 1) {
+            if (*next_cell != opponent) {
+                valid_direction = false;
+                break;
+            }
+        }
+
+        else {
+            if (*next_cell != EMPTY) {
+                valid_direction = false;
+                break;
+            }
+        }
+    }
+    if (valid_direction) {
+        player_situation.possible_captures++;
+    }
+}
+
+
 std::optional<CellState> get_cell_state(
     const std::vector<std::vector<int>> &grid,
     int row,
@@ -31,32 +72,51 @@ std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
     CellState player,
-    CellState opponent
+    CellState opponent,
+    PlayerSituation &player_situation
 ) {
     std::vector<Coordinate> cells{starting_cell};
     bool                    has_hole = false;
     bool                    second_blocked_end = false;
 
     for (int i = 1; i < 6; i++) {
-        const auto  adjacent_cell = get_cell_state(
-            grid,
+        const Coordinate    adjacent_cell = {
             starting_cell.row + i * direction.first,
             starting_cell.column + i * direction.second
+        };
+        const auto  adjacent_cell_state = get_cell_state(
+            grid,
+            adjacent_cell.row,
+            adjacent_cell.column
         );
         
-        if (!adjacent_cell || *adjacent_cell == opponent) {
+        if (!adjacent_cell_state) {
+            second_blocked_end = true;
+            break;
+        }
+        
+        else if (*adjacent_cell_state == opponent) {
+            if (*adjacent_cell_state == opponent) {
+                get_capture_possibilities(
+                    grid,
+                    adjacent_cell,
+                    direction,
+                    opponent,
+                    player_situation
+                );
+            }
             second_blocked_end = true;
             break;
         }
 
-        else if (*adjacent_cell == player) {
+        else if (*adjacent_cell_state == player) {
             cells.push_back({
                 starting_cell.row + i * direction.first,
                 starting_cell.column + i * direction.second
             });
         }
         
-        else if (*adjacent_cell == EMPTY) {
+        else if (*adjacent_cell_state == EMPTY) {
             const auto  second_adjacent_cell = get_cell_state(
                 grid,
                 starting_cell.row + (i + 1) * direction.first,
@@ -144,14 +204,16 @@ std::vector<Alignment>  add_alignment(
     const std::pair<int, int> direction,
     CellState player,
     CellState opponent,
-    bool first_end_blocked
+    bool first_end_blocked,
+    PlayerSituation &player_situation
 ) {
     auto [cells, has_hole, second_end_blocked] = get_alignment_properties(
         grid,
         starting_cell,
         direction,
         player,
-        opponent
+        opponent,
+        player_situation
     );
 
     if (cells.size() >= 3) {
@@ -179,8 +241,28 @@ std::vector<Alignment>  handle_blocked_adjacent_cell(
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
     CellState player,
-    CellState opponent
+    CellState opponent,
+    std::optional<Coordinate> adjacent_cell,
+    PlayerSituation &player_situation
 ) {
+
+    if (adjacent_cell) {
+        const auto  adjacent_cell_state = get_cell_state(
+            grid,
+            adjacent_cell->row,
+            adjacent_cell->column
+        );
+        if (adjacent_cell_state && *adjacent_cell_state == opponent) {
+            get_capture_possibilities(
+                grid,
+                *adjacent_cell,
+                direction,
+                opponent,
+                player_situation
+            );
+        }
+    }
+
     const std::pair<int, int>   opposite_direction = {
         -direction.first,
         -direction.second
@@ -192,7 +274,8 @@ std::vector<Alignment>  handle_blocked_adjacent_cell(
         opposite_direction,
         player,
         opponent,
-        true
+        true,
+        player_situation
     );
 
     return alignments;
@@ -205,7 +288,8 @@ std::vector<Alignment>  handle_empty_adjacent_cell(
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
     CellState player,
-    CellState opponent
+    CellState opponent,
+    PlayerSituation &player_situation
 ) {
     auto [sign, blocked] = start_of_alignment(
         grid,
@@ -226,7 +310,8 @@ std::vector<Alignment>  handle_empty_adjacent_cell(
             good_direction,
             player,
             opponent,
-            blocked
+            blocked,
+            player_situation
         );
     }
 
@@ -240,7 +325,8 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
     CellState player,
-    CellState opponent
+    CellState opponent,
+    PlayerSituation &player_situation
 ) {
     std::pair<int, int>   opposite_direction = {
         -direction.first,
@@ -260,7 +346,8 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
             direction,
             player,
             opponent,
-            true
+            true,
+            player_situation
         );
     }
 
@@ -278,7 +365,8 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
                 direction,
                 player,
                 opponent,
-                false
+                false,
+                player_situation
             );
         }
     }
@@ -290,48 +378,57 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
 std::vector<Alignment>  get_alignment(
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
-    CellState player
+    CellState player,
+    PlayerSituation &player_situation
 ) {
     std::vector<Alignment>  alignments;
     CellState               opponent = opponent_of(player);
 
     for (const auto direction : AXES) {
-        const auto  adjacent_cell = get_cell_state(
-            grid,
+        const Coordinate    adjacent_cell = {
             starting_cell.row + direction.first,
             starting_cell.column + direction.second
+        };
+        const auto  adjacent_cell_state = get_cell_state(
+            grid,
+            adjacent_cell.row,
+            adjacent_cell.column
         );
 
-        if (!adjacent_cell || *adjacent_cell == opponent) {
+        if (!adjacent_cell_state || *adjacent_cell_state == opponent) {
             handle_blocked_adjacent_cell(
                 alignments,
                 grid,
                 starting_cell,
                 direction,
                 player,
-                opponent
+                opponent,
+                adjacent_cell,
+                player_situation
             );
         }
 
-        else if (*adjacent_cell == EMPTY) {
+        else if (*adjacent_cell_state == EMPTY) {
             handle_empty_adjacent_cell(
                 alignments,
                 grid,
                 starting_cell,
                 direction,
                 player,
-                opponent
+                opponent,
+                player_situation
             );
         }
 
-        else if (*adjacent_cell == player) {
+        else if (*adjacent_cell_state == player) {
             handle_same_player_adjacent_cell(
                 alignments,
                 grid,
                 starting_cell,
                 direction,
                 player,
-                opponent
+                opponent,
+                player_situation
             );
         }
     }
@@ -349,7 +446,8 @@ PlayerSituation check_alignment(
     std::vector<Alignment> alignments = get_alignment(
         grid,
         cell,
-        player
+        player,
+        player_situation
     );
 
     for (const Alignment &alignment : alignments) {
