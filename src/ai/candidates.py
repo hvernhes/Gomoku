@@ -23,12 +23,15 @@ def candidate_cells(
     """Cases vides a distance <= radius d'une pierre (des deux couleurs).
     Plateau sans pierre : le centre. Rien n'est modifie."""
 
+    # One copy of the grid as real lists: reading the board cell by cell
+    # would cross into the C++ board for each cell.
+    grid = board.to_lists()
     last = NUMBER_OF_CELLS - 1
     has_stone = False
     marked = set()
     for row in range(NUMBER_OF_CELLS):
         for col in range(NUMBER_OF_CELLS):
-            if board.grid[row][col] == EMPTY:
+            if grid[row][col] == EMPTY:
                 continue
             has_stone = True
             # Le carre autour de la pierre, coupe aux bords du plateau.
@@ -36,7 +39,7 @@ def candidate_cells(
                 for c in range(
                     max(0, col - radius), min(last, col + radius) + 1
                 ):
-                    if board.grid[r][c] == EMPTY:
+                    if grid[r][c] == EMPTY:
                         marked.add((r, c))
 
     if not has_stone:

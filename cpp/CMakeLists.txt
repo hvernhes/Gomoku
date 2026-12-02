@@ -12,7 +12,13 @@ find_package(pybind11 CONFIG REQUIRED)
 pybind11_add_module(
     ai_engine
     bindings.cpp
+    src/board.cpp
+    src/candidates.cpp
+    src/config.cpp
     src/constants.cpp
+    src/evaluator.cpp
+    src/move_ordering.cpp
+    src/search.cpp
     src/evaluation.cpp
     src/alignments.cpp
     src/captures.cpp

@@ -1,8 +1,8 @@
 import pygame
 import sys
 from board import WHITE
-from src.ai.weights import generate_weights
 from src.game.GameState import GameState
+from src.helpers.config import load_config
 from src.helpers.events import process_events
 from src.helpers.initialisation import initialize_display
 from src.ui.window import draw_all_window
@@ -18,13 +18,20 @@ def main(
     """Lance la partie. ai_player = couleur jouee par l'IA, ou None pour un
     hotseat (deux humains)."""
 
+    # The settings come first: an invalid gomoku.conf must stop the program
+    # with a clear message, before any window is opened.
+    try:
+        config = load_config()
+    except (ValueError, RuntimeError) as error:
+        print(error, file=sys.stderr)
+        return 2
+
     pygame.init()
     state = None
 
     try:
         screen, fonts, ghosts, overlay, clock, layout = initialize_display()
-        weights = generate_weights() if ai_player else None
-        state = GameState.new(ai_player, weights)
+        state = GameState.new(ai_player, config)
 
         running = True
         while running:

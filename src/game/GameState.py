@@ -1,15 +1,12 @@
 import time
 from dataclasses import dataclass
-from src.ai.minimax import (
-    DEFAULT_DEPTH,
-    best_move
-)
-from src.ai.weights import HeuristicWeights
+import ai_engine
 from src.game.Board import Board
 from src.helpers.computation import (
     compute_forbidden,
     compute_result
 )
+from src.helpers.config import load_config
 from src.helpers.game_log import (
     new_log_path,
     save_game_log
@@ -25,24 +22,31 @@ class GameState:
     ai_times: list[float]   # duree de reflexion de l'IA a chaque coup (s)
     log_path: str
     ai_player: int | None   # couleur de l'IA, None en hotseat
-    weights: HeuristicWeights | None
     depth: int              # profondeur de recherche de l'IA (journalisee)
+    searcher: ai_engine.Searcher | None   # recherche C++, None en hotseat
 
     @classmethod
     def new(
             cls,
             ai_player: int | None,
-            weights: HeuristicWeights | None,
-            depth: int = DEFAULT_DEPTH
+            config: ai_engine.Config | None = None
     ) -> "GameState":
+        """New game. `config`: the settings (depth, radius of the candidate
+        cells, heuristic weights); by default the ones of gomoku.conf."""
 
-        if ai_player is None and weights is not None:
-            raise ValueError("No weights needed in hotseat mode")
-
-        if ai_player is not None and weights is None:
-            raise ValueError("AI weights are required")
-
+        if config is None:
+            config = load_config()
         board, result, forbidden = iniatilze_game()
+        # The search lives in C++ (same algorithm as src/ai/minimax.py). One
+        # searcher for the whole game: it keeps nothing between two searches.
+        searcher = (
+            ai_engine.Searcher(
+                config.weights,
+                config.candidate_radius
+            )
+            if ai_player is not None
+            else None
+        )
 
         return cls(
             board,
@@ -51,8 +55,8 @@ class GameState:
             [],
             new_log_path(),
             ai_player,
-            weights,
-            depth
+            config.depth,
+            searcher
         )
 
     def is_ai_turn(
@@ -121,11 +125,11 @@ class GameState:
             self
     ) -> None:
 
-        if self.weights is None:
-            raise RuntimeError("AI weights are not configured")
+        if self.searcher is None:
+            raise RuntimeError("AI search is not configured")
 
         start = time.perf_counter()
-        cell = best_move(self.board, self.weights, self.depth)
+        cell = self.board.best_move(self.searcher, self.depth)
         self.ai_times.append(time.perf_counter() - start)
         if cell is None:
             # Aucun coup legal alors que la partie n'est pas finie :
