@@ -46,6 +46,7 @@ std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
         
         if (!adjacent_cell || *adjacent_cell == opponent) {
             second_blocked_end = true;
+            break;
         }
 
         else if (*adjacent_cell == player) {
