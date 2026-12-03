@@ -1,31 +1,48 @@
-from src.ai.minimax import best_move
-from src.ai.weights import HeuristicWeights
-from src.game.Board import Board
-from board import BLACK
+import ai_engine
+from src.ai.weights import (
+    HeuristicWeights,
+    convert_weights
+)
 
 
 def play_game(
-        player1: HeuristicWeights,
-        player2: HeuristicWeights
+    player1: HeuristicWeights,
+    player2: HeuristicWeights,
 ) -> str:
 
-    board = Board()
+    board = ai_engine.Board()
+    top_k = ai_engine.TopK(
+        start=8,
+        step=1,
+        floor=4
+    )
 
+    searchers = {
+        ai_engine.CellState.BLACK: ai_engine.Searcher(
+            convert_weights(player1),
+            top_k=top_k
+        ),
+        ai_engine.CellState.WHITE: ai_engine.Searcher(
+            convert_weights(player2),
+            top_k=top_k
+        ),
+    }
     while not board.is_full():
         player = board.current_player
+        searcher = searchers[player]
 
-        if player == BLACK:
-            weights = player1
-        else:
-            weights = player2
+        move = searcher.best_move(board, 6)
+        if move is None:
+            break
 
-        cell = best_move(board, weights)
-        board.play(cell)
-
+        row, column = move
+        board.play(row, column)
+    
         winner = board.winner()
-        if winner == 1:
+        if winner == int(ai_engine.CellState.BLACK):
             return "loss"
-        elif winner == 2:
+
+        elif winner == int(ai_engine.CellState.WHITE):
             return "win"
 
     return "draw"
@@ -52,7 +69,5 @@ def fitness(
                 losses += 1
 
     total_games = wins + draws + losses
-    print(f"Total games: {total_games}, wins: {wins}, losses: {losses}, draws: {draws}")
 
-    print(f"Fitness score: {(wins + 0.5 * draws) / total_games}")
     return (wins + 0.5 * draws) / total_games

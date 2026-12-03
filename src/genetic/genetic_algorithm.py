@@ -8,26 +8,31 @@
 #    Tu combines les poids de deux parents pour creer un nouvel individu.
 # Mutation
 #    Tu modifies aleatoirement quelques poids pour introduire de nouvelles possibilites.
+import json
+from pathlib import Path
 from src.ai.weights import generate_weights
 from src.genetic.crossover import create_next_generation
 from src.genetic.evaluation import fitness
 from src.genetic.initialisation import generate_population
 from src.genetic.selection import select_bests
+from src.genetic.save import save_bests
 
-
-POPULATION_SIZE = 10
-EPOCHS = 5
+POPULATION_SIZE = 50
+EPOCHS = 100
 
 
 def train():
-
-    print("TRAIN!")
 
     individuals = generate_population(POPULATION_SIZE)
     reference = generate_weights()
     opponents = generate_population(2) + [reference]
 
+    results = []
+    results_path = Path("results/training_results_6.json")
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+
     for generation in range(EPOCHS):
+        print(f"Generation = {generation + 1}")
 
         strengths = [
             fitness(individual, opponents)
@@ -37,9 +42,17 @@ def train():
         best_score = max(strengths)
         print(f"Generation {generation + 1}: best fitness = {best_score}")
 
-        bests = select_bests(individuals, strengths)
+        generation_results = save_bests(
+            individuals,
+            strengths,
+            generation + 1
+        )
+        results.append(generation_results)
+        with results_path.open("w") as file:
+            json.dump(results, file, indent=4)
 
-        individuals = create_next_generation(bests)
+        bests = select_bests(individuals, strengths)
+        individuals = create_next_generation(bests, POPULATION_SIZE)
 
 
 if __name__ == "__main__":
