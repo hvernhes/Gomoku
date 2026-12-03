@@ -11,8 +11,14 @@ struct Config {
     int                 depth = 4;
     int                 candidate_radius = 1;
 
-    // Weights of the evaluation. Read and checked, but the game does not use
-    // them yet (it still takes its weights from heuristic.py).
+    // Moves explored per node: K = max(top_k_floor, top_k_start - top_k_step
+    // * layer), layer = moves played since the root. top_k_start = 0 means
+    // every move is explored (see TopK in search.hpp).
+    int                 top_k_start = 0;
+    int                 top_k_step = 0;
+    int                 top_k_floor = 0;
+
+    // Weights of the evaluation (used by the game's search).
     HeuristicWeights    weights = {
         5, 10, 50,                          // three: blocked, half, open
         40, 200, 2000,                      // four: blocked, half, open

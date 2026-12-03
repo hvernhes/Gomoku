@@ -34,23 +34,30 @@ private:
 MoveSource::MoveSource(
     Board &board,
     int radius,
-    const HeuristicWeights &weights
+    const HeuristicWeights &weights,
+    int limit
 )
     : board_(board),
       weights_(weights),
-      moves_(candidate_cells(board, radius))
+      moves_(candidate_cells(board, radius)),
+      limit_(limit)
 {
     order_moves(board_, moves_, weights_);
 }
 
 
 bool    MoveSource::next(Coordinate &cell) {
+    if (limit_ > 0 && given_ >= limit_) {
+        return false;
+    }
+
     while (true) {
         while (index_ < moves_.count) {
             const Coordinate    candidate = moves_.cells[index_++];
 
             if (board_.is_legal(candidate.row, candidate.column)) {
                 found_ = true;
+                ++given_;
                 cell = candidate;
                 return true;
             }
@@ -79,12 +86,28 @@ bool    MoveSource::next(Coordinate &cell) {
 Searcher::Searcher(
     const HeuristicWeights &weights,
     int radius,
-    bool capture_difference
+    bool capture_difference,
+    TopK top_k
 )
     : evaluator_(weights),
       radius_(radius),
-      capture_difference_(capture_difference)
+      capture_difference_(capture_difference),
+      top_k_(top_k)
 {
+}
+
+
+// K for a node `layer` moves below the root; 0 = explore every move. Never
+// below 1 once a cap is set, so a badly tuned file cannot turn the cap off
+// (a result of 0 would mean "no limit") or leave a node without any move.
+int     Searcher::moves_limit(int layer) const {
+    if (top_k_.start <= 0) {
+        return 0;
+    }
+
+    const int   k = std::max(top_k_.floor, top_k_.start - top_k_.step * layer);
+
+    return std::max(1, k);
 }
 
 
@@ -133,7 +156,10 @@ double  Searcher::minimax(
     const bool  maximizing = board.current_player() == ai_player;
     double      best = maximizing ? -INFINITY_SCORE : INFINITY_SCORE;
     bool        tried = false;
-    MoveSource  moves(board, radius_, evaluator_.weights());
+    MoveSource  moves(
+        board, radius_, evaluator_.weights(),
+        moves_limit(root_depth_ - depth)
+    );
     Coordinate  cell;
 
     while (moves.next(cell)) {
@@ -177,12 +203,15 @@ std::optional<Coordinate>   Searcher::best_move(Board &board, int depth) {
 
     stats_ = SearchStats();
     root_scores_.clear();
+    root_depth_ = depth;
 
     const CellState             ai_player = board.current_player();
     double                      alpha = -INFINITY_SCORE;
     double                      best_score = -INFINITY_SCORE;
     std::optional<Coordinate>   best;
-    MoveSource                  moves(board, radius_, evaluator_.weights());
+    MoveSource                  moves(
+        board, radius_, evaluator_.weights(), moves_limit(0)
+    );
     Coordinate                  cell;
 
     while (moves.next(cell)) {
@@ -207,6 +236,7 @@ std::optional<Coordinate>   Searcher::best_move(Board &board, int depth) {
 
 double  Searcher::score(Board &board, int depth, CellState ai_player) {
     stats_ = SearchStats();
+    root_depth_ = depth;
 
     return minimax(board, depth, ai_player, -INFINITY_SCORE, INFINITY_SCORE);
 }

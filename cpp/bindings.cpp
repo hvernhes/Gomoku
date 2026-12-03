@@ -314,6 +314,9 @@ PYBIND11_MODULE(ai_engine, module) {
         .def(py::init<>())
         .def_readwrite("depth", &Config::depth)
         .def_readwrite("candidate_radius", &Config::candidate_radius)
+        .def_readwrite("top_k_start", &Config::top_k_start)
+        .def_readwrite("top_k_step", &Config::top_k_step)
+        .def_readwrite("top_k_floor", &Config::top_k_floor)
         .def_readwrite("weights", &Config::weights);
     module.def("load_config", &load_config, py::arg("path"),
         "Read a settings file (gomoku.conf); ValueError if it is not valid");
@@ -324,12 +327,25 @@ PYBIND11_MODULE(ai_engine, module) {
     module.attr("WIN_SCORE") = WIN_SCORE;
     module.attr("EVALUATION_LIMIT") = EVALUATION_LIMIT;
 
+    // Moves explored per node: K = max(floor, start - step * layer); start = 0
+    // means every move is explored.
+    py::class_<TopK>(module, "TopK")
+        .def(
+            py::init([](int start, int step, int floor) {
+                return TopK{start, step, floor};
+            }),
+            py::arg("start") = 0,
+            py::arg("step") = 0,
+            py::arg("floor") = 0
+        );
+
     py::class_<Searcher>(module, "Searcher")
         .def(
-            py::init<const HeuristicWeights &, int, bool>(),
+            py::init<const HeuristicWeights &, int, bool, TopK>(),
             py::arg("weights"),
             py::arg("radius") = CANDIDATE_RADIUS,
-            py::arg("capture_difference") = false
+            py::arg("capture_difference") = false,
+            py::arg("top_k") = TopK()
         )
         .def("best_move", [](Searcher &searcher, Board &board, int depth) -> py::object {
             const auto  move = searcher.best_move(board, depth);

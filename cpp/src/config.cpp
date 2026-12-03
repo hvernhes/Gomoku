@@ -13,6 +13,8 @@
 namespace {
 
 constexpr int   MAX_DEPTH = 32;
+// A node cannot have more moves than the board has cells.
+constexpr int   MAX_MOVES = NUMBER_OF_CELLS * NUMBER_OF_CELLS;
 // 400 alignments of 1 000 000 stay far below the limit of an int.
 constexpr int   MAX_WEIGHT = 1'000'000;
 
@@ -71,6 +73,9 @@ Config  parse_config(const std::string &text, const std::string &source) {
     const std::map<std::string, Setting>    settings = {
         {"depth", {&config.depth, 1, MAX_DEPTH}},
         {"candidate_radius", {&config.candidate_radius, 0, NUMBER_OF_CELLS - 1}},
+        {"top_k_start", {&config.top_k_start, 0, MAX_MOVES}},
+        {"top_k_step", {&config.top_k_step, 0, MAX_MOVES}},
+        {"top_k_floor", {&config.top_k_floor, 0, MAX_MOVES}},
         {"three_blocked_stones", {&config.weights.three_blocked_stones, 0, MAX_WEIGHT}},
         {"three_half_blocked_stones", {&config.weights.three_half_blocked_stones, 0, MAX_WEIGHT}},
         {"three_open_stones", {&config.weights.three_open_stones, 0, MAX_WEIGHT}},
