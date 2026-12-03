@@ -17,7 +17,7 @@ struct Config {
         5, 10, 50,                          // three: blocked, half, open
         40, 200, 2000,                      // four: blocked, half, open
         100000,                             // five
-        10, 100, 500, 1000, 100000,         // capture counts
+        10, 100, 500, 1000,                 // capture counts
         300,                                // stone capture
         1                                   // central position
     };

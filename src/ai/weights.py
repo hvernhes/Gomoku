@@ -11,7 +11,6 @@ from heuristic import (
     CAPTURE_TWO,
     CAPTURE_THREE,
     CAPTURE_FOUR,
-    CAPTURE_FIVE,
     STONE_CAPTURE,
     CENTRAL_POSITION
 )

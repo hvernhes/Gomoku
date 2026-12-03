@@ -82,7 +82,6 @@ Config  parse_config(const std::string &text, const std::string &source) {
         {"capture_two", {&config.weights.capture_two, 0, MAX_WEIGHT}},
         {"capture_three", {&config.weights.capture_three, 0, MAX_WEIGHT}},
         {"capture_four", {&config.weights.capture_four, 0, MAX_WEIGHT}},
-        {"capture_five", {&config.weights.capture_five, 0, MAX_WEIGHT}},
         {"stone_capture", {&config.weights.stone_capture, 0, MAX_WEIGHT}},
         {"central_position", {&config.weights.central_position, 0, MAX_WEIGHT}},
     };
