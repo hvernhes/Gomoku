@@ -10,3 +10,7 @@ logs/
 
 # Fichiers systeme macOS
 .DS_Store
+
+# Module C++ compile (make build)
+cpp/build/
+

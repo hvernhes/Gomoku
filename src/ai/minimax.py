@@ -1,5 +1,4 @@
 """Minimax avec elagage alpha-beta : choisit le coup du joueur courant."""
-import random
 import ai_engine
 
 from board import (
@@ -27,7 +26,9 @@ WIN_SCORE = 1_000_000
 # toujours et que min / max restent fiables.
 EVALUATION_LIMIT = WIN_SCORE // 2
 
-DEFAULT_DEPTH = 2
+# Default depth of the Python search (the debug tool and the tests): the one of
+# the C++ settings.
+DEFAULT_DEPTH = ai_engine.default_config().depth
 
 
 def evaluate(
@@ -37,8 +38,9 @@ def evaluate(
         ai_player: int
 ) -> float:
     """Note d'une position non terminale, du point de vue de `ai_player`
-    (plus c'est grand, mieux c'est pour lui). Adaptateur vers l'heuristique,
-    avec un tout petit hasard pour departager les coups a egalite."""
+    (plus c'est grand, mieux c'est pour lui). Adaptateur vers l'heuristique :
+    note bornee, nan ramene a 0. Aucun hasard : a note egale, la recherche
+    garde le premier coup dans l'ordre du tri."""
 
     captures = [
         board.captures[BLACK],
@@ -46,12 +48,12 @@ def evaluate(
     ]
     player = ai_engine.CellState(ai_player)
     # score = evaluation(board.grid, weights, board.captures, ai_player)
-    score = ai_engine.evaluation(board.grid, weights, captures, player)
+    score = ai_engine.evaluation(board.to_lists(), weights, captures, player)
     if score != score:
         score = 0.0
     score = max(-EVALUATION_LIMIT, min(EVALUATION_LIMIT, score))
 
-    return score + random.random() * 0.01
+    return score
 
 
 def _empty_cells(
@@ -61,11 +63,13 @@ def _empty_cells(
     (couteux) n'est verifie qu'au moment d'essayer un coup. Sert de repli
     quand aucun candidat n'est jouable (voir _moves_to_try)."""
 
+    grid = board.to_lists()
+
     return [
         Cell(row, col)
         for row in range(NUMBER_OF_CELLS)
         for col in range(NUMBER_OF_CELLS)
-        if board.grid[row][col] == EMPTY
+        if grid[row][col] == EMPTY
     ]
 
 

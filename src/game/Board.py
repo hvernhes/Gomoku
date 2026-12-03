@@ -1,290 +1,356 @@
-"""Plateau de Gomoku : grille 19x19, joueur courant, captures et historique."""
+"""Gomoku board: a thin Python wrapper around the C++ board (ai_engine.Board).
+
+The state and the rules live in the C++ board. This class keeps the interface
+of the old Python board (kept as PythonBoard.py, the reference of the C++
+version) so that the interface, GameState, the log and the tests do not have
+to change. `grid`, `captures` and `history` are small view objects: reading
+and writing them goes straight to the C++ board, so `board.grid[row][col] =
+BLACK` still sets a stone.
+"""
+from collections.abc import MutableMapping, Sequence
+
+import ai_engine
+
 from board import (
-    NUMBER_OF_CELLS,
-    EMPTY,
     BLACK,
-    WHITE,
-    DIRECTIONS,
-    AXES,
-    ALIGN_TO_WIN,
-    CAPTURES_TO_WIN
+    EMPTY,
+    NUMBER_OF_CELLS,
+    WHITE
 )
 from src.game.Cell import Cell
-from src.helpers.utils import (
-    opponent_of,
-    in_bounds
-)
+
+PLAYERS = (BLACK, WHITE)
+
+
+def _normalize(index: int, size: int) -> int:
+    """Negative indexes count from the end, like in a list."""
+
+    if index < 0:
+        index += size
+    if not 0 <= index < size:
+        raise IndexError("index out of range")
+
+    return index
+
+
+class RowView:
+    """One row of the grid. Reads and writes go to the C++ board."""
+
+    __slots__ = ("_core", "_row")
+
+    def __init__(self, core: ai_engine.Board, row: int) -> None:
+        self._core = core
+        self._row = row
+
+    def __len__(self) -> int:
+        return NUMBER_OF_CELLS
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return [
+                self._core.get_cell_state(self._row, column)
+                for column in range(*index.indices(NUMBER_OF_CELLS))
+            ]
+
+        return self._core.get_cell_state(
+            self._row,
+            _normalize(index, NUMBER_OF_CELLS)
+        )
+
+    def __setitem__(self, index, value) -> None:
+        if isinstance(index, slice):
+            columns = range(*index.indices(NUMBER_OF_CELLS))
+            values = list(value)
+            if len(values) != len(columns):
+                raise ValueError("a row has a fixed size")
+            for column, state in zip(columns, values):
+                self._core.set_cell(self._row, column, state)
+        else:
+            self._core.set_cell(
+                self._row,
+                _normalize(index, NUMBER_OF_CELLS),
+                value
+            )
+
+    def __iter__(self):
+        for column in range(NUMBER_OF_CELLS):
+            yield self._core.get_cell_state(self._row, column)
+
+    def __eq__(self, other) -> bool:
+        try:
+            return list(self) == list(other)
+        except TypeError:
+            return NotImplemented
+
+    __hash__ = None
+
+    def __repr__(self) -> str:
+        return repr(list(self))
+
+
+class GridView:
+    """The grid as a list of rows (`grid[row][column]`)."""
+
+    __slots__ = ("_core",)
+
+    def __init__(self, core: ai_engine.Board) -> None:
+        self._core = core
+
+    def __len__(self) -> int:
+        return NUMBER_OF_CELLS
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return [
+                RowView(self._core, row)
+                for row in range(*index.indices(NUMBER_OF_CELLS))
+            ]
+
+        return RowView(self._core, _normalize(index, NUMBER_OF_CELLS))
+
+    def __iter__(self):
+        for row in range(NUMBER_OF_CELLS):
+            yield RowView(self._core, row)
+
+    def __eq__(self, other) -> bool:
+        try:
+            return [list(row) for row in self] == [list(row) for row in other]
+        except TypeError:
+            return NotImplemented
+
+    __hash__ = None
+
+    def __repr__(self) -> str:
+        return repr([list(row) for row in self])
+
+
+class CapturesView(MutableMapping):
+    """Stones captured BY each player: {BLACK: n, WHITE: n}."""
+
+    def __init__(self, core: ai_engine.Board) -> None:
+        self._core = core
+
+    def __getitem__(self, player):
+        if player not in PLAYERS:
+            raise KeyError(player)
+
+        return self._core.get_captures(player)
+
+    def __setitem__(self, player, count) -> None:
+        if player not in PLAYERS:
+            raise KeyError(player)
+        self._core.set_captures(player, count)
+
+    def __delitem__(self, player) -> None:
+        raise TypeError("captures cannot be deleted")
+
+    def __iter__(self):
+        return iter(PLAYERS)
+
+    def __len__(self) -> int:
+        return len(PLAYERS)
+
+    def __repr__(self) -> str:
+        return repr(dict(self))
+
+
+class HistoryView(Sequence):
+    """The moves played, oldest first: (row, column, [captured Cell, ...])."""
+
+    def __init__(self, core: ai_engine.Board) -> None:
+        self._core = core
+
+    def __len__(self) -> int:
+        return self._core.history_size()
+
+    def __getitem__(self, index):
+        size = len(self)
+        if isinstance(index, slice):
+            return [self[i] for i in range(*index.indices(size))]
+
+        row, column, captured = self._core.history_entry(
+            _normalize(index, size)
+        )
+
+        return (row, column, [Cell(r, c) for r, c in captured])
+
+    def __eq__(self, other) -> bool:
+        try:
+            return list(self) == list(other)
+        except TypeError:
+            return NotImplemented
+
+    __hash__ = None
+
+    def __repr__(self) -> str:
+        return repr(list(self))
 
 
 class Board:
     def __init__(
             self
     ) -> None:
-        # grid[row][col] contient EMPTY, BLACK ou WHITE (indices de 0 a 18).
-        # Une liste par ligne : [[EMPTY] * N] * N copierait la MEME ligne N fois.
-        self.grid = [[EMPTY] * NUMBER_OF_CELLS for _ in range(NUMBER_OF_CELLS)]
-        self.current_player = BLACK
-        # Nombre de pierres capturees PAR chaque joueur (une paire = 2).
-        self.captures = {BLACK: 0, WHITE: 0}
-        # Pile des coups joues : le dernier element est le plus recent.
-        # Chaque entree est (row, col, captured), captured = pierres retirees.
-        self.history = []
+        self._core = ai_engine.Board()
+        self._grid = GridView(self._core)
+        self._captures = CapturesView(self._core)
+        self._history = HistoryView(self._core)
+
+    @property
+    def grid(self) -> GridView:
+        return self._grid
+
+    @property
+    def current_player(self) -> int:
+        return self._core.current_player
+
+    @current_player.setter
+    def current_player(self, player: int) -> None:
+        self._core.current_player = player
+
+    @property
+    def captures(self) -> CapturesView:
+        return self._captures
+
+    @captures.setter
+    def captures(self, counts: dict[int, int]) -> None:
+        for player in PLAYERS:
+            self._core.set_captures(player, counts[player])
+
+    @property
+    def history(self) -> HistoryView:
+        return self._history
 
     def play(
             self,
             cell: Cell
-        ) -> None:
-        if not self.is_legal(cell):
-            raise ValueError(f"illegal move: ({cell.row}, {cell.column})")
-
-        player = self.current_player
-        self.grid[cell.row][cell.column] = player
-
-        captured = self._capture_pairs(cell, player)
-        self.captures[player] += len(captured)
-        self.history.append((cell.row, cell.column, captured))
-
-        self.current_player = opponent_of(player)
+    ) -> None:
+        self._core.play(cell.row, cell.column)
 
     def undo(
             self
-        ) -> None:
-        if not self.history:
-            raise ValueError("nothing to undo")
-
-        row, col, captured = self.history.pop()
-
-        # On redevient le joueur qui avait joue ce coup.
-        player = opponent_of(self.current_player)
-        self.current_player = player
-        self.grid[row][col] = EMPTY
-        # Les pierres retirees appartenaient a l'adversaire de ce joueur.
-        for cell in captured:
-            self.grid[cell.row][cell.column] = opponent_of(player)
-        self.captures[player] -= len(captured)
+    ) -> None:
+        self._core.undo()
 
     def get_cell_state(
             self,
             cell: Cell
     ) -> int:
-        # Pas de verification : un indice negatif lirait l'autre bout de la
-        # liste sans erreur. L'appelant doit tester in_bounds avant.
-        return self.grid[cell.row][cell.column]
+        return self._core.get_cell_state(cell.row, cell.column)
 
     def is_full(
             self
-        ) -> bool:
-        # Plus aucune intersection libre : match nul si personne n'a gagne
-        # (le sujet n'en parle pas, choix du projet).
-        return all(cell != EMPTY for line in self.grid for cell in line)
+    ) -> bool:
+        return self._core.is_full()
 
     def is_legal(
             self,
             cell: Cell
-        ) -> bool:
-        """Coup legal pour le joueur courant : dans le plateau, case libre,
-        et pas un double-three (sauf s'il capture une paire)."""
-
-        if not in_bounds(cell) or not self._is_free(cell):
-            return False
-
-        player = self.current_player
-        # Exception du sujet : un double-three introduit par une capture
-        # est autorise.
-        if self._find_captured(cell, player):
-            return True
-
-        return self._count_free_threes(cell.row, cell.column, player) < 2
+    ) -> bool:
+        return self._core.is_legal(cell.row, cell.column)
 
     def legal_moves(
             self
-        ) -> list[Cell]:
-        """Liste de tous les coups legaux pour le joueur courant, ligne par
-        ligne. Appelle is_legal sur chaque case : cher, a optimiser plus
-        tard (par exemple en se limitant aux coups candidats)."""
+    ) -> list[Cell]:
+        return [Cell(row, col) for row, col in self._core.legal_moves()]
 
-        moves = []
-        for row in range(NUMBER_OF_CELLS):
-            for col in range(NUMBER_OF_CELLS):
-                cell = Cell(row, col)
-                if self.is_legal(cell):
-                    moves.append(cell)
+    def forbidden_cells(
+            self
+    ) -> list[tuple[int, int]]:
+        """Free cells where the current player may not play (double-three)."""
 
-        return moves
+        return self._core.forbidden_cells()
 
-    def winner(self):
-        """Renvoie BLACK, WHITE ou None (pas de vainqueur), a partir du
-        dernier coup. Ne stocke rien : rien a defaire dans undo."""
+    def winner(
+            self
+    ) -> int | None:
+        """BLACK, WHITE or None (no winner), seen from the last move."""
 
-        if not self.history:
-            return None
+        return self._core.winner() or None
 
-        row, col, _ = self.history[-1]
-        mover = self.grid[row][col]
-        other = opponent_of(mover)
-
-        # 1. 10 pierres capturees : la victoire par capture prime.
-        if self.captures[mover] >= CAPTURES_TO_WIN:
-            return mover
-
-        # 2. Le 5 forme par l'adversaire au coup precedent est toujours la :
-        # le joueur n'a pas su le casser (endgame capture).
-        if len(self.history) >= 2:
-            prev_row, prev_col, _ = self.history[-2]
-            if (self.grid[prev_row][prev_col] == other
-                    and self.has_five_through(prev_row, prev_col)):
-                return other
-
-        # 3. Le dernier coup forme un 5 que l'adversaire ne peut pas arreter.
-        if (self.has_five_through(row, col)
-                and not self._can_stop_five(row, col, mover)):
-            return mover
-        return None
-
-    def _capture_pairs(
+    def has_five_through(
             self,
-            cell: Cell,
+            row: int,
+            col: int
+    ) -> bool:
+        return self._core.has_five_through(row, col)
+
+    def evaluate(
+            self,
+            evaluator: ai_engine.Evaluator,
             player: int
-        ) -> list[Cell]:
-        """Retire les paires adverses encadrees par la pierre posee en
-        (row, col) et renvoie la liste des cases retirees."""
+    ) -> float:
+        """Score of the position for `player`, computed in C++ (no grid
+        conversion): positive means good for `player`."""
 
-        captured = self._find_captured(cell, player)
-        for cell in captured:
-            self.grid[cell.row][cell.column] = EMPTY
+        return evaluator.evaluate(self._core, player)
 
-        return captured
+    def best_move(
+            self,
+            searcher: ai_engine.Searcher,
+            depth: int
+    ) -> Cell | None:
+        """Best move of the current player, searched in C++ (minimax with
+        alpha-beta), or None if he has no legal move. The board is left as
+        it was."""
+
+        move = searcher.best_move(self._core, depth)
+
+        return None if move is None else Cell(*move)
+
+    def to_lists(
+            self
+    ) -> list[list[int]]:
+        """A copy of the grid as a real list of lists (fast, in one call)."""
+
+        return self._core.to_lists()
+
+    # Helpers of the old Python board, used by the move ordering and the tests.
+
+    def _is_free(
+            self,
+            cell: Cell
+    ) -> bool:
+        return self._core.is_free(cell.row, cell.column)
+
+    def _run_length(
+            self,
+            row: int,
+            col: int,
+            d_row: int,
+            d_col: int,
+            player: int
+    ) -> int:
+        return self._core.run_length(row, col, d_row, d_col, player)
 
     def _find_captured(
             self,
             cell: Cell,
             player: int
-        ) -> list[Cell]:
-        """Cases que capturerait une pierre de `player` posee en (row, col),
-        sans rien modifier. La case (row, col) elle-meme n'est pas lue."""
-
-        opponent = opponent_of(player)
-        captured = []
-        for direction_row, direction_column in DIRECTIONS:
-            end_row = cell.row + 3 * direction_row
-            end_col = cell.column + 3 * direction_column
-            # Ligne droite : si la 3e case est dans le plateau, les deux
-            # premieres le sont aussi. Un seul test de limite par direction.
-            end_cell = Cell(end_row, end_col)
-            if not in_bounds(end_cell):
-                continue
-
-            first_cell = Cell(cell.row + direction_row, cell.column + direction_column)
-            second_cell = Cell(cell.row + 2 * direction_row, cell.column + 2 * direction_column)
-            if (self.get_cell_state(first_cell) == opponent
-                    and self.get_cell_state(second_cell) == opponent
-                    and self.get_cell_state(end_cell) == player):
-                captured.append(first_cell)
-                captured.append(second_cell)
-
-        return captured
+    ) -> list[Cell]:
+        return [
+            Cell(row, col)
+            for row, col in self._core.find_captured(
+                cell.row,
+                cell.column,
+                player
+            )
+        ]
 
     def _count_free_threes(
             self,
-            row,
-            col,
-            player
-        ) -> int:
-        """Nombre d'axes (sur 4) sur lesquels une pierre de `player` posee
-        en (row, col) cree un free-three. La pierre est posee
-        temporairement, puis retiree."""
+            row: int,
+            col: int,
+            player: int
+    ) -> int:
+        return self._core.count_free_threes(row, col, player)
 
-        count = 0
-        self.grid[row][col] = player
-        try:
-            for d_row, d_col in AXES:
-                if self._has_free_three(row, col, d_row, d_col, player):
-                    count += 1
-        finally:
-            self.grid[row][col] = EMPTY
-        return count
-
-    def _has_free_three(self, row, col, d_row, d_col, player):
-        """Free-three = il existe une case vide e qui, remplie par `player`,
-        donne un quatre ouvert contenant la pierre en (row, col) et e.
-        Le quatre occupe 4 cases : e est a au plus 3 cases de la pierre."""
-
-        for step in range(-3, 4):
-            if step == 0:
-                continue
-            e_row = row + step * d_row
-            e_col = col + step * d_col
-            if not in_bounds(Cell(e_row, e_col)) or self.grid[e_row][e_col] != EMPTY:
-                continue
-            self.grid[e_row][e_col] = player
-            try:
-                back = self._run_length(row, col, -d_row, -d_col, player)
-                ahead = self._run_length(row, col, d_row, d_col, player)
-                # e doit faire partie de la ligne, qui doit avoir 4 pierres
-                # exactement et ses deux bouts libres.
-                if -back <= step <= ahead and 1 + back + ahead == 4:
-                    previous_cell = Cell(row - (back + 1) * d_row, col - (back + 1) * d_col)
-                    next_cell = Cell(row + (ahead + 1) * d_row, col + (ahead + 1) * d_col)
-                    if (self._is_free(previous_cell)
-                            and self._is_free(next_cell)):
-                        return True
-            finally:
-                self.grid[e_row][e_col] = EMPTY
-        return False
-
-    def _is_free(
+    def _can_stop_five(
             self,
-            cell: Cell
-        ) -> bool:
-        """Bout libre : dans le plateau et vide (un bord ou une pierre ferme)."""
-
-        return in_bounds(cell) and self.get_cell_state(cell) == EMPTY
-
-    def has_five_through(self, row, col):
-        """La pierre en (row, col) fait-elle partie d'un alignement de 5 ou
-        plus (sur l'un des 4 axes) ?"""
-        player = self.grid[row][col]
-        if player == EMPTY:
-            return False
-        for d_row, d_col in AXES:
-            length = (1
-                      + self._run_length(row, col, d_row, d_col, player)
-                      + self._run_length(row, col, -d_row, -d_col, player))
-            if length >= ALIGN_TO_WIN:
-                return True
-        return False
-
-    def _run_length(self, row, col, d_row, d_col, player):
-        """Nombre de pierres de `player` qui se suivent depuis (row, col)
-        dans la direction donnee, sans compter (row, col)."""
-        count = 0
-        row += d_row
-        col += d_col
-        while in_bounds(Cell(row, col)) and self.grid[row][col] == player:
-            count += 1
-            row += d_row
-            col += d_col
-        return count
-
-    def _can_stop_five(self, five_row, five_col, five_player):
-        """L'adversaire peut-il, en un coup, casser le 5 par une capture ou
-        atteindre 10 pierres capturees ? Simulation brute : on essaie chaque
-        case libre (play puis undo). Appele seulement quand un 5 vient
-        d'etre forme, donc rarement. Suppose que c'est a l'adversaire de jouer."""
-        stopper = opponent_of(five_player)
-        for row in range(NUMBER_OF_CELLS):
-            for col in range(NUMBER_OF_CELLS):
-                if not self.is_legal(Cell(row, col)):
-                    continue
-                self.play(Cell(row, col))
-                captured = self.history[-1][2]
-                stops = bool(captured) and (
-                    self.captures[stopper] >= CAPTURES_TO_WIN
-                    or not self.has_five_through(five_row, five_col))
-                self.undo()
-                if stops:
-                    return True
-        return False
+            five_row: int,
+            five_col: int,
+            five_player: int
+    ) -> bool:
+        return self._core.can_stop_five(five_row, five_col, five_player)
 
     def __str__(
             self
@@ -297,5 +363,6 @@ class Board:
         }
 
         return "\n".join(
-            " ".join(symbols[cell] for cell in line) for line in self.grid
+            " ".join(symbols[cell] for cell in line)
+            for line in self.to_lists()
         )
