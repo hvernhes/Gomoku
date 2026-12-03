@@ -35,9 +35,17 @@ struct RootScore {
 // candidates that are all forbidden is not taken for "no move". The legality
 // is tested only when the next move is asked (it is expensive: double-three),
 // and the board must be as it was between two calls.
+// `limit` caps the number of moves given (the best ones, in the sorted order);
+// 0 means no cap. Only legal moves are counted, so the fallback above is
+// untouched: it can only happen when no move was given at all.
 class MoveSource {
 public:
-    MoveSource(Board &board, int radius, const HeuristicWeights &weights);
+    MoveSource(
+        Board &board,
+        int radius,
+        const HeuristicWeights &weights,
+        int limit = 0
+    );
 
     // Next legal move; false when there is none left.
     bool    next(Coordinate &cell);
@@ -47,8 +55,21 @@ private:
     const HeuristicWeights  &weights_;
     CellList                moves_;
     int                     index_ = 0;
+    int                     limit_;
+    int                     given_ = 0;
     bool                    found_ = false;
     bool                    fallback_ = false;
+};
+
+
+// How many moves a node may explore (the "top-K" of the course):
+// K = max(floor, start - step * layer), where layer is the number of moves
+// played since the root. start = 0 means no cap (the full search); step = 0
+// means a constant K.
+struct TopK {
+    int     start = 0;
+    int     step = 0;
+    int     floor = 0;
 };
 
 
@@ -62,7 +83,8 @@ public:
     Searcher(
         const HeuristicWeights &weights,
         int radius = CANDIDATE_RADIUS,
-        bool capture_difference = false
+        bool capture_difference = false,
+        TopK top_k = TopK()
     );
 
     // Best move of the current player, or nothing if he has no legal move.
@@ -86,10 +108,13 @@ private:
                 double beta
             );
     double  evaluate(const Board &board, CellState ai_player);
+    int     moves_limit(int layer) const;
 
     Evaluator               evaluator_;
     int                     radius_;
     bool                    capture_difference_;
+    TopK                    top_k_;
+    int                     root_depth_ = 0;    // depth asked at the root
     SearchStats             stats_;
     std::vector<RootScore>  root_scores_;
 };

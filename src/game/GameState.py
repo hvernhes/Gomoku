@@ -32,7 +32,7 @@ class GameState:
             config: ai_engine.Config | None = None
     ) -> "GameState":
         """New game. `config`: the settings (depth, radius of the candidate
-        cells, heuristic weights); by default the ones of gomoku.conf."""
+        cells, top-K, heuristic weights); by default the ones of gomoku.conf."""
 
         if config is None:
             config = load_config()
@@ -42,7 +42,12 @@ class GameState:
         searcher = (
             ai_engine.Searcher(
                 config.weights,
-                config.candidate_radius
+                config.candidate_radius,
+                top_k=ai_engine.TopK(
+                    config.top_k_start,
+                    config.top_k_step,
+                    config.top_k_floor
+                )
             )
             if ai_player is not None
             else None
