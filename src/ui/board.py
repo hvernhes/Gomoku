@@ -18,9 +18,16 @@ from window import (
     CELL_SIZE,
     FORBIDDEN_COLOR,
     FORBIDDEN_RADIUS,
+    LAST_MOVE_COLOR,
+    LAST_MOVE_RADIUS,
+    DIM_COLOR,
     PLAYGROUND_COLOR,
-    PLAYGROUND_SIZE
+    PLAYGROUND_SIZE,
+    WINNING_COLOR,
+    WINNING_WIDTH
 )
+
+_dim_surface = None     # created on first use, then kept
 
 
 def _draw_stars(
@@ -102,16 +109,76 @@ def _draw_stones(
                 draw_stone(screen, row, col, player)
 
 
+def _draw_last_move(
+        screen: pygame.Surface,
+        board: Board
+) -> None:
+    """Red dot on the stone played last (by either player). Read from the
+    history on every frame, so it follows an undo by itself."""
+
+    if not board.history:
+        return
+
+    row, col, _ = board.history[-1]
+    pygame.draw.circle(
+        screen,
+        LAST_MOVE_COLOR,
+        intersection_to_pixel(row, col),
+        LAST_MOVE_RADIUS
+    )
+
+
+def _draw_winning_stones(
+        screen: pygame.Surface,
+        winning: list[tuple[int, int]]
+) -> None:
+    """A ring around each stone of the winning line(s)."""
+
+    for row, col in winning:
+        pygame.draw.circle(
+            screen,
+            WINNING_COLOR,
+            intersection_to_pixel(row, col),
+            STONE_RADIUS + WINNING_WIDTH,
+            WINNING_WIDTH
+        )
+
+
+def _dim_board(
+        screen: pygame.Surface
+) -> None:
+    """A light grey veil over the board (game over)."""
+
+    global _dim_surface
+
+    if _dim_surface is None:
+        _dim_surface = pygame.Surface(
+            (PLAYGROUND_SIZE, PLAYGROUND_SIZE),
+            pygame.SRCALPHA
+        )
+        _dim_surface.fill(DIM_COLOR)
+
+    screen.blit(_dim_surface, (0, 0))
+
+
 def draw_board(
         screen: pygame.Surface,
         board: Board,
-        forbidden: list[tuple[int, int]]
+        forbidden: list[tuple[int, int]],
+        winning: list[tuple[int, int]] | None = None,
+        dimmed: bool = False
 ) -> None:
+    """The winning rings and the last-move dot are drawn after the veil, so
+    they keep their full colour on a dimmed board."""
 
     screen.fill(PLAYGROUND_COLOR, (0, 0, PLAYGROUND_SIZE, PLAYGROUND_SIZE))
 
     _draw_grid(screen, forbidden)
     _draw_stones(screen, board)
+    if dimmed:
+        _dim_board(screen)
+    _draw_winning_stones(screen, winning or [])
+    _draw_last_move(screen, board)
 
 
 def draw_ghost(

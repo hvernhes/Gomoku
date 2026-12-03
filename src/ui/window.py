@@ -2,13 +2,15 @@ import pygame
 from board import EMPTY
 from src.game.Board import Board
 from src.game.Cell import Cell
-from src.helpers.computation import pixel_to_intersection
+from src.helpers.computation import (
+    compute_winning_cells,
+    pixel_to_intersection
+)
 from src.ui.board import (
     draw_board,
     draw_ghost
 )
 from src.ui.panel import draw_panel
-from src.ui.popup import draw_popup
 from src.ui.UILayout import UILayout
 
 
@@ -19,14 +21,26 @@ def draw_all_window(
         result: str | int | None,
         forbidden: list[tuple[int, int]],
         ghosts: dict[str | int, pygame.Surface],
-        overlay: pygame.Surface,
         layout: UILayout,
         ai_player: int | None,
         ai_times: list[float],
-        thinking: bool
+        thinking: bool,
+        depth: int,
+        hint: tuple[int, int] | None,
+        hint_time: float | None
 ) -> None:
 
-    draw_board(screen, board, forbidden)
+    # The winning line, when the game was won by an alignment (not by
+    # captures, not a draw).
+    winning = (
+        compute_winning_cells(board, result)
+        if result is not None and result != "draw"
+        else []
+    )
+    draw_board(screen, board, forbidden, winning, dimmed=result is not None)
+
+    if hint is not None and result is None:
+        draw_ghost(screen, ghosts["GREEN"], *hint)
 
     if result is None and not thinking:
         hovered = pixel_to_intersection(*pygame.mouse.get_pos())
@@ -51,8 +65,7 @@ def draw_all_window(
         layout,
         ai_player,
         ai_times,
-        thinking
+        thinking,
+        depth,
+        hint_time
     )
-
-    if result is not None:
-        draw_popup(screen, fonts, overlay, result, layout)

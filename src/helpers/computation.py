@@ -1,4 +1,7 @@
 from board import (
+    ALIGN_TO_WIN,
+    AXES,
+    CAPTURES_TO_WIN,
     EMPTY,
     NUMBER_OF_CELLS
 )
@@ -50,6 +53,45 @@ def compute_forbidden(board):
                 board.get_cell_state(Cell(row, col)) == EMPTY
                 and not board.is_legal(Cell(row, col))
             )]
+
+
+def compute_winning_cells(board, winner):
+    """Stones of the lines of ALIGN_TO_WIN or more of `winner`, to highlight
+    at the end of the game. Empty if he won by captures instead. The lines
+    are searched on the whole board: with the endgame capture rule the five
+    may not have been made by the last move."""
+
+    if board.captures[winner] >= CAPTURES_TO_WIN:
+        return []
+
+    grid = board.to_lists()
+    cells = set()
+
+    for row in range(NUMBER_OF_CELLS):
+        for col in range(NUMBER_OF_CELLS):
+            if grid[row][col] != winner:
+                continue
+            for d_row, d_col in AXES:
+                before_row, before_col = row - d_row, col - d_col
+                if (
+                    0 <= before_row < NUMBER_OF_CELLS
+                    and 0 <= before_col < NUMBER_OF_CELLS
+                    and grid[before_row][before_col] == winner
+                ):
+                    continue    # not the start of the line
+                line = []
+                r, c = row, col
+                while (
+                    0 <= r < NUMBER_OF_CELLS
+                    and 0 <= c < NUMBER_OF_CELLS
+                    and grid[r][c] == winner
+                ):
+                    line.append((r, c))
+                    r, c = r + d_row, c + d_col
+                if len(line) >= ALIGN_TO_WIN:
+                    cells.update(line)
+
+    return sorted(cells)
 
 
 def compute_result(board):

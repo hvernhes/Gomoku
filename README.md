@@ -16,18 +16,25 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Compiler et lancer (humain Noir contre l'IA Blanc), depuis la racine du dépôt :
+Compiler et lancer, depuis la racine du dépôt :
 
 ```bash
 make run
 ```
 
-`make` compile le module dans `cpp/build/` puis lance le jeu. Sans `make` :
+`make` compile le module dans `cpp/build/` puis ouvre le **menu** du jeu : on y
+choisit le mode (contre l'IA ou hotseat à deux), sa couleur et le niveau de l'IA
+(Easy : profondeur 1, Medium : 2, Hard : 6, Hardcore : 10). Le niveau est choisi
+avant la partie. Le niveau préselectionné est celui qui correspond à `depth`
+dans `gomoku.conf`. Dans la partie, le bouton **Hint** (panneau de droite)
+suggère un coup au joueur dont c'est le tour, en profondeur 10 : la case
+conseillée s'affiche en vert, avec le temps de calcul. Le bouton **Menu**
+revient au menu. Sans `make` :
 
 ```bash
 make build
-PYTHONPATH=cpp/build python3 -m src.gomoku              # humain contre l'IA
-PYTHONPATH=cpp/build python3 -m src.gomoku --hotseat    # deux humains, avec suggestion de coup
+PYTHONPATH=cpp/build python3 -m src.gomoku              # menu
+PYTHONPATH=cpp/build python3 -m src.gomoku --hotseat    # deux humains, sans passer par le menu
 ```
 
 Tests (ceux de `tests/` ; `pytest` n'est pas dans `requirements.txt`) :

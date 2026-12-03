@@ -5,6 +5,30 @@ from board import (
 from board import BLACK
 
 
+# Difficulty levels: (name, search depth). Only the depth changes from one level
+# to the next. The depths are even: with an odd depth the evaluation does not
+# know who is to play and underestimates the opponent's threats.
+LEVELS = (
+    ("Easy", 1),
+    ("Medium", 2),
+    ("Hard", 6),
+    ("Hardcore", 10),
+)
+
+
+def get_level_name(
+        depth: int
+) -> str:
+    """Name of the level that has this depth ("Custom" for any other depth,
+    for example one set by hand in gomoku.conf)."""
+
+    for name, level_depth in LEVELS:
+        if level_depth == depth:
+            return name
+
+    return "Custom"
+
+
 def get_player_name(
         player: int
 ) -> str:

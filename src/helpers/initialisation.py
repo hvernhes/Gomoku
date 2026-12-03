@@ -13,14 +13,12 @@ from src.ui.UILayout import UILayout
 from window import (
     BIG_FONT,
     FORBIDDEN_COLOR,
+    HINT_COLOR,
     GHOST_ALPHA,
     NORMAL_FONT,
-    OVERLAY_COLOR,
     PANEL_MARGIN,
     PANEL_WIDTH,
     PLAYGROUND_SIZE,
-    POPUP_HEIGHT,
-    POPUP_WIDTH,
     SMALL_FONT,
     WINDOW_HEIGHT,
     WINDOW_TITLE,
@@ -53,15 +51,6 @@ def _make_ghost(color):
     return ghost
 
 
-def _make_overlay():
-    overlay = pygame.Surface(
-        (PLAYGROUND_SIZE, PLAYGROUND_SIZE),
-        pygame.SRCALPHA
-    )
-    overlay.fill(OVERLAY_COLOR)
-    return overlay
-
-
 def _initialize_ui_layout(
 ) -> UILayout:
 
@@ -71,29 +60,23 @@ def _initialize_ui_layout(
         PANEL_WIDTH - PANEL_MARGIN * 2,
         50
     )
-    popup_rectangle = pygame.Rect(0, 0, POPUP_WIDTH, POPUP_HEIGHT)
-    popup_rectangle.center = (
-        PLAYGROUND_SIZE // 2,
-        PLAYGROUND_SIZE // 2
+    panel_menu_button = pygame.Rect(
+        PLAYGROUND_SIZE + PANEL_MARGIN,
+        PLAYGROUND_SIZE - PANEL_MARGIN - 50,
+        PANEL_WIDTH - PANEL_MARGIN * 2,
+        50
     )
-    popup_undo_button = pygame.Rect(
-        popup_rectangle.left + 30,
-        popup_rectangle.bottom - 70,
-        150,
-        44
-    )
-    popup_restart_button = pygame.Rect(
-        popup_undo_button.right + 20,
-        popup_undo_button.top,
-        150,
-        44
+    action_panel_button = pygame.Rect(
+        panel_menu_button.left,
+        panel_menu_button.top - 15 - panel_menu_button.height,
+        panel_menu_button.width,
+        panel_menu_button.height
     )
 
     return UILayout(
         undo_panel_button,
-        popup_rectangle,
-        popup_undo_button,
-        popup_restart_button
+        panel_menu_button,
+        action_panel_button
     )
 
 
@@ -102,7 +85,6 @@ def initialize_display(
     pygame.Surface,
     dict[str, pygame.font.Font],
     dict[int | str, pygame.Surface],
-    pygame.Surface,
     pygame.Clock,
     UILayout
 ]:
@@ -121,14 +103,14 @@ def initialize_display(
     ghosts = {
         BLACK: _make_ghost(BLACK_STONE_COLOR),
         WHITE: _make_ghost(WHITE_STONE_COLOR),
-        "RED": _make_ghost(FORBIDDEN_COLOR)
+        "RED": _make_ghost(FORBIDDEN_COLOR),
+        "GREEN": _make_ghost(HINT_COLOR)
     }
-    overlay = _make_overlay()
     clock = pygame.time.Clock()
 
     ui_layout = _initialize_ui_layout()
 
-    return screen, fonts, ghosts, overlay, clock, ui_layout
+    return screen, fonts, ghosts, clock, ui_layout
 
 
 def iniatilze_game(

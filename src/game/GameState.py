@@ -12,6 +12,10 @@ from src.helpers.game_log import (
     save_game_log
 )
 from src.helpers.initialisation import iniatilze_game
+from src.helpers.ui import LEVELS
+
+# The suggestion always uses the strongest level, whatever the level of the AI.
+HINT_DEPTH = LEVELS[-1][1]
 
 
 @dataclass
@@ -23,7 +27,12 @@ class GameState:
     log_path: str
     ai_player: int | None   # couleur de l'IA, None en hotseat
     depth: int              # profondeur de recherche de l'IA (journalisee)
-    searcher: ai_engine.Searcher | None   # recherche C++, None en hotseat
+    searcher: ai_engine.Searcher   # recherche C++ (IA et suggestion de coup)
+    # Suggestion de coup : la case conseillee tant que le plateau n'a pas
+    # change, le temps de la derniere suggestion, et la demande en attente.
+    hint: tuple[int, int] | None = None
+    hint_time: float | None = None
+    hint_requested: bool = False
 
     @classmethod
     def new(
@@ -39,18 +48,15 @@ class GameState:
         board, result, forbidden = iniatilze_game()
         # The search lives in C++ (same algorithm as src/ai/minimax.py). One
         # searcher for the whole game: it keeps nothing between two searches.
-        searcher = (
-            ai_engine.Searcher(
-                config.weights,
-                config.candidate_radius,
-                top_k=ai_engine.TopK(
-                    config.top_k_start,
-                    config.top_k_step,
-                    config.top_k_floor
-                )
+        # Also in hotseat: it gives the move suggestions.
+        searcher = ai_engine.Searcher(
+            config.weights,
+            config.candidate_radius,
+            top_k=ai_engine.TopK(
+                config.top_k_start,
+                config.top_k_step,
+                config.top_k_floor
             )
-            if ai_player is not None
-            else None
         )
 
         return cls(
@@ -111,6 +117,9 @@ class GameState:
         self.save_log()
         self.board = Board()
         self.ai_times = []
+        self.hint = None
+        self.hint_time = None
+        self.hint_requested = False
         self.log_path = new_log_path()
 
     def refresh(
@@ -119,6 +128,8 @@ class GameState:
         """Recalcule le resultat et les cases interdites apres un
         changement."""
 
+        # The position changed: the suggestion no longer applies.
+        self.hint = None
         self.result = compute_result(self.board)
         # Cases interdites : inutile de les calculer pour l'IA.
         if self.result is not None or self.is_ai_turn():
@@ -126,13 +137,36 @@ class GameState:
         else:
             self.forbidden = compute_forbidden(self.board)
 
+    def request_hint(
+            self
+    ) -> None:
+        """Demande une suggestion de coup (calculee apres le prochain
+        affichage, comme le coup de l'IA). Sans effet si la partie est
+        finie ou si c'est a l'IA de jouer."""
+
+        if self.result is None and not self.is_ai_turn():
+            self.hint_requested = True
+
+    def compute_hint(
+            self
+    ) -> None:
+        """Cherche le meilleur coup du joueur courant (profondeur HINT_DEPTH)
+        et note le temps que ca a pris."""
+
+        start = time.perf_counter()
+        cell = self.board.best_move(self.searcher, HINT_DEPTH)
+        self.hint_time = time.perf_counter() - start
+        self.hint = None if cell is None else (cell.row, cell.column)
+        self.hint_requested = False
+
     def play_ai_turn(
             self
     ) -> None:
 
-        if self.searcher is None:
-            raise RuntimeError("AI search is not configured")
+        if self.ai_player is None:
+            raise RuntimeError("no AI plays in this game")
 
+        self.hint = None
         start = time.perf_counter()
         cell = self.board.best_move(self.searcher, self.depth)
         self.ai_times.append(time.perf_counter() - start)

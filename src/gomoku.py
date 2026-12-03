@@ -3,8 +3,19 @@ import sys
 from board import WHITE
 from src.game.GameState import GameState
 from src.helpers.config import load_config
-from src.helpers.events import process_events
+from src.helpers.events import (
+    process_events,
+    process_menu_events
+)
 from src.helpers.initialisation import initialize_display
+from src.ui.menu import (
+    ACTION_MENU,
+    ACTION_PLAY,
+    ACTION_QUIT,
+    MenuSettings,
+    build_menu_layout,
+    draw_menu
+)
 from src.ui.window import draw_all_window
 from window import FPS
 
@@ -13,10 +24,13 @@ USAGE = "usage: python3 -m src.gomoku [--hotseat]"
 
 
 def main(
-        ai_player: int | None = WHITE
+        ai_player: int | None = WHITE,
+        show_menu: bool = True
 ):
-    """Lance la partie. ai_player = couleur jouee par l'IA, ou None pour un
-    hotseat (deux humains)."""
+    """Lance le jeu. Avec le menu (par defaut), le joueur choisit le mode, sa
+    couleur et le niveau de l'IA. Sans menu, la partie demarre tout de suite :
+    ai_player = couleur jouee par l'IA, ou None pour un hotseat (deux
+    humains), a la profondeur de gomoku.conf."""
 
     # The settings come first: an invalid gomoku.conf must stop the program
     # with a clear message, before any window is opened.
@@ -30,16 +44,40 @@ def main(
     state = None
 
     try:
-        screen, fonts, ghosts, overlay, clock, layout = initialize_display()
-        state = GameState.new(ai_player, config)
+        screen, fonts, ghosts, clock, layout = initialize_display()
+        menu_layout = build_menu_layout()
+        # The depth of gomoku.conf is the level preselected on the menu.
+        settings = MenuSettings.from_depth(config.depth)
+        if not show_menu:
+            state = GameState.new(ai_player, config)
 
         running = True
         while running:
-            running = process_events(state, layout)
-            if not running:
-                break
+            if state is None:
+                action = process_menu_events(settings, menu_layout)
+                if action == ACTION_QUIT:
+                    break
+                draw_menu(screen, fonts, menu_layout, settings)
+                pygame.display.flip()
+                if action == ACTION_PLAY:
+                    # The level only sets the depth: the other settings of
+                    # gomoku.conf are those of every level.
+                    config.depth = settings.depth
+                    state = GameState.new(settings.ai_player, config)
+                clock.tick(FPS)
+                continue
 
-            thinking = state.is_ai_turn()
+            action = process_events(state, layout)
+            if action == ACTION_QUIT:
+                break
+            if action == ACTION_MENU:
+                # The game is kept in its log; the menu remembers the choices.
+                state.save_log()
+                state = None
+                continue
+
+            ai_turn = state.is_ai_turn()
+            thinking = ai_turn or state.hint_requested
 
             draw_all_window(
                 screen,
@@ -48,20 +86,24 @@ def main(
                 state.result,
                 state.forbidden,
                 ghosts,
-                overlay,
                 layout,
                 state.ai_player,
                 state.ai_times,
-                thinking
+                thinking,
+                state.depth,
+                state.hint,
+                state.hint_time
             )
 
             pygame.display.flip()
 
-            # Le tour de l'IA vient apres l'affichage : la pierre de
-            # l'humain et "AI thinking..." sont deja a l'ecran quand la
-            # fenetre se fige.
-            if thinking:
+            # Le tour de l'IA (et la suggestion de coup) viennent apres
+            # l'affichage : la pierre de l'humain et "AI thinking..." sont
+            # deja a l'ecran quand la fenetre se fige.
+            if ai_turn:
                 state.play_ai_turn()
+            elif state.hint_requested:
+                state.compute_hint()
 
             clock.tick(FPS)
 
@@ -76,7 +118,7 @@ if __name__ == "__main__":
 
     arguments = sys.argv[1:]
     if arguments == ["--hotseat"]:
-        sys.exit(main(ai_player=None))
+        sys.exit(main(ai_player=None, show_menu=False))
     if arguments:
         print(USAGE)
         sys.exit(2)

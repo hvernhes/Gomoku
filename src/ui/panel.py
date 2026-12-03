@@ -6,6 +6,7 @@ from board import (
 )
 from src.game.Board import Board
 from src.helpers.ui import (
+    get_level_name,
     get_player_name,
     get_stone_color
 )
@@ -16,6 +17,7 @@ from window import (
     PANEL_COLOR,
     PANEL_MARGIN,
     PANEL_WIDTH,
+    SELECTED_COLOR,
     TEXT_COLOR
 )
 
@@ -56,11 +58,16 @@ def _draw_player_to_play(
             text = "AI thinking..."
         else:
             text = f"{get_player_name(board.current_player)} to play"
-    else:
-        text = "Game over"
+        label = font.render(text, True, TEXT_COLOR)
+        screen.blit(label, label.get_rect(midleft=(x + 32, 145)))
+        return
 
+    # Game over: the result in a card, where "... to play" was.
+    card = pygame.Rect(x, 120, PANEL_WIDTH - PANEL_MARGIN * 2, 50)
+    pygame.draw.rect(screen, SELECTED_COLOR, card, border_radius=8)
+    text = "Draw" if result == "draw" else f"{get_player_name(result)} wins"
     label = font.render(text, True, TEXT_COLOR)
-    screen.blit(label, label.get_rect(midleft=(x + 32, 145)))
+    screen.blit(label, label.get_rect(center=card.center))
 
 
 def _draw_captures(
@@ -106,6 +113,34 @@ def _draw_ai_time(
         screen.blit(label, (x, 365 + 30 * i))
 
 
+def _draw_game_info(
+        screen: pygame.Surface,
+        fonts: dict[str, pygame.font.Font],
+        ai_player: int | None,
+        depth: int,
+        x: int,
+        y: int
+) -> None:
+    """Mode of the game and, against the AI, its colour, level and depth."""
+
+    title = fonts["normal"].render("Game", True, TEXT_COLOR)
+    screen.blit(title, (x, y))
+
+    if ai_player is None:
+        lines = ["Mode: hotseat"]
+    else:
+        lines = [
+            "Mode: vs AI",
+            f"AI plays: {get_player_name(ai_player)}",
+            f"Level: {get_level_name(depth)}",
+            f"Depth: {depth}"
+        ]
+
+    for i, line in enumerate(lines):
+        label = fonts["small"].render(line, True, TEXT_COLOR)
+        screen.blit(label, (x, y + 35 + 30 * i))
+
+
 def draw_panel(
         screen: pygame.Surface,
         fonts: dict[str, pygame.font.Font],
@@ -114,7 +149,9 @@ def draw_panel(
         layout: UILayout,
         ai_player: int | None,
         ai_times: list[float],
-        thinking: bool
+        thinking: bool,
+        depth: int,
+        hint_time: float | None
 ) -> None:
 
     screen.fill(
@@ -124,7 +161,33 @@ def draw_panel(
 
     x = PLAYGROUND_SIZE + PANEL_MARGIN
     _draw_undo_button(screen, fonts["normal"], layout.undo_panel_button)
+    draw_button(screen, fonts["normal"], layout.panel_menu_button, "Menu")
+    # The same button asks for a hint during the game and restarts it at the
+    # end.
+    draw_button(
+        screen,
+        fonts["normal"],
+        layout.action_panel_button,
+        "Hint" if result is None else "Restart"
+    )
+    if hint_time is not None and result is None:
+        label = fonts["small"].render(
+            f"Last hint: {hint_time:.2f} s", True, TEXT_COLOR
+        )
+        screen.blit(
+            label,
+            (x, layout.action_panel_button.top - 30)
+        )
     _draw_player_to_play(screen, fonts["normal"], board, result, thinking, x)
     _draw_captures(screen, fonts, board, x)
     if ai_player is not None:
         _draw_ai_time(screen, fonts, ai_times, x)
+    # Below the AI time block, or in its place in hotseat.
+    _draw_game_info(
+        screen,
+        fonts,
+        ai_player,
+        depth,
+        x,
+        470 if ai_player is not None else 330
+    )
