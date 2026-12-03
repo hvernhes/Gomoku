@@ -31,7 +31,7 @@ def play_game(
         player = board.current_player
         searcher = searchers[player]
 
-        move = searcher.best_move(board, 6)
+        move = searcher.best_move(board, 2)
         if move is None:
             break
 
