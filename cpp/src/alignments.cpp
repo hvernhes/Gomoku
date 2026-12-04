@@ -197,7 +197,7 @@ bool same_alignment(
 }
 
 
-std::vector<Alignment>  add_alignment(
+void    add_alignment(
     std::vector<Alignment> &alignments,
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
@@ -230,12 +230,10 @@ std::vector<Alignment>  add_alignment(
             alignments.push_back(new_alignment);
         }
     }
-
-    return alignments;
 }
 
 
-std::vector<Alignment>  handle_blocked_adjacent_cell(
+void    handle_blocked_adjacent_cell(
     std::vector<Alignment> &alignments,
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
@@ -267,7 +265,7 @@ std::vector<Alignment>  handle_blocked_adjacent_cell(
         -direction.first,
         -direction.second
     };
-    alignments = add_alignment(
+    add_alignment(
         alignments,
         grid,
         starting_cell,
@@ -277,12 +275,10 @@ std::vector<Alignment>  handle_blocked_adjacent_cell(
         true,
         player_situation
     );
-
-    return alignments;
 }
 
 
-std::vector<Alignment>  handle_empty_adjacent_cell(
+void    handle_empty_adjacent_cell(
     std::vector<Alignment> &alignments,
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
@@ -303,7 +299,7 @@ std::vector<Alignment>  handle_empty_adjacent_cell(
             sign * direction.first,
             sign * direction.second,
         };
-        alignments = add_alignment(
+        add_alignment(
             alignments,
             grid,
             starting_cell,
@@ -314,12 +310,10 @@ std::vector<Alignment>  handle_empty_adjacent_cell(
             player_situation
         );
     }
-
-    return alignments;
 }
 
 
-std::vector<Alignment>  handle_same_player_adjacent_cell(
+void    handle_same_player_adjacent_cell(
     std::vector<Alignment> &alignments,
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
@@ -339,7 +333,7 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
     );
 
     if (!opposite_cell || *opposite_cell == opponent) {
-        alignments = add_alignment(
+        add_alignment(
             alignments,
             grid,
             starting_cell,
@@ -358,7 +352,7 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
             starting_cell.column + opposite_direction.second * 2
         );
         if (!second_opposite_cell || *second_opposite_cell != player) {
-            alignments = add_alignment(
+            add_alignment(
                 alignments,
                 grid,
                 starting_cell,
@@ -370,8 +364,6 @@ std::vector<Alignment>  handle_same_player_adjacent_cell(
             );
         }
     }
-
-    return alignments;
 }
 
 
@@ -437,7 +429,7 @@ std::vector<Alignment>  get_alignment(
 }
 
 
-PlayerSituation check_alignment(
+void    check_alignment(
     const std::vector<std::vector<int>> &grid,
     const Coordinate cell,
     CellState player,
@@ -462,6 +454,4 @@ PlayerSituation check_alignment(
             player_situation.alignments.push_back(alignment);
         }
     }
-
-    return player_situation;
 }

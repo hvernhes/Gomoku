@@ -1,7 +1,7 @@
 #include "central_position.hpp"
 
 
-PlayerSituation check_central_position(
+void    check_central_position(
     const Coordinate &cell,
     PlayerSituation &player_situation
 ) {
@@ -32,6 +32,4 @@ PlayerSituation check_central_position(
     }
 
     player_situation.central_position += score;
-
-    return player_situation;
 }

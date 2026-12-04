@@ -89,17 +89,14 @@ int compute_player_score(
 }
 
 
-PlayerSituation player_evaluation(
+void    player_evaluation(
     CellState player,
     const std::vector<std::vector<int>> &grid,
     const Coordinate cell,
     PlayerSituation &player_situation
 ) {
-    player_situation = check_alignment(grid, cell, player, player_situation);
-    // player_situation = check_captures(grid, cell, player, player_situation);
-    player_situation = check_central_position(cell, player_situation);
-
-    return player_situation;
+    check_alignment(grid, cell, player, player_situation);
+    check_central_position(cell, player_situation);
 }
 
 
@@ -127,7 +124,7 @@ float evaluation(
             Coordinate coordinate{row, column};
 
             if (cell == player) {
-                current_player_situation = player_evaluation(
+                player_evaluation(
                     player,
                     grid,
                     coordinate,
@@ -135,7 +132,7 @@ float evaluation(
                 );
             }
             else if (cell == opponent) {
-                opponent_situation = player_evaluation(
+                player_evaluation(
                     opponent,
                     grid,
                     coordinate,

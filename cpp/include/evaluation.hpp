@@ -19,7 +19,7 @@ int compute_player_score(
     const PlayerSituation&,
     const HeuristicWeights&
 );
-PlayerSituation player_evaluation(
+void player_evaluation(
     CellState,
     const std::vector<std::vector<int>>&,
     const Coordinate,

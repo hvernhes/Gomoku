@@ -15,10 +15,14 @@ from src.genetic.crossover import create_next_generation
 from src.genetic.evaluation import fitness
 from src.genetic.initialisation import generate_population
 from src.genetic.selection import select_bests
+from src.genetic.mutation import mutate
 from src.genetic.save import save_bests
 
 POPULATION_SIZE = 50
 EPOCHS = 100
+
+MUTATION_RATE = 0.2
+MUTATION_STRENGTH = 0.2
 
 
 def train():
@@ -53,6 +57,12 @@ def train():
 
         bests = select_bests(individuals, strengths)
         individuals = create_next_generation(bests, POPULATION_SIZE)
+
+        individuals = mutate(
+            individuals,
+            MUTATION_RATE,
+            MUTATION_STRENGTH
+        )
 
 
 if __name__ == "__main__":

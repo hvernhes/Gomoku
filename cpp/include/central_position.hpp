@@ -2,7 +2,7 @@
 #include "constants.hpp"
 
 
-PlayerSituation check_central_position(
+void check_central_position(
     const Coordinate&,
     PlayerSituation&
 );
