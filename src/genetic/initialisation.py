@@ -1,4 +1,6 @@
+import copy
 import random
+from src.genetic.mutation import mutate
 from src.ai.weights import HeuristicWeights
 from heuristic import (
     THREE_BLOCKED_STONES,
@@ -14,6 +16,32 @@ from heuristic import (
     CAPTURE_FOUR,
     STONE_CAPTURE
 )
+
+
+def generate_opponents(
+        reference: HeuristicWeights,
+        previous_population: list[HeuristicWeights]
+) -> list[HeuristicWeights]:
+
+    opponents = [copy.deepcopy(reference)]
+
+    for strength in (0.1, 0.3, 0.5):
+        opponent = copy.deepcopy(reference)
+
+        mutate(
+            [opponent],
+            mutation_rate=1.0,
+            mutation_strength=strength
+        )
+        opponents.append(opponent)
+
+    if previous_population:
+        count = min(3, len(previous_population))
+        historical = random.sample(previous_population, count)
+        opponents.extend(copy.deepcopy(historical))
+
+
+    return opponents
 
 
 def _generate_individual(

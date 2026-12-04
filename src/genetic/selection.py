@@ -3,7 +3,8 @@ from src.ai.weights import HeuristicWeights
 
 def select_bests(
         individuals: list[HeuristicWeights],
-        strenghts: list[float]
+        strenghts: list[float],
+        selection_rate: float
 ) -> list[HeuristicWeights]:
 
     ranked = sorted(
@@ -11,9 +12,8 @@ def select_bests(
         key=lambda item: item[0],
         reverse=True
     )
-    print(ranked)
 
     return [
         individual
-        for _, individual in ranked[:len(individuals) // 2]
+        for _, individual in ranked[:int(len(individuals) * selection_rate)]
     ]

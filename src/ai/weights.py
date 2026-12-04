@@ -34,7 +34,7 @@ class HeuristicWeights:
         central_position: int
 
 
-def generate_weights(
+def generate_reference(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
@@ -51,6 +51,26 @@ def generate_weights(
         capture_four=CAPTURE_FOUR,
         stone_capture=STONE_CAPTURE,
         central_position=CENTRAL_POSITION
+    )
+
+
+def generate_original(
+) -> HeuristicWeights:
+
+    return HeuristicWeights(
+        three_blocked_stones=5,
+        three_half_blocked_stones=10,
+        three_open_stones=50,
+        four_blocked_stones=40,
+        four_half_blocked_stones=200,
+        four_open_stones=2000,
+        five_open_stones=100000,
+        capture_one=10,
+        capture_two=100,
+        capture_three=500,
+        capture_four=1000,
+        stone_capture=300,
+        central_position=1
     )
 
 

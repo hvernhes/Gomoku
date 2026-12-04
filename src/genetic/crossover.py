@@ -21,10 +21,11 @@ def crossover(
 
 def create_next_generation(
         bests: list[HeuristicWeights],
-        population_size: int
+        population_size: int,
+        elite_count: int
 ) -> list[HeuristicWeights]:
 
-    next_generation = bests.copy()
+    next_generation = bests[:elite_count].copy()
 
     while len(next_generation) < population_size:
         parent_a, parent_b = random.sample(bests, 2)

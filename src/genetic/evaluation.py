@@ -11,27 +11,22 @@ def play_game(
 ) -> str:
 
     board = ai_engine.Board()
-    top_k = ai_engine.TopK(
-        start=8,
-        step=1,
-        floor=4
-    )
 
     searchers = {
         ai_engine.CellState.BLACK: ai_engine.Searcher(
             convert_weights(player1),
-            top_k=top_k
+            top_k=ai_engine.TopK(start=10, step=1, floor=4)
         ),
         ai_engine.CellState.WHITE: ai_engine.Searcher(
             convert_weights(player2),
-            top_k=top_k
+            top_k=ai_engine.TopK(start=10, step=1, floor=4)
         ),
     }
     while not board.is_full():
         player = board.current_player
         searcher = searchers[player]
 
-        move = searcher.best_move(board, 2)
+        move = searcher.best_move(board, 4)
         if move is None:
             break
 
@@ -40,10 +35,10 @@ def play_game(
     
         winner = board.winner()
         if winner == int(ai_engine.CellState.BLACK):
-            return "loss"
+            return "player1"
 
         elif winner == int(ai_engine.CellState.WHITE):
-            return "win"
+            return "player2"
 
     return "draw"
 
@@ -51,7 +46,7 @@ def play_game(
 def fitness(
         individual: HeuristicWeights,
         opponents: list[HeuristicWeights],
-        number_of_games: int = 5
+        number_of_games: int = 1
 ) -> float:
 
     wins = 0
@@ -60,8 +55,17 @@ def fitness(
 
     for opponent in opponents:
         for _ in range(number_of_games):
+
+            result = play_game(individual, opponent)
+            if result == "player1":
+                wins += 1
+            elif result == "draw":
+                draws += 1
+            else:
+                losses += 1
+
             result = play_game(opponent, individual)
-            if result == "win":
+            if result == "player2":
                 wins += 1
             elif result == "draw":
                 draws += 1
