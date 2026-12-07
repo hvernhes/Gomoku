@@ -1,0 +1,2716 @@
+[
+    {
+        "generation": 1,
+        "bests": [
+            {
+                "fitness": 0.875,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 5,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 1,
+                    "capture_four": 11,
+                    "stone_capture": 4,
+                    "central_position": 8
+                }
+            },
+            {
+                "fitness": 0.75,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 9,
+                    "five_open_stones": 49,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 1,
+                    "capture_four": 13,
+                    "stone_capture": 2,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.75,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 18,
+                    "capture_one": 0,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 11,
+                    "stone_capture": 2,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 2,
+        "bests": [
+            {
+                "fitness": 0.8333333333333334,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 339,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.75,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 9,
+                    "five_open_stones": 49,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 14,
+                    "stone_capture": 2,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.6666666666666666,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 49,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 15,
+                    "stone_capture": 2,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 3,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 339,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 290,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 14,
+                    "stone_capture": 3,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 9,
+                    "five_open_stones": 306,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 4,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 290,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 14,
+                    "stone_capture": 3,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 5,
+                    "five_open_stones": 46,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 13,
+                    "stone_capture": 2,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 9,
+                    "five_open_stones": 306,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 5,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 339,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 265,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 3,
+                    "five_open_stones": 104,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 6,
+        "bests": [
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 6,
+                    "five_open_stones": 67,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 2,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 124,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 3,
+                    "five_open_stones": 104,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 7,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 124,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 11,
+                    "five_open_stones": 306,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 12,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 10,
+                    "five_open_stones": 306,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 2,
+                    "capture_four": 20,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 8,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 11,
+                    "five_open_stones": 46,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 3,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 6,
+                    "stone_capture": 5,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 270,
+                    "capture_one": 2,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 6,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 9,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 3,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 6,
+                    "stone_capture": 5,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 0,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 2,
+                    "capture_two": 2,
+                    "capture_three": 3,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 10,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 67,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 270,
+                    "capture_one": 3,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 11,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 11,
+        "bests": [
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 67,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 12,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 67,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 5,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 9,
+                    "five_open_stones": 53,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 4,
+                    "capture_four": 12,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 13,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 286,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 5,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 18,
+                    "five_open_stones": 337,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 7,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 14,
+        "bests": [
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 286,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 5,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 18,
+                    "five_open_stones": 337,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 7,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 15,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 45,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 4,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 16,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 249,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 17,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 2,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 53,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 4,
+                    "capture_four": 9,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 18,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 294,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 4,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 19,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 12,
+                    "five_open_stones": 226,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 6,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 2,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 16,
+                    "five_open_stones": 46,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 3,
+                    "capture_four": 6,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 20,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 226,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 8,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 12,
+                    "five_open_stones": 270,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 7,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 21,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 2,
+                    "capture_four": 22,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 12,
+                    "five_open_stones": 234,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 8,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 13,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 8,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 22,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 24,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 2,
+                    "capture_four": 22,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 13,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 3,
+                    "capture_four": 8,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 23,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 24,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 2,
+                    "capture_four": 22,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 12,
+                    "five_open_stones": 234,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 2,
+                    "capture_four": 5,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 24,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 24,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 13,
+                    "five_open_stones": 234,
+                    "capture_one": 2,
+                    "capture_two": 2,
+                    "capture_three": 4,
+                    "capture_four": 8,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 25,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 24,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 16,
+                    "five_open_stones": 234,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 24,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 26,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 0,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 20,
+                    "five_open_stones": 291,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 6,
+                    "capture_four": 8,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 27,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 18,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 2,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 28,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 2,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 2,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 2,
+                    "capture_two": 3,
+                    "capture_three": 7,
+                    "capture_four": 9,
+                    "stone_capture": 6,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 2,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 17,
+                    "five_open_stones": 240,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 29,
+        "bests": [
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 20,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 2,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 51,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 30,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 20,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 2,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 51,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 26,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 17,
+                    "five_open_stones": 43,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 31,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 24,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 50,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 7,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 20,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 2,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 32,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 20,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 4,
+                    "capture_three": 2,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 20,
+                    "five_open_stones": 51,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 27,
+                    "stone_capture": 5,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 33,
+        "bests": [
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 1,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 14,
+                    "five_open_stones": 48,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 5,
+                    "capture_four": 27,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 29,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 17,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 34,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 28,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 17,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 2,
+                    "four_half_blocked_stones": 5,
+                    "four_open_stones": 18,
+                    "five_open_stones": 66,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 6,
+                    "capture_four": 21,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 35,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 50,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 24,
+                    "five_open_stones": 51,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 32,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 0,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 63,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 7,
+                    "capture_four": 29,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 36,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 50,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 19,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 37,
+        "bests": [
+            {
+                "fitness": 0.9285714285714286,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 5,
+                    "four_open_stones": 33,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 4,
+                    "capture_three": 8,
+                    "capture_four": 31,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 2,
+                    "four_open_stones": 16,
+                    "five_open_stones": 50,
+                    "capture_one": 1,
+                    "capture_two": 3,
+                    "capture_three": 6,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 38,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 68,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 5,
+                    "four_open_stones": 33,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 4,
+                    "capture_three": 8,
+                    "capture_four": 31,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 39,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 13,
+                    "five_open_stones": 59,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 68,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 26,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 40,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 33,
+                    "five_open_stones": 66,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 6,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 33,
+                    "five_open_stones": 61,
+                    "capture_one": 2,
+                    "capture_two": 5,
+                    "capture_three": 8,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 13,
+                    "five_open_stones": 59,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 19,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 41,
+        "bests": [
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 2,
+                    "capture_three": 7,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 23,
+                    "five_open_stones": 57,
+                    "capture_one": 2,
+                    "capture_two": 3,
+                    "capture_three": 8,
+                    "capture_four": 35,
+                    "stone_capture": 3,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.6428571428571429,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 21,
+                    "five_open_stones": 62,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 35,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 42,
+        "bests": [
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 33,
+                    "five_open_stones": 61,
+                    "capture_one": 2,
+                    "capture_two": 5,
+                    "capture_three": 8,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 33,
+                    "five_open_stones": 57,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 19,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 2,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 14,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 31,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    },
+    {
+        "generation": 43,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 33,
+                    "five_open_stones": 57,
+                    "capture_one": 2,
+                    "capture_two": 5,
+                    "capture_three": 8,
+                    "capture_four": 19,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 33,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 5,
+                    "capture_three": 7,
+                    "capture_four": 16,
+                    "stone_capture": 4,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7142857142857143,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 4,
+                    "four_open_stones": 33,
+                    "five_open_stones": 61,
+                    "capture_one": 2,
+                    "capture_two": 5,
+                    "capture_three": 8,
+                    "capture_four": 22,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            }
+        ]
+    },
+    {
+        "generation": 44,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 13,
+                    "five_open_stones": 46,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 19,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 36,
+                    "five_open_stones": 48,
+                    "capture_one": 2,
+                    "capture_two": 5,
+                    "capture_three": 7,
+                    "capture_four": 20,
+                    "stone_capture": 5,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 2,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 21,
+                    "five_open_stones": 69,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 6,
+                    "capture_four": 36,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 45,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 17,
+                    "five_open_stones": 56,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 19,
+                    "stone_capture": 5,
+                    "central_position": 3
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 11,
+                    "five_open_stones": 69,
+                    "capture_one": 1,
+                    "capture_two": 5,
+                    "capture_three": 8,
+                    "capture_four": 32,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 3,
+                    "four_open_stones": 26,
+                    "five_open_stones": 56,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            }
+        ]
+    },
+    {
+        "generation": 46,
+        "bests": [
+            {
+                "fitness": 0.8571428571428571,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 3,
+                    "four_blocked_stones": 3,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 33,
+                    "five_open_stones": 64,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 19,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 4,
+                    "four_blocked_stones": 1,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 29,
+                    "five_open_stones": 51,
+                    "capture_one": 2,
+                    "capture_two": 1,
+                    "capture_three": 7,
+                    "capture_four": 22,
+                    "stone_capture": 4,
+                    "central_position": 1
+                }
+            },
+            {
+                "fitness": 0.7857142857142857,
+                "weights": {
+                    "three_blocked_stones": 1,
+                    "three_half_blocked_stones": 1,
+                    "three_open_stones": 2,
+                    "four_blocked_stones": 4,
+                    "four_half_blocked_stones": 1,
+                    "four_open_stones": 31,
+                    "five_open_stones": 64,
+                    "capture_one": 1,
+                    "capture_two": 1,
+                    "capture_three": 8,
+                    "capture_four": 17,
+                    "stone_capture": 4,
+                    "central_position": 2
+                }
+            }
+        ]
+    }
+]

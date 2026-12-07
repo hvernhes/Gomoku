@@ -1,6 +1,7 @@
 #pragma once
 
 # include <vector>
+# include <array>
 
 
 struct  Coordinate {
@@ -14,15 +15,16 @@ struct  Coordinate {
 
 
 struct  Alignment {
-    std::vector<Coordinate> cells;
-    bool                    broken;
-    int                     free;
+    std::array<Coordinate, 6>   cells;
+    std::size_t                 stones_count;
+    bool                        broken;
+    int                         free;
 };
 
 
 struct  PlayerSituation {
     std::vector<Alignment>  alignments;
-    int                     captured_stones;
+    std::size_t             captured_stones;
     int                     possible_captures;
     int                     central_position;
 };

@@ -67,7 +67,7 @@ std::optional<CellState> get_cell_state(
 }
 
 
-std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
+std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_properties(
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
@@ -75,10 +75,12 @@ std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
     CellState opponent,
     PlayerSituation &player_situation
 ) {
-    std::vector<Coordinate> cells{starting_cell};
-    bool                    has_hole = false;
-    bool                    second_blocked_end = false;
+    std::array<Coordinate, 6>   cells;
+    bool                        has_hole = false;
+    bool                        second_blocked_end = false;
+    std::size_t                 stones_count = 1;
 
+    cells[0] = starting_cell;
     for (int i = 1; i < 6; i++) {
         const Coordinate    adjacent_cell = {
             starting_cell.row + i * direction.first,
@@ -110,10 +112,11 @@ std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
         }
 
         else if (*adjacent_cell_state == player) {
-            cells.push_back({
+            cells[stones_count] = {
                 starting_cell.row + i * direction.first,
                 starting_cell.column + i * direction.second
-            });
+            };
+            stones_count++;
         }
         
         else if (*adjacent_cell_state == EMPTY) {
@@ -135,7 +138,7 @@ std::tuple<std::vector<Coordinate>, bool, bool>   get_alignment_properties(
         }
     }
 
-    return {cells, has_hole, second_blocked_end};
+    return {cells, stones_count, has_hole, second_blocked_end};
 }
 
 
@@ -179,21 +182,15 @@ bool same_alignment(
     const Alignment& first,
     const Alignment& second
 ) {
-    if (first.cells.size() != second.cells.size()) {
+    if (first.stones_count != second.stones_count) {
         return false;
     }
 
-    for (const Coordinate& cell : first.cells) {
-        if (std::find(
-            second.cells.begin(),
-            second.cells.end(),
-            cell
-        ) == second.cells.end()) {
-            return false;
-        }
-    }
-
-    return true;
+    return std::equal(
+        first.cells.begin(),
+        first.cells.begin() + first.stones_count,
+        second.cells.begin()
+    );
 }
 
 
@@ -207,7 +204,7 @@ void    add_alignment(
     bool first_end_blocked,
     PlayerSituation &player_situation
 ) {
-    auto [cells, has_hole, second_end_blocked] = get_alignment_properties(
+    auto [cells, stones_count, has_hole, second_end_blocked] = get_alignment_properties(
         grid,
         starting_cell,
         direction,
@@ -216,8 +213,8 @@ void    add_alignment(
         player_situation
     );
 
-    if (cells.size() >= 3) {
-        Alignment new_alignment = {cells, has_hole, 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked)};
+    if (stones_count >= 3) {
+        Alignment new_alignment = {cells, stones_count, has_hole, 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked)};
 
         bool already_exists = false;
         for (const Alignment& alignment : alignments) {

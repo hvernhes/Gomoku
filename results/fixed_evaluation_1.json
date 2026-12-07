@@ -1,0 +1,1702 @@
+[
+    {
+        "generation": 1,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 2,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 3,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 0,
+                "draws": 0,
+                "losses": 2,
+                "score": 0.0
+            }
+        }
+    },
+    {
+        "generation": 4,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 0,
+                "draws": 0,
+                "losses": 2,
+                "score": 0.0
+            }
+        }
+    },
+    {
+        "generation": 5,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 0,
+                "draws": 0,
+                "losses": 2,
+                "score": 0.0
+            }
+        }
+    },
+    {
+        "generation": 6,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 7,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 8,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 9,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 10,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 11,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 12,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 13,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 14,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 15,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 16,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 17,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 18,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 19,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 20,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 21,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 22,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 23,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 24,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 25,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 26,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 27,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 28,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 29,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 30,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 31,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 32,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 33,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 34,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 35,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 36,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 37,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 38,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 39,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 40,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 41,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 42,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 43,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 44,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 45,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 46,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 47,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 48,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 49,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 50,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 51,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 52,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 53,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 54,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 55,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 56,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 57,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 58,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 59,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 60,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 61,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 62,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 63,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 64,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 65,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 66,
+        "results": {
+            "reference": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 67,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 68,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 69,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 70,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 71,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 72,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 73,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 74,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 75,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 76,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 77,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 78,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 79,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 80,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 81,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 82,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 83,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 84,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 85,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 86,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 87,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 88,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 89,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 90,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 1,
+                "draws": 0,
+                "losses": 1,
+                "score": 0.5
+            }
+        }
+    },
+    {
+        "generation": 91,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 92,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 93,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 94,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 95,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 96,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 97,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 98,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 99,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    },
+    {
+        "generation": 100,
+        "results": {
+            "reference": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            },
+            "original": {
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "score": 1.0
+            }
+        }
+    }
+]

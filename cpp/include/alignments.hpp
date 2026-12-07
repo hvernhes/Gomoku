@@ -2,6 +2,8 @@
 #include <optional>
 #include <tuple>
 #include <vector>
+#include <utility>
+#include <algorithm>
 #include "constants.hpp"
 #include "structures.hpp"
 
@@ -18,7 +20,7 @@ std::optional<CellState>    get_cell_state(
     int,
     int
 );
-std::tuple<std::vector<Coordinate>, bool, bool> get_alignment_properties(
+std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool> get_alignment_properties(
     const std::vector<std::vector<int>>&,
     const Coordinate,
     const std::pair<int, int>,

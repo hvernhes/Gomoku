@@ -110,9 +110,10 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<Alignment>(module, "Alignment")
         .def(py::init<
-                std::vector<Coordinate>, bool, int
+                std::array<Coordinate, 6>, std::size_t, bool, int
             >())
         .def_readwrite("cells", &Alignment::cells)
+        .def_readwrite("stones_count", &Alignment::stones_count)
         .def_readwrite("broken", &Alignment::broken)
         .def_readwrite("free", &Alignment::free);
 
