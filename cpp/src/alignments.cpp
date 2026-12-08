@@ -186,10 +186,11 @@ bool same_alignment(
         return false;
     }
 
-    return std::equal(
+    return std::is_permutation(
         first.cells.begin(),
         first.cells.begin() + first.stones_count,
-        second.cells.begin()
+        second.cells.begin(),
+        second.cells.begin() + second.stones_count
     );
 }
 

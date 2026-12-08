@@ -2,7 +2,9 @@
 
 # include <vector>
 # include <array>
-
+# include <algorithm>
+# include <cstddef>
+# include <stdexcept>
 
 struct  Coordinate {
     int row;
@@ -19,6 +21,29 @@ struct  Alignment {
     std::size_t                 stones_count;
     bool                        broken;
     int                         free;
+
+    Alignment(
+        const std::array<Coordinate, 6>& cells,
+        std::size_t stones_count,
+        bool broken,
+        int free
+    ) : cells(cells),
+        stones_count(stones_count),
+        broken(broken),
+        free(free) {}
+
+    Alignment(
+        const std::vector<Coordinate>& cells,
+        std::size_t stones_count,
+        bool broken,
+        int free
+    ) : stones_count(stones_count), broken(broken), free(free) {
+        if (cells.size() != stones_count || stones_count > this->cells.size()) {
+            throw std::invalid_argument("Invalid alignment cells");
+        }
+
+        std::copy(cells.begin(), cells.end(), this->cells.begin());
+    }
 };
 
 

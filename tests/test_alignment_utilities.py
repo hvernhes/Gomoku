@@ -74,16 +74,16 @@ def test_add_alignment_with_three_stones():
     grid[9][11] = BLACK
 
     alignments = []
-
     alignments = add_alignment(
-        alignments, grid,
+        alignments,
+        grid,
         Coordinate(9, 9), (0, 1),
         BLACK, WHITE, False,
         player_situation,
     )
 
     assert len(alignments) == 1
-    assert len(alignments[0].cells) == 3
+    assert alignments[0].stones_count == 3
 
 
 def test_add_alignment_with_less_than_three_stones():
@@ -222,7 +222,7 @@ def test_contiguous_alignment():
     grid[9][10] = BLACK
     grid[9][11] = BLACK
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -231,11 +231,12 @@ def test_contiguous_alignment():
         player_situation,
     )
 
-    assert get_coordinates(cells) == [
+    assert get_coordinates(cells[:stones_count]) == [
         (9, 9),
         (9, 10),
         (9, 11),
     ]
+    assert stones_count == 3
     assert has_hole is False
     assert second_blocked_end is False
     assert player_situation.possible_captures == 0
@@ -249,7 +250,7 @@ def test_alignment_blocked_by_opponent():
     grid[9][10] = BLACK
     grid[9][11] = WHITE
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -258,7 +259,7 @@ def test_alignment_blocked_by_opponent():
         player_situation,
     )
 
-    assert get_coordinates(cells) == [
+    assert get_coordinates(cells[:stones_count]) == [
         (9, 9),
         (9, 10),
     ]
@@ -275,7 +276,7 @@ def test_alignment_with_one_gap():
     grid[9][10] = BLACK
     grid[9][12] = BLACK
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -284,7 +285,7 @@ def test_alignment_with_one_gap():
         player_situation,
     )
 
-    assert get_coordinates(cells) == [
+    assert get_coordinates(cells[:stones_count]) == [
         (9, 9),
         (9, 10),
         (9, 12),
@@ -302,7 +303,7 @@ def test_alignment_reaches_board_edge():
     grid[9][17] = BLACK
     grid[9][18] = BLACK
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 16),
         (0, 1),
@@ -311,7 +312,7 @@ def test_alignment_reaches_board_edge():
         player_situation,
     )
 
-    assert get_coordinates(cells) == [
+    assert get_coordinates(cells[:stones_count]) == [
         (9, 16),
         (9, 17),
         (9, 18),
@@ -334,7 +335,7 @@ def test_alignment_detects_possible_capture():
     grid[9][10] = WHITE
     grid[9][11] = WHITE
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -356,7 +357,7 @@ def test_alignment_does_not_detect_capture_without_empty_cell():
     grid[9][11] = WHITE
     grid[9][12] = BLACK
 
-    cells, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -614,6 +615,7 @@ def test_preserves_existing_alignments_when_no_alignment_is_added():
             Coordinate(5, 6),
             Coordinate(5, 7),
         ],
+        3,
         False,
         2,
     )
@@ -629,7 +631,7 @@ def test_preserves_existing_alignments_when_no_alignment_is_added():
     )
 
     assert len(result) == 1
-    assert len(result[0].cells) == 3
+    assert result[0].stones_count == 3
 
 
 # ---------------------------------------------------------------------------
@@ -657,7 +659,7 @@ def test_adds_alignment_in_positive_direction():
     )
 
     assert len(result) == 1
-    assert len(result[0].cells) == 4
+    assert result[0].stones_count == 4
 
 
 def test_adds_alignment_in_negative_direction():
@@ -681,7 +683,7 @@ def test_adds_alignment_in_negative_direction():
     )
 
     assert len(result) == 1
-    assert len(result[0].cells) == 4
+    assert result[0].stones_count == 4
 
 
 def test_does_not_add_alignment_when_sign_is_zero():
@@ -757,7 +759,7 @@ def test_preserves_existing_alignments_when_sign_is_zero():
     )
 
     assert len(result) == 1
-    assert len(result[0].cells) == 3
+    assert result[0].stones_count == 3
 
 
 # ---------------------------------------------------------------------------

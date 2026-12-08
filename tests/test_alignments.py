@@ -10,7 +10,7 @@ from heuristic import (
     THREE_OPEN_STONES
 )
 from src.ai.heuristic import evaluate_alignments
-from src.ai.weights import generate_weights
+from src.ai.weights import generate_reference
 from src.helpers.utils import opponent_of
 from tests.utils import (
     create_empty_grid,
@@ -24,7 +24,7 @@ def test_empty_grid(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     player_situation = get_player_situation(grid, player)
@@ -37,7 +37,7 @@ def test_two_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, [(9, 9), (9, 10)], player)
@@ -52,7 +52,7 @@ def test_two_stones_separated_by_opponent(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, [(9, 8), (9, 10)], player)
@@ -68,7 +68,7 @@ def test_three_stones_with_two_holes(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, [(9, 8), (9, 10), (9, 12)], player)
@@ -83,7 +83,7 @@ def test_four_stones_with_two_holes(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, [(9, 8), (9, 10), (9, 11), (9, 13)], player)
@@ -109,7 +109,7 @@ def test_three_open_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line(start, direction, 3)
@@ -138,7 +138,7 @@ def test_three_stones_on_board_edge(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line(start, direction, 3)
@@ -162,7 +162,7 @@ def test_three_half_blocked_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((9, 8), (0, 1), 3)
@@ -179,7 +179,7 @@ def test_three_blocked_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((9, 8), (0, 1), 3)
@@ -204,7 +204,7 @@ def test_three_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -235,7 +235,7 @@ def test_three_half_blocked_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -259,7 +259,7 @@ def test_three_blocked_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -293,7 +293,7 @@ def test_three_stones_with_hole_on_board_edge(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -319,7 +319,7 @@ def test_four_open_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line(start, direction, 4)
@@ -348,7 +348,7 @@ def test_four_stones_on_board_edge(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line(start, direction, 4)
@@ -372,7 +372,7 @@ def test_four_half_blocked_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((8, 9), (1, 0), 4)
@@ -389,7 +389,7 @@ def test_four_blocked_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((8, 9), (1, 0), 4)
@@ -415,7 +415,7 @@ def test_four_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -448,7 +448,7 @@ def test_four_blocked_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -488,7 +488,7 @@ def test_four_stones_with_hole_on_board_edge(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(grid, cells, player)
@@ -514,7 +514,7 @@ def test_five_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line(start, direction, 5)
@@ -539,7 +539,7 @@ def test_five_stones_with_blocked_end(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((5, 5), (1, 1), 5)
@@ -556,7 +556,7 @@ def test_five_stones_with_hole(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     place_stones(
@@ -575,7 +575,7 @@ def test_six_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     cells = create_line((9, 7), (0, 1), 6)
@@ -591,7 +591,7 @@ def test_two_crossing_alignments(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     horizontal_cells = create_line((9, 7), (0, 1), 4)
@@ -610,7 +610,7 @@ def test_two_alignments_starting_with_the_same_stone(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     horizontal_cells = create_line((9, 9), (0, 1), 4)
@@ -629,7 +629,7 @@ def test_two_parallel_alignments(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = BLACK
 
     first = create_line((8, 7), (0, 1), 4)
