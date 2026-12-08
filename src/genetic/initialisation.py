@@ -1,26 +1,12 @@
 import copy
 import random
-from src.genetic.mutation import mutate
 from src.ai.weights import HeuristicWeights
-from heuristic import (
-    THREE_BLOCKED_STONES,
-    THREE_HALF_BLOCKED_STONES,
-    THREE_OPEN_STONES,
-    FOUR_BLOCKED_STONES,
-    FOUR_HALF_BLOCKED_STONES,
-    FOUR_OPEN_STONES,
-    FIVE_OPEN_STONES,
-    CAPTURE_ONE,
-    CAPTURE_TWO,
-    CAPTURE_THREE,
-    CAPTURE_FOUR,
-    STONE_CAPTURE
-)
+from src.genetic.mutation import mutate
 
 
 def generate_opponents(
         reference: HeuristicWeights,
-        previous_population: list[HeuristicWeights]
+        opponent_archive: list[HeuristicWeights]
 ) -> list[HeuristicWeights]:
 
     opponents = [copy.deepcopy(reference)]
@@ -35,11 +21,12 @@ def generate_opponents(
         )
         opponents.append(opponent)
 
-    if previous_population:
-        count = min(3, len(previous_population))
-        historical = random.sample(previous_population, count)
+    if opponent_archive:
+        historical = random.sample(
+            opponent_archive,
+            min(3, len(opponent_archive))
+        )
         opponents.extend(copy.deepcopy(historical))
-
 
     return opponents
 

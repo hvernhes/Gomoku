@@ -10,21 +10,21 @@
 #    Tu modifies aleatoirement quelques poids pour introduire de nouvelles possibilites.
 import copy
 import json
+from dataclasses import asdict
 from pathlib import Path
 from src.ai.weights import (
-    generate_original,
-    generate_reference
+    generate_reference,
+    HeuristicWeights
 )
 from src.genetic.crossover import create_next_generation
-from src.genetic.evaluate import evaluate_against_fixed
 from src.genetic.evaluation import fitness
 from src.genetic.initialisation import (
     generate_population,
     generate_opponents
 )
-from src.genetic.selection import select_bests
 from src.genetic.mutation import mutate
-from src.genetic.save import save_bests
+from src.genetic.selection import select_bests
+
 
 POPULATION_SIZE = 50
 EPOCHS = 100
@@ -33,29 +33,87 @@ MUTATION_RATE = 0.2
 MUTATION_STRENGTH = 0.2
 
 SELECTION_RATE = 0.5
-
 ELITE_COUNT = 3
 
+RESULTS_PATH = Path("src/genetic/final_weights.json")
 
-def train():
+
+
+def display_generation(
+    generation: int,
+    best_fitness: float,
+    average_fitness: float,
+    historical_fitness: float,
+) -> None:
+
+    print(
+        f"Generation {generation}/{EPOCHS}\t| "
+        f"Best: {best_fitness:.3f}\t| "
+        f"Average: {average_fitness:.3f}\t| "
+        f"Historical best: {historical_fitness:.3f}"
+    )
+
+
+def update_opponent_archive(
+    opponent_archive: list[HeuristicWeights],
+    bests: list[HeuristicWeights],
+) -> None:
+
+    opponent_archive.extend(copy.deepcopy(bests[:2]))
+    opponent_archive[:] = opponent_archive[-10:]
+
+
+def save_final_results(
+        final_bests: list[tuple[float, HeuristicWeights]],
+        best_historical_fitness: float,
+        best_historical: HeuristicWeights | None = None
+) -> None:
+
+    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    results = {
+        "best_historical": {
+            "fitness": best_historical_fitness,
+            "weights": asdict(best_historical),
+        },
+        "top_3_final": [
+            {
+                "fitness": strength,
+                "weights": asdict(individual),
+            }
+            for strength, individual in final_bests
+        ],
+    }
+
+    with RESULTS_PATH.open("w", encoding="utf-8") as file:
+        json.dump(results, file, indent=4)
+
+
+def print_final_results(
+        final_bests: list[tuple[float, HeuristicWeights]],
+        best_historical_fitness: float
+) -> None:
+
+    print(f"\nTraining completed!")
+    print(f"Historical best: {best_historical_fitness:.3f}")
+    print("Top 3 individuals from final generation:")
+    for rank, (strength, _) in enumerate(final_bests, start=1):
+        print(f"{rank}. Fitness: {strength:.3f}")
+    print(f"\nWeights saved to: {RESULTS_PATH}")
+
+
+def train(
+) -> None:
 
     individuals = generate_population(POPULATION_SIZE)
     reference = generate_reference()
-    original = generate_original()
-    fixed_opponents = {
-        "reference": copy.deepcopy(reference),
-        "original": copy.deepcopy(original)
-    }
+
     opponent_archive = []
 
-    results = []
-    results_path = Path("results/training_results.json")
-    results_path.parent.mkdir(parents=True, exist_ok=True)
+    best_historical = None
+    best_historical_fitness = -1.0
 
-    fixed_results = []
-    fixed_results_path = Path("results/fixed_evaluation.json")
-
-    for generation in range(EPOCHS):
+    for generation in range(1, EPOCHS + 1):
         opponents = generate_opponents(
             reference,
             opponent_archive
@@ -65,37 +123,39 @@ def train():
             fitness(individual, opponents)
             for individual in individuals
         ]
+
         best_index = strengths.index(max(strengths))
         best_individual = individuals[best_index]
+        best_fitness = strengths[best_index]
+        average_fitness = sum(strengths) / len(strengths)
 
-        evaluation = evaluate_against_fixed(
-            best_individual,
-            fixed_opponents
-        )
-        fixed_results.append({
-            "generation": generation + 1,
-            "results": evaluation
-        })
-        with fixed_results_path.open("w") as file:
-            json.dump(fixed_results, file, indent=4)
+        if best_fitness >= best_historical_fitness:
+            best_historical = copy.deepcopy(best_individual)
+            best_historical_fitness = best_fitness
 
-        generation_results = save_bests(
-            individuals,
-            strengths,
-            generation + 1
+        display_generation(
+            generation,
+            best_fitness,
+            average_fitness,
+            best_historical_fitness,
         )
-        results.append(generation_results)
-        with results_path.open("w") as file:
-            json.dump(results, file, indent=4)
+
+        ranked = sorted(
+            zip(strengths, individuals),
+            key=lambda item: item[0],
+            reverse=True,
+        )
+
+        if generation == EPOCHS:
+            break
 
         bests = select_bests(
             individuals,
             strengths,
             SELECTION_RATE
         )
-        opponent_archive.extend(copy.deepcopy(bests[:2]))
-        opponent_archive = opponent_archive[-10:]
 
+        update_opponent_archive(opponent_archive, bests)
         individuals = create_next_generation(
             bests,
             POPULATION_SIZE,
@@ -107,6 +167,18 @@ def train():
             MUTATION_RATE,
             MUTATION_STRENGTH
         )
+
+    final_bests = ranked[:3]
+
+    save_final_results(
+        final_bests,
+        best_historical_fitness,
+        best_historical
+    )
+    print_final_results(
+        final_bests,
+        best_historical_fitness
+    )
 
 
 if __name__ == "__main__":

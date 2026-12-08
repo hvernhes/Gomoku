@@ -7,7 +7,7 @@ def mutate(
         individuals: list[HeuristicWeights],
         mutation_rate: float,
         mutation_strength: float
-) -> list[HeuristicWeights]:
+) -> None:
 
     for individual in individuals:
         for field in fields(individual):
@@ -26,5 +26,3 @@ def mutate(
                     field.name,
                     max(1, new_weight)
                 )
-
-    return individuals

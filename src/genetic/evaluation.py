@@ -1,7 +1,7 @@
 import ai_engine
 from src.ai.weights import (
-    HeuristicWeights,
-    convert_weights
+    convert_weights,
+    HeuristicWeights
 )
 
 
@@ -24,14 +24,12 @@ def play_game(
     }
     while not board.is_full():
         player = board.current_player
-        searcher = searchers[player]
 
-        move = searcher.best_move(board, 4)
+        move = searchers[player].best_move(board, 2)
         if move is None:
             break
 
-        row, column = move
-        board.play(row, column)
+        board.play(*move)
     
         winner = board.winner()
         if winner == int(ai_engine.CellState.BLACK):
@@ -49,9 +47,12 @@ def fitness(
         number_of_games: int = 1
 ) -> float:
 
+    if not opponents or number_of_games <= 0:
+        raise ValueError("At least one opponent and one game are required")
+
     wins = 0
     draws = 0
-    losses = 0
+    total_games = 0
 
     for opponent in opponents:
         for _ in range(number_of_games):
@@ -61,17 +62,13 @@ def fitness(
                 wins += 1
             elif result == "draw":
                 draws += 1
-            else:
-                losses += 1
+            total_games += 1
 
             result = play_game(opponent, individual)
             if result == "player2":
                 wins += 1
             elif result == "draw":
                 draws += 1
-            else:
-                losses += 1
-
-    total_games = wins + draws + losses
+            total_games += 1
 
     return (wins + 0.5 * draws) / total_games
