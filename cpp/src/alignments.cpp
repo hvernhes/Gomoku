@@ -4,7 +4,6 @@
 #include "constants.hpp"
 #include "structures.hpp"
 
-
 void    get_capture_possibilities(
     const std::vector<std::vector<int>> &grid,
     const Coordinate first_adjacent_cell,

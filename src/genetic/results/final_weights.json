@@ -1,0 +1,76 @@
+{
+    "best_historical": {
+        "fitness": 1.0,
+        "weights": {
+            "three_blocked_stones": 1,
+            "three_half_blocked_stones": 1,
+            "three_open_stones": 3,
+            "four_blocked_stones": 1,
+            "four_half_blocked_stones": 10,
+            "four_open_stones": 23,
+            "five_open_stones": 168,
+            "capture_one": 1,
+            "capture_two": 8,
+            "capture_three": 11,
+            "capture_four": 26,
+            "stone_capture": 5,
+            "central_position": 1
+        }
+    },
+    "top_3_final": [
+        {
+            "fitness": 0.7857142857142857,
+            "weights": {
+                "three_blocked_stones": 1,
+                "three_half_blocked_stones": 1,
+                "three_open_stones": 2,
+                "four_blocked_stones": 1,
+                "four_half_blocked_stones": 10,
+                "four_open_stones": 26,
+                "five_open_stones": 153,
+                "capture_one": 1,
+                "capture_two": 7,
+                "capture_three": 13,
+                "capture_four": 32,
+                "stone_capture": 4,
+                "central_position": 1
+            }
+        },
+        {
+            "fitness": 0.7857142857142857,
+            "weights": {
+                "three_blocked_stones": 1,
+                "three_half_blocked_stones": 1,
+                "three_open_stones": 2,
+                "four_blocked_stones": 1,
+                "four_half_blocked_stones": 11,
+                "four_open_stones": 18,
+                "five_open_stones": 193,
+                "capture_one": 1,
+                "capture_two": 7,
+                "capture_three": 16,
+                "capture_four": 26,
+                "stone_capture": 5,
+                "central_position": 1
+            }
+        },
+        {
+            "fitness": 0.7857142857142857,
+            "weights": {
+                "three_blocked_stones": 1,
+                "three_half_blocked_stones": 1,
+                "three_open_stones": 2,
+                "four_blocked_stones": 1,
+                "four_half_blocked_stones": 10,
+                "four_open_stones": 15,
+                "five_open_stones": 153,
+                "capture_one": 1,
+                "capture_two": 8,
+                "capture_three": 11,
+                "capture_four": 24,
+                "stone_capture": 5,
+                "central_position": 1
+            }
+        }
+    ]
+}

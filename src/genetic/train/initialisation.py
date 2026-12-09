@@ -1,7 +1,7 @@
 import copy
 import random
 from src.ai.weights import HeuristicWeights
-from src.genetic.mutation import mutate
+from src.genetic.train.mutation import mutate
 
 
 def generate_opponents(

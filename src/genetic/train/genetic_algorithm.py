@@ -16,14 +16,14 @@ from src.ai.weights import (
     generate_reference,
     HeuristicWeights
 )
-from src.genetic.crossover import create_next_generation
-from src.genetic.evaluation import fitness
-from src.genetic.initialisation import (
+from src.genetic.train.crossover import create_next_generation
+from src.genetic.train.evaluation import fitness
+from src.genetic.train.initialisation import (
     generate_population,
     generate_opponents
 )
-from src.genetic.mutation import mutate
-from src.genetic.selection import select_bests
+from src.genetic.train.mutation import mutate
+from src.genetic.train.selection import select_bests
 
 
 POPULATION_SIZE = 50
@@ -35,8 +35,7 @@ MUTATION_STRENGTH = 0.2
 SELECTION_RATE = 0.5
 ELITE_COUNT = 3
 
-RESULTS_PATH = Path("src/genetic/final_weights.json")
-
+RESULTS_PATH = Path("src/genetic/results/final_weights.json")
 
 
 def display_generation(
@@ -102,7 +101,7 @@ def print_final_results(
     print(f"\nWeights saved to: {RESULTS_PATH}")
 
 
-def train(
+def main(
 ) -> None:
 
     individuals = generate_population(POPULATION_SIZE)
@@ -182,4 +181,4 @@ def train(
 
 
 if __name__ == "__main__":
-    train()
+    main()

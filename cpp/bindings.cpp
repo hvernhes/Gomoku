@@ -253,6 +253,10 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<Board>(module, "Board")
         .def(py::init<>())
+        .def(py::init<
+            const std::array<std::int8_t, BOARD_SIZE>&,
+            const std::array<int, 3>&
+        >())
         .def("get_cell_state", [](const Board &board, int row, int column) {
             check_in_bounds(row, column);
             return static_cast<int>(board.cell_state(row, column));
