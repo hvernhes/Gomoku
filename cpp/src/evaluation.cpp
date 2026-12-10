@@ -11,15 +11,15 @@ int evaluate_alignments(
     int score = 0;
 
     for (const auto &alignment : alignments) {
-        if (alignment.cells.size() >= 5 && alignment.broken == false) {
+        if (alignment.stones_count >= 5 && alignment.broken == false) {
             score += weights.five_open_stones;
         }
 
-        else if (alignment.cells.size() >= 4) {
+        else if (alignment.stones_count >= 4) {
             if (alignment.free == 2 && alignment.broken == false) {
                 score += weights.four_open_stones;
             }
-            else if (alignment.free == 1 || alignment.broken == true || alignment.cells.size() >= 5) {
+            else if (alignment.free == 1 || alignment.broken == true || alignment.stones_count >= 5) {
                 score += weights.four_half_blocked_stones;
             }
             else {
@@ -27,7 +27,7 @@ int evaluate_alignments(
             }
         }
 
-        else if (alignment.cells.size() == 3) {
+        else if (alignment.stones_count == 3) {
             if (alignment.free == 2) {
                 score += weights.three_open_stones;
             }
@@ -109,11 +109,11 @@ float evaluation(
     CellState opponent = opponent_of(player);
 
     PlayerSituation current_player_situation{
-        .captured_stones = captures[player == BLACK ? 0 : 1]
+        .captured_stones = static_cast<std::size_t>(captures[player == BLACK ? 0 : 1])
     };
 
     PlayerSituation opponent_situation{
-        .captured_stones = captures[opponent == BLACK ? 0 : 1]
+        .captured_stones = static_cast<std::size_t>(captures[opponent == BLACK ? 0 : 1])
     };
 
     for (int row = 0; row < NUMBER_OF_CELLS; ++row) {

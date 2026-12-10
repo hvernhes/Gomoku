@@ -1,35 +1,9 @@
 import pytest
 import ai_engine
-
-
-def create_weights() -> ai_engine.HeuristicWeights:
-    weights = ai_engine.HeuristicWeights(*([0] * 13))
-
-    weights.three_blocked_stones = 10
-    weights.three_half_blocked_stones = 20
-    weights.three_open_stones = 30
-
-    weights.four_blocked_stones = 40
-    weights.four_half_blocked_stones = 50
-    weights.four_open_stones = 60
-
-    weights.five_open_stones = 70
-
-    return weights
-
-
-def create_alignment(
-    number_of_stones: int,
-    broken: bool = False,
-    free: int = 0
-) -> ai_engine.Alignment:
-
-    cells = [
-        ai_engine.Coordinate(9, column)
-        for column in range(number_of_stones)
-    ]
-
-    return ai_engine.Alignment(cells, broken, free)
+from helpers import (
+    create_weights,
+    create_alignment
+)
 
 
 def test_empty_alignments() -> None:

@@ -25,6 +25,13 @@ def create_next_generation(
         elite_count: int
 ) -> list[HeuristicWeights]:
 
+    if population_size <= 0:
+        raise ValueError("Population size must be positive.")
+    if not 0 <= elite_count <= population_size:
+        raise ValueError("Elite count must be between 0 and population size.")
+    if population_size > elite_count and len(bests) < 2:
+        raise ValueError("At least two parents are required for crossover.")
+
     next_generation = bests[:elite_count].copy()
 
     while len(next_generation) < population_size:

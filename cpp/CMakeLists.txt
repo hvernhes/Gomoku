@@ -24,4 +24,9 @@ pybind11_add_module(
     src/central_position.cpp
 )
 
+target_compile_options(ai_engine PRIVATE
+    -Wall
+    -Wextra
+    -Werror
+)
 target_include_directories(ai_engine PRIVATE include)

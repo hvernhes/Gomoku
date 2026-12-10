@@ -25,6 +25,19 @@ Board::Board()
 }
 
 
+Board::Board(
+    const std::array<std::int8_t, BOARD_SIZE>& grid,
+    const std::array<int, 3>& captures
+)
+    : grid_(grid),
+      current_player_(BLACK),
+      captures_(captures)
+{
+    // A search plays only a few moves in a row: no reallocation afterwards.
+    history_.reserve(512);
+}
+
+
 CellState   Board::cell_state(int row, int column) const {
     return static_cast<CellState>(grid_[row * NUMBER_OF_CELLS + column]);
 }

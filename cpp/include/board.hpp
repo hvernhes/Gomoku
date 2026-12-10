@@ -51,6 +51,10 @@ struct Move {
 class Board {
 public:
     Board();
+    Board(
+        const std::array<std::int8_t, BOARD_SIZE>& grid,
+        const std::array<int, 3>& captures
+    );
 
     // Reading and writing the grid. No bounds check: the caller tests
     // in_bounds first (the Python bindings check for the user).

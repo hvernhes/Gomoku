@@ -2,7 +2,7 @@ import pytest
 from board import WHITE
 from heuristic import STONE_CAPTURE
 from src.ai.heuristic import compute_captures
-from src.ai.weights import generate_weights
+from src.ai.weights import generate_reference
 from src.helpers.utils import opponent_of
 from tests.utils import (
     create_capture_configuration,
@@ -30,7 +30,7 @@ def test_one_possible_capture_in_each_direction(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     create_capture_configuration(
@@ -50,7 +50,7 @@ def test_multiple_possible_captures_from_one_stone(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     directions = [
@@ -77,7 +77,7 @@ def test_possible_captures_from_different_player_stones(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     create_capture_configuration(
@@ -121,7 +121,7 @@ def test_no_capture_with_invalid_pattern(
 ):
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     place_stones(grid, [(9, 9)], player)
@@ -138,7 +138,7 @@ def test_no_capture_out_of_bounds(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     place_stones(grid, [(0, 0)], player)
@@ -154,7 +154,7 @@ def test_no_capture_when_pattern_goes_out_of_bounds(
 ) -> None:
 
     grid = create_empty_grid()
-    weights = generate_weights()
+    weights = generate_reference()
     player = WHITE
 
     create_capture_configuration(

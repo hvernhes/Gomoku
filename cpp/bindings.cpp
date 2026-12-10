@@ -110,11 +110,17 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<Alignment>(module, "Alignment")
         .def(py::init<
-                std::vector<Coordinate>, bool, int
+                const std::vector<Coordinate>&,
+                std::size_t,
+                bool,
+                int,
+                bool
             >())
         .def_readwrite("cells", &Alignment::cells)
+        .def_readwrite("stones_count", &Alignment::stones_count)
         .def_readwrite("broken", &Alignment::broken)
-        .def_readwrite("free", &Alignment::free);
+        .def_readwrite("free", &Alignment::free)
+        .def_readwrite("has_five_potential", &Alignment::has_five_potential);
 
     py::class_<PlayerSituation>(module, "PlayerSituation")
         .def(py::init<
@@ -134,11 +140,111 @@ PYBIND11_MODULE(ai_engine, module) {
     module.def("get_cell_state", &get_cell_state, "Get the state of a cell");
     module.def("get_alignment_properties", &get_alignment_properties, "Get the properties of an alignment");
     module.def("start_of_alignment", &start_of_alignment, "Find if a cell is a start of an alignment and return direction");
-    module.def("add_alignment", &add_alignment, "Add alignment to a list");
+    module.def(
+        "add_alignment",
+        [](
+            std::vector<Alignment> alignments,
+            const std::vector<std::vector<int>>& grid,
+            Coordinate starting_cell,
+            std::pair<int, int> direction,
+            CellState player,
+            CellState opponent,
+            bool first_end_blocked,
+            PlayerSituation& player_situation
+        ) {
+            add_alignment(
+                alignments,
+                grid,
+                starting_cell,
+                direction,
+                player,
+                opponent,
+                first_end_blocked,
+                player_situation
+            );
+
+            return alignments;
+        },
+        "Add alignment to a list"
+    );
     module.def("same_alignment", &same_alignment, "Return if two alignments are similar");
-    module.def("handle_blocked_adjacent_cell", &handle_blocked_adjacent_cell, "Handle alignment if adjacent cell is blocked");
-    module.def("handle_empty_adjacent_cell", &handle_empty_adjacent_cell, "Handle alignment if adjacent cell is empty");
-    module.def("handle_same_player_adjacent_cell", &handle_same_player_adjacent_cell, "Handle alignment if adjacent cell is same player");
+    module.def(
+        "handle_blocked_adjacent_cell",
+        [](
+            std::vector<Alignment> alignments,
+            const std::vector<std::vector<int>>& grid,
+            Coordinate starting_cell,
+            std::pair<int, int> direction,
+            CellState player,
+            CellState opponent,
+            std::optional<Coordinate> adjacent_cell,
+            PlayerSituation& player_situation
+        ) {
+            handle_blocked_adjacent_cell(
+                alignments,
+                grid,
+                starting_cell,
+                direction,
+                player,
+                opponent,
+                adjacent_cell,
+                player_situation
+            );
+
+            return alignments;
+        },
+        "Handle alignment if adjacent cell is blocked"
+    );
+    module.def(
+        "handle_empty_adjacent_cell",
+        [](
+            std::vector<Alignment> alignments,
+            const std::vector<std::vector<int>>& grid,
+            Coordinate starting_cell,
+            std::pair<int, int> direction,
+            CellState player,
+            CellState opponent,
+            PlayerSituation& player_situation
+        ) {
+            handle_empty_adjacent_cell(
+                alignments,
+                grid,
+                starting_cell,
+                direction,
+                player,
+                opponent,
+                player_situation
+            );
+
+            return alignments;
+        },
+        "Handle alignment if adjacent cell is empty"
+    );
+    module.def(
+        "handle_same_player_adjacent_cell",
+        [](
+            std::vector<Alignment> alignments,
+            const std::vector<std::vector<int>>& grid,
+            Coordinate starting_cell,
+            std::pair<int, int> direction,
+            CellState player,
+            CellState opponent,
+            PlayerSituation& player_situation
+        ) {
+            handle_same_player_adjacent_cell(
+                alignments,
+                grid,
+                starting_cell,
+                direction,
+                player,
+                opponent,
+                player_situation
+            );
+
+            return alignments;
+        },
+        "Handle alignment if adjacent cell is same player"
+    );
     module.def("get_alignment", &get_alignment, "Get alignments of cell");
     module.def("check_alignment", &check_alignment, "Add alignment in player situation if exists");
     module.def("get_capture_possibilities", &get_capture_possibilities, "Get if an alignment is a possibility of captures");
@@ -149,6 +255,10 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<Board>(module, "Board")
         .def(py::init<>())
+        .def(py::init<
+            const std::array<std::int8_t, BOARD_SIZE>&,
+            const std::array<int, 3>&
+        >())
         .def("get_cell_state", [](const Board &board, int row, int column) {
             check_in_bounds(row, column);
             return static_cast<int>(board.cell_state(row, column));
