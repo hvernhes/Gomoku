@@ -14,7 +14,7 @@ def test_alignment_binding() -> None:
 
     cells = [first, second]
 
-    alignment = ai_engine.Alignment(cells, 2, False, 2)
+    alignment = ai_engine.Alignment(cells, 2, False, 2, True)
 
     assert alignment.cells[0].row == 5
     assert alignment.cells[0].column == 6
@@ -28,7 +28,7 @@ def test_alignment_binding() -> None:
 
 def test_alignment_attributes_modification() -> None:
 
-    alignment = ai_engine.Alignment([], 0, False, 2)
+    alignment = ai_engine.Alignment([], 0, False, 2, True)
 
     alignment.broken = True
     alignment.free = 1

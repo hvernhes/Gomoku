@@ -21,23 +21,27 @@ struct  Alignment {
     std::size_t                 stones_count;
     bool                        broken;
     int                         free;
+    bool                        has_five_potential;
 
     Alignment(
         const std::array<Coordinate, 6>& cells,
         std::size_t stones_count,
         bool broken,
-        int free
+        int free,
+        bool has_five_potential
     ) : cells(cells),
         stones_count(stones_count),
         broken(broken),
-        free(free) {}
+        free(free),
+        has_five_potential(has_five_potential) {}
 
     Alignment(
         const std::vector<Coordinate>& cells,
         std::size_t stones_count,
         bool broken,
-        int free
-    ) : stones_count(stones_count), broken(broken), free(free) {
+        int free,
+        bool has_five_potential
+    ) : stones_count(stones_count), broken(broken), free(free), has_five_potential(has_five_potential) {
         if (cells.size() != stones_count || stones_count > this->cells.size()) {
             throw std::invalid_argument("Invalid alignment cells");
         }

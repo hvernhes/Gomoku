@@ -3,6 +3,7 @@
 #include "alignments.hpp"
 #include "constants.hpp"
 #include "structures.hpp"
+#include <iostream>
 
 void    get_capture_possibilities(
     const std::vector<std::vector<int>> &grid,
@@ -66,7 +67,35 @@ std::optional<CellState> get_cell_state(
 }
 
 
-std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_properties(
+std::size_t check_empty_space_in_other_direction(
+    const std::vector<std::vector<int>> &grid,
+    const Coordinate starting_cell,
+    const std::pair<int, int> direction
+) {
+    std::size_t empty_space = 0;
+
+    const auto  opposite_cell = get_cell_state(
+        grid,
+        starting_cell.row + direction.first,
+        starting_cell.column + direction.second
+    );
+    if (opposite_cell && *opposite_cell == EMPTY) {
+        empty_space++;
+        const auto  second_opposite_cell = get_cell_state(
+            grid,
+            starting_cell.row + 2 * direction.first,
+            starting_cell.column + 2 * direction.second
+        );
+        if (second_opposite_cell && *second_opposite_cell == EMPTY) {
+            empty_space++;
+        }
+    }
+
+    return empty_space;
+}
+
+
+std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool, std::size_t>  get_alignment_properties(
     const std::vector<std::vector<int>> &grid,
     const Coordinate starting_cell,
     const std::pair<int, int> direction,
@@ -78,6 +107,7 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_pr
     bool                        has_hole = false;
     bool                        second_blocked_end = false;
     std::size_t                 stones_count = 1;
+    std::size_t                 empty_space = 0;
 
     cells[0] = starting_cell;
     for (int i = 1; i < 6; i++) {
@@ -91,21 +121,20 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_pr
             adjacent_cell.column
         );
         
+        std::cout << "Adjacent cell state:" << *adjacent_cell_state << std::endl;
         if (!adjacent_cell_state) {
             second_blocked_end = true;
             break;
         }
-        
+
         else if (*adjacent_cell_state == opponent) {
-            if (*adjacent_cell_state == opponent) {
-                get_capture_possibilities(
-                    grid,
-                    adjacent_cell,
-                    direction,
-                    opponent,
-                    player_situation
-                );
-            }
+            get_capture_possibilities(
+                grid,
+                adjacent_cell,
+                direction,
+                opponent,
+                player_situation
+            );
             second_blocked_end = true;
             break;
         }
@@ -119,6 +148,7 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_pr
         }
         
         else if (*adjacent_cell_state == EMPTY) {
+            empty_space++;
             const auto  second_adjacent_cell = get_cell_state(
                 grid,
                 starting_cell.row + (i + 1) * direction.first,
@@ -126,18 +156,25 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool>  get_alignment_pr
             );
 
             if (second_adjacent_cell && *second_adjacent_cell == EMPTY) {
+                empty_space++;
                 break;
-            }
-            else if (!has_hole) {
-                has_hole = true;
             }
             else {
-                break;
+                empty_space += check_empty_space_in_other_direction(
+                    grid, starting_cell, {-direction.first, -direction.second}
+                );
+                if (!has_hole) {
+                    has_hole = true;
+                }
+                else {
+                    break;
+                }
             }
         }
     }
+    std::cout << "Empty:" << empty_space << std::endl;
 
-    return {cells, stones_count, has_hole, second_blocked_end};
+    return {cells, stones_count, has_hole, second_blocked_end, empty_space};
 }
 
 
@@ -194,6 +231,37 @@ bool same_alignment(
 }
 
 
+bool    get_five_potential(
+    std::size_t stones_count,
+    bool has_hole,
+    int free,
+    std::size_t empty_space
+) {
+    std::cout << "Stones count:" << stones_count <<std::endl;
+    std::cout << "Free:" << free <<std::endl;
+    std::cout << "Has Hole:" << has_hole <<std::endl;
+    std::cout << "Empty space:" << empty_space <<std::endl;
+
+    if (stones_count >= 5) {
+        return true;
+    }
+    else if (stones_count == 4) {
+        if (has_hole || free >= 1) {
+            return true;
+        }
+    }
+    else if (stones_count == 3) {
+        if (free == 2
+            || (free == 1 && (has_hole || empty_space >= 2))
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
 void    add_alignment(
     std::vector<Alignment> &alignments,
     const std::vector<std::vector<int>> &grid,
@@ -204,7 +272,10 @@ void    add_alignment(
     bool first_end_blocked,
     PlayerSituation &player_situation
 ) {
-    auto [cells, stones_count, has_hole, second_end_blocked] = get_alignment_properties(
+    bool    has_five_potential;
+    int     free;
+
+    auto [cells, stones_count, has_hole, second_end_blocked, empty_space] = get_alignment_properties(
         grid,
         starting_cell,
         direction,
@@ -214,7 +285,15 @@ void    add_alignment(
     );
 
     if (stones_count >= 3) {
-        Alignment new_alignment = {cells, stones_count, has_hole, 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked)};
+        free = 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked);
+        has_five_potential = get_five_potential(stones_count, has_hole, free, empty_space);
+        Alignment new_alignment = {
+            cells,
+            stones_count,
+            has_hole,
+            free,
+            has_five_potential
+        };
 
         bool already_exists = false;
         for (const Alignment& alignment : alignments) {
@@ -291,6 +370,7 @@ void    handle_empty_adjacent_cell(
         player
     );
 
+    std::cout << "Start of alignment, sign:" << sign << std::endl;
     if (sign != 0) {
         const std::pair<int, int>   good_direction = {
             sign * direction.first,
@@ -373,6 +453,7 @@ std::vector<Alignment>  get_alignment(
     std::vector<Alignment>  alignments;
     CellState               opponent = opponent_of(player);
 
+    std::cout << "In get alignment" << std::endl;
     for (const auto direction : AXES) {
         const Coordinate    adjacent_cell = {
             starting_cell.row + direction.first,
@@ -385,6 +466,7 @@ std::vector<Alignment>  get_alignment(
         );
 
         if (!adjacent_cell_state || *adjacent_cell_state == opponent) {
+            std::cout << "blocked" <<std::endl;
             handle_blocked_adjacent_cell(
                 alignments,
                 grid,
@@ -398,6 +480,7 @@ std::vector<Alignment>  get_alignment(
         }
 
         else if (*adjacent_cell_state == EMPTY) {
+            std::cout << "handle empty adjacent cell" << std::endl;
             handle_empty_adjacent_cell(
                 alignments,
                 grid,
@@ -410,6 +493,7 @@ std::vector<Alignment>  get_alignment(
         }
 
         else if (*adjacent_cell_state == player) {
+            std::cout << "same player" <<std::endl;
             handle_same_player_adjacent_cell(
                 alignments,
                 grid,

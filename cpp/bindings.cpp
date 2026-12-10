@@ -113,12 +113,14 @@ PYBIND11_MODULE(ai_engine, module) {
                 const std::vector<Coordinate>&,
                 std::size_t,
                 bool,
-                int
+                int,
+                bool
             >())
         .def_readwrite("cells", &Alignment::cells)
         .def_readwrite("stones_count", &Alignment::stones_count)
         .def_readwrite("broken", &Alignment::broken)
-        .def_readwrite("free", &Alignment::free);
+        .def_readwrite("free", &Alignment::free)
+        .def_readwrite("has_five_potential", &Alignment::has_five_potential);
 
     py::class_<PlayerSituation>(module, "PlayerSituation")
         .def(py::init<

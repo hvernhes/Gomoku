@@ -119,6 +119,7 @@ def test_same_alignment_returns_false_for_different_alignments():
         3,
         False,
         2,
+        True
     )
 
     second = Alignment(
@@ -130,6 +131,7 @@ def test_same_alignment_returns_false_for_different_alignments():
         3,
         False,
         2,
+        True
     )
 
     assert same_alignment(first, second) is False
@@ -145,6 +147,7 @@ def test_same_alignment_returns_true_for_identical_alignments():
         3,
         False,
         2,
+        True
     )
 
     second = Alignment(
@@ -156,6 +159,7 @@ def test_same_alignment_returns_true_for_identical_alignments():
         3,
         False,
         2,
+        True
     )
 
     assert same_alignment(first, second) is True

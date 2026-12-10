@@ -222,7 +222,7 @@ def test_contiguous_alignment():
     grid[9][10] = BLACK
     grid[9][11] = BLACK
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -250,7 +250,7 @@ def test_alignment_blocked_by_opponent():
     grid[9][10] = BLACK
     grid[9][11] = WHITE
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -276,7 +276,7 @@ def test_alignment_with_one_gap():
     grid[9][10] = BLACK
     grid[9][12] = BLACK
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -303,7 +303,7 @@ def test_alignment_reaches_board_edge():
     grid[9][17] = BLACK
     grid[9][18] = BLACK
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 16),
         (0, 1),
@@ -335,7 +335,7 @@ def test_alignment_detects_possible_capture():
     grid[9][10] = WHITE
     grid[9][11] = WHITE
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -357,7 +357,7 @@ def test_alignment_does_not_detect_capture_without_empty_cell():
     grid[9][11] = WHITE
     grid[9][12] = BLACK
 
-    cells, stones_count, has_hole, second_blocked_end = get_alignment_properties(
+    cells, stones_count, has_hole, second_blocked_end, empty_space = get_alignment_properties(
         grid,
         Coordinate(9, 9),
         (0, 1),
@@ -618,6 +618,7 @@ def test_preserves_existing_alignments_when_no_alignment_is_added():
         3,
         False,
         2,
+        True
     )
 
     result = handle_same_player_adjacent_cell(
@@ -1085,3 +1086,105 @@ def test_get_alignment_does_not_change_other_fields():
     assert player_situation.captured_stones == 4
     assert player_situation.central_position == 5
     assert player_situation.alignments == []
+
+
+def test_five_potential_when_both_ends_are_empty():
+    grid = create_empty_grid()
+
+    # .XXX.
+    grid[9][9] = BLACK
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+
+    result = get_alignment(
+        grid,
+        Coordinate(9, 9),
+        BLACK,
+        make_player_situation(),
+    )
+
+    assert len(result) == 1
+    assert result[0].has_five_potential is True
+
+
+def test_five_potential_when_one_end_is_blocked():
+    grid = create_empty_grid()
+
+    # ..XXXO
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+    grid[9][12] = BLACK
+    grid[9][13] = WHITE
+
+    result = get_alignment(
+        grid,
+        Coordinate(9, 10),
+        BLACK,
+        make_player_situation(),
+    )
+
+    assert len(result) == 1
+    assert result[0].has_five_potential is True
+
+
+def test_no_five_potential_when_both_ends_are_blocked():
+    grid = create_empty_grid()
+
+    # O.XXXO
+    grid[9][8] = WHITE
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+    grid[9][12] = BLACK
+    grid[9][13] = WHITE
+
+    result = get_alignment(
+        grid,
+        Coordinate(9, 10),
+        BLACK,
+        make_player_situation(),
+    )
+
+    assert len(result) == 1
+    assert result[0].has_five_potential is False
+
+
+def test_five_potential_with_a_gap_between_stones():
+    grid = create_empty_grid()
+
+    # O.XX.XO
+    grid[9][8] = WHITE
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+    grid[9][13] = BLACK
+    grid[9][14] = WHITE
+
+    result = get_alignment(
+        grid,
+        Coordinate(9, 10),
+        BLACK,
+        make_player_situation(),
+    )
+
+    assert len(result) == 1
+    assert result[0].has_five_potential is True
+
+
+def test_no_five_potential_when_three_stones_are_surrounded():
+    grid = create_empty_grid()
+
+    # OXXXO
+    grid[9][9] = WHITE
+    grid[9][10] = BLACK
+    grid[9][11] = BLACK
+    grid[9][12] = BLACK
+    grid[9][13] = WHITE
+
+    result = get_alignment(
+        grid,
+        Coordinate(9, 10),
+        BLACK,
+        make_player_situation(),
+    )
+
+    assert len(result) == 1
+    assert result[0].has_five_potential is False

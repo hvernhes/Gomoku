@@ -18,6 +18,7 @@ def make_alignment(cells, broken=False, free=2):
         len(cells),
         broken,
         free,
+        True
     )
 
 
@@ -60,4 +61,4 @@ def create_alignment(
         for column in range(number_of_stones)
     ]
 
-    return Alignment(cells, number_of_stones, broken, free)
+    return Alignment(cells, number_of_stones, broken, free, True)
