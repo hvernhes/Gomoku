@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 import src.ai.minimax as minimax_module
 from src.ai.candidates import CANDIDATE_RADIUS
 from src.ai.candidates import candidate_cells as original_candidate_cells
-from src.ai.weights import HeuristicWeights
+from src.ai.weights import HeuristicWeights, convert_weights
 from src.game.Board import Board
 
 INFINITY = float("inf")
@@ -230,7 +230,11 @@ def analyse(
     try:
         start = time.perf_counter()
         if exact_root:
-            best = _best_move_exact(board, weights, depth, counted_minimax)
+            # minimax_module.best_move converts the weights itself; here the
+            # search is started by hand, so the C++ weights are needed.
+            best = _best_move_exact(
+                board, convert_weights(weights), depth, counted_minimax
+            )
         else:
             cell = minimax_module.best_move(board, weights, depth)
             best = None if cell is None else (cell.row, cell.column)
