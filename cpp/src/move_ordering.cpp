@@ -37,7 +37,6 @@ int line_score(int length, int open_ends, const HeuristicWeights &weights) {
         if (open_ends == 1) {
             return weights.three_half_blocked_stones;
         }
-        return weights.three_blocked_stones;
     }
 
     return 0;

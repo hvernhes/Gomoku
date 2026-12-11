@@ -35,7 +35,6 @@ def _generate_individual(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
-        three_blocked_stones=random.randint(0, 10),
         three_half_blocked_stones=random.randint(0, 10),
         three_open_stones=random.randint(0, 10),
         four_blocked_stones=random.randint(0, 10),

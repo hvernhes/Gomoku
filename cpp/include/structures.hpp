@@ -52,8 +52,9 @@ struct  Alignment {
 
 
 struct  PlayerSituation {
-    std::vector<Alignment>  alignments{};
-    std::size_t             captured_stones{};
-    int                     possible_captures{};
-    int                     central_position{};
+    std::vector<Alignment>                  alignments{};
+    std::size_t                             captured_stones{};
+    int                                     possible_captures{};
+    std::vector<std::array<Coordinate, 2>>  threaten_cells{};
+    int                                     central_position{};
 };

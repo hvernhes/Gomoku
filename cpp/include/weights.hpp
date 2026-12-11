@@ -3,7 +3,6 @@
 
 struct HeuristicWeights {
 
-    int three_blocked_stones;
     int three_half_blocked_stones;
     int three_open_stones;
 

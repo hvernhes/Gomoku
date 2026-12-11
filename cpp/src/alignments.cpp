@@ -15,26 +15,26 @@ void    get_capture_possibilities(
     bool    valid_direction = true;
 
     for (int i = 1; i < 3; i++) {
-        const auto  next_cell = get_cell_state(
+        const auto  next_cell_state = get_cell_state(
             grid,
             first_adjacent_cell.row + i * direction.first,
             first_adjacent_cell.column + i * direction.second
         );
 
-        if (!next_cell) {
+        if (!next_cell_state) {
             valid_direction = false;
             break;
         }
 
         if (i == 1) {
-            if (*next_cell != opponent) {
+            if (*next_cell_state != opponent) {
                 valid_direction = false;
                 break;
             }
         }
 
         else {
-            if (*next_cell != EMPTY) {
+            if (*next_cell_state != EMPTY) {
                 valid_direction = false;
                 break;
             }
@@ -42,6 +42,12 @@ void    get_capture_possibilities(
     }
     if (valid_direction) {
         player_situation.possible_captures++;
+        const Coordinate    second_adjacent_cell = {
+            first_adjacent_cell.row + direction.first,
+            first_adjacent_cell.column + direction.second
+        };
+        std::array<Coordinate, 2>   cells = {first_adjacent_cell, second_adjacent_cell};
+        player_situation.threaten_cells.push_back(cells);
     }
 }
 
@@ -263,10 +269,11 @@ void    add_alignment(
     CellState player,
     CellState opponent,
     bool first_end_blocked,
+    std::size_t empty,
     PlayerSituation &player_situation
 ) {
-    bool    has_five_potential;
     int     free;
+    bool    has_five_potential;
 
     auto [cells, stones_count, has_hole, second_end_blocked, empty_space] = get_alignment_properties(
         grid,
@@ -279,6 +286,7 @@ void    add_alignment(
 
     if (stones_count >= 3) {
         free = 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked);
+        empty_space += empty;
         has_five_potential = get_five_potential(stones_count, has_hole, free, empty_space);
         Alignment new_alignment = {
             cells,
@@ -342,6 +350,7 @@ void    handle_blocked_adjacent_cell(
         player,
         opponent,
         true,
+        0,
         player_situation
     );
 }
@@ -376,6 +385,7 @@ void    handle_empty_adjacent_cell(
             player,
             opponent,
             blocked,
+            0,
             player_situation
         );
     }
@@ -410,6 +420,7 @@ void    handle_same_player_adjacent_cell(
             player,
             opponent,
             true,
+            0,
             player_situation
         );
     }
@@ -421,6 +432,13 @@ void    handle_same_player_adjacent_cell(
             starting_cell.column + opposite_direction.second * 2
         );
         if (!second_opposite_cell || *second_opposite_cell != player) {
+            std::size_t empty = 0;
+            if (second_opposite_cell && *second_opposite_cell == EMPTY) {
+                empty = 2;
+            }
+            else {
+                empty = 1;
+            }
             add_alignment(
                 alignments,
                 grid,
@@ -429,6 +447,7 @@ void    handle_same_player_adjacent_cell(
                 player,
                 opponent,
                 false,
+                empty,
                 player_situation
             );
         }

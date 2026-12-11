@@ -75,14 +75,13 @@ PYBIND11_MODULE(ai_engine, module) {
     py::class_<HeuristicWeights>(module, "HeuristicWeights")
         .def(
             py::init<
-                int, int, int,
+                int, int,
                 int, int, int,
                 int,
                 int, int, int, int,
                 int, int
             >()
         )
-        .def_readwrite("three_blocked_stones", &HeuristicWeights::three_blocked_stones)
         .def_readwrite("three_half_blocked_stones", &HeuristicWeights::three_half_blocked_stones)
         .def_readwrite("three_open_stones", &HeuristicWeights::three_open_stones)
         .def_readwrite("four_blocked_stones", &HeuristicWeights::four_blocked_stones)
@@ -124,11 +123,12 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<PlayerSituation>(module, "PlayerSituation")
         .def(py::init<
-                std::vector<Alignment>, int, int, int
+                std::vector<Alignment>, int, int, std::vector<std::array<Coordinate, 2>>, int
             >())
         .def_readwrite("alignments", &PlayerSituation::alignments)
         .def_readwrite("captured_stones", &PlayerSituation::captured_stones)
         .def_readwrite("possible_captures", &PlayerSituation::possible_captures)
+        .def_readwrite("threaten_cells", &PlayerSituation::threaten_cells)
         .def_readwrite("central_position", &PlayerSituation::central_position);
 
     module.def("evaluate_alignments", &evaluate_alignments, "Give a score to alignments");
@@ -150,6 +150,7 @@ PYBIND11_MODULE(ai_engine, module) {
             CellState player,
             CellState opponent,
             bool first_end_blocked,
+            std::size_t empty,
             PlayerSituation& player_situation
         ) {
             add_alignment(
@@ -160,6 +161,7 @@ PYBIND11_MODULE(ai_engine, module) {
                 player,
                 opponent,
                 first_end_blocked,
+                empty,
                 player_situation
             );
 

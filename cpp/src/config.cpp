@@ -76,7 +76,6 @@ Config  parse_config(const std::string &text, const std::string &source) {
         {"top_k_start", {&config.top_k_start, 0, MAX_MOVES}},
         {"top_k_step", {&config.top_k_step, 0, MAX_MOVES}},
         {"top_k_floor", {&config.top_k_floor, 0, MAX_MOVES}},
-        {"three_blocked_stones", {&config.weights.three_blocked_stones, 0, MAX_WEIGHT}},
         {"three_half_blocked_stones", {&config.weights.three_half_blocked_stones, 0, MAX_WEIGHT}},
         {"three_open_stones", {&config.weights.three_open_stones, 0, MAX_WEIGHT}},
         {"four_blocked_stones", {&config.weights.four_blocked_stones, 0, MAX_WEIGHT}},

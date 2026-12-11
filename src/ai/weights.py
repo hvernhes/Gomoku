@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from heuristic import (
-    THREE_BLOCKED_STONES,
     THREE_HALF_BLOCKED_STONES,
     THREE_OPEN_STONES,
     FOUR_BLOCKED_STONES,
@@ -19,7 +18,6 @@ import ai_engine
 
 @dataclass
 class HeuristicWeights:
-        three_blocked_stones: int
         three_half_blocked_stones: int
         three_open_stones: int
         four_blocked_stones: int
@@ -38,7 +36,6 @@ def generate_reference(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
-        three_blocked_stones=THREE_BLOCKED_STONES,
         three_half_blocked_stones=THREE_HALF_BLOCKED_STONES,
         three_open_stones=THREE_OPEN_STONES,
         four_blocked_stones=FOUR_BLOCKED_STONES,
@@ -58,7 +55,6 @@ def generate_original(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
-        three_blocked_stones=5,
         three_half_blocked_stones=10,
         three_open_stones=50,
         four_blocked_stones=40,
@@ -79,7 +75,6 @@ def convert_weights(
 ) -> ai_engine.HeuristicWeights:
 
     return ai_engine.HeuristicWeights(
-        weights.three_blocked_stones,
         weights.three_half_blocked_stones,
         weights.three_open_stones,
         weights.four_blocked_stones,
