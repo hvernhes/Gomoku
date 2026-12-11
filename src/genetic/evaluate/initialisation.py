@@ -5,7 +5,6 @@ def generate_current_ai(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
-        three_blocked_stones=0,
         three_half_blocked_stones=1,
         three_open_stones=2,
         four_blocked_stones=1,
@@ -25,7 +24,6 @@ def generate_original_ai(
 ) -> HeuristicWeights:
 
     return HeuristicWeights(
-        three_blocked_stones=5,
         three_half_blocked_stones=10,
         three_open_stones=50,
         four_blocked_stones=40,

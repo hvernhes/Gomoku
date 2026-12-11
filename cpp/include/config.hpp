@@ -20,7 +20,7 @@ struct Config {
 
     // Weights of the evaluation (used by the game's search).
     HeuristicWeights    weights = {
-        5, 10, 50,                          // three: blocked, half, open
+        10, 50,                             // three: half, open
         40, 200, 2000,                      // four: blocked, half, open
         100000,                             // five
         10, 100, 500, 1000,                 // capture counts

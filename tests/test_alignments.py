@@ -5,7 +5,6 @@ from heuristic import (
     FOUR_BLOCKED_STONES,
     FOUR_HALF_BLOCKED_STONES,
     FOUR_OPEN_STONES,
-    THREE_BLOCKED_STONES,
     THREE_HALF_BLOCKED_STONES,
     THREE_OPEN_STONES
 )
@@ -189,7 +188,7 @@ def test_three_blocked_stones(
     player_situation = get_player_situation(grid, player)
     score = evaluate_alignments(player_situation.aligned, weights)
 
-    assert score == THREE_BLOCKED_STONES
+    assert score == 0
 
 
 @pytest.mark.parametrize(
@@ -268,7 +267,7 @@ def test_three_blocked_stones_with_hole(
     player_situation = get_player_situation(grid, player)
     score = evaluate_alignments(player_situation.aligned, weights)
 
-    assert score == THREE_BLOCKED_STONES
+    assert score == 0
 
 
 @pytest.mark.parametrize(

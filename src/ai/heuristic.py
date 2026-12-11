@@ -47,8 +47,6 @@ def evaluate_alignments(
                 score += weights.three_open_stones
             elif properties["free"] == 1:          
                 score += weights.three_half_blocked_stones
-            else:
-                score += weights.three_blocked_stones
 
     return score
 

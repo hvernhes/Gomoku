@@ -75,14 +75,13 @@ PYBIND11_MODULE(ai_engine, module) {
     py::class_<HeuristicWeights>(module, "HeuristicWeights")
         .def(
             py::init<
-                int, int, int,
+                int, int,
                 int, int, int,
                 int,
                 int, int, int, int,
                 int, int
             >()
         )
-        .def_readwrite("three_blocked_stones", &HeuristicWeights::three_blocked_stones)
         .def_readwrite("three_half_blocked_stones", &HeuristicWeights::three_half_blocked_stones)
         .def_readwrite("three_open_stones", &HeuristicWeights::three_open_stones)
         .def_readwrite("four_blocked_stones", &HeuristicWeights::four_blocked_stones)

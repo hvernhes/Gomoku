@@ -35,9 +35,8 @@ def get_coordinates(cells):
 
 
 def create_weights() -> HeuristicWeights:
-    weights = HeuristicWeights(*([0] * 13))
+    weights = HeuristicWeights(*([0] * 12))
 
-    weights.three_blocked_stones = 10
     weights.three_half_blocked_stones = 20
     weights.three_open_stones = 30
 

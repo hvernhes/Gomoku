@@ -15,7 +15,7 @@ int evaluate_alignments(
             score += weights.five_open_stones;
         }
 
-        else if (alignment.stones_count >= 4) {
+        else if (alignment.stones_count >= 4 && alignment.has_five_potential) {
             if (alignment.free == 2 && alignment.broken == false) {
                 score += weights.four_open_stones;
             }
@@ -27,16 +27,12 @@ int evaluate_alignments(
             }
         }
 
-        else if (alignment.stones_count == 3) {
+        else if (alignment.stones_count == 3 && alignment.has_five_potential) {
             if (alignment.free == 2) {
                 score += weights.three_open_stones;
             }
             else if (alignment.free == 1) {
                 score += weights.three_half_blocked_stones;
-            }
-            else {
-                score += weights.three_blocked_stones;
-
             }
         }
     }

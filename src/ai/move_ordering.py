@@ -16,7 +16,6 @@ from heuristic import (
     FOUR_HALF_BLOCKED_STONES,
     FOUR_OPEN_STONES,
     STONE_CAPTURE,
-    THREE_BLOCKED_STONES,
     THREE_HALF_BLOCKED_STONES,
     THREE_OPEN_STONES
 )
@@ -64,7 +63,6 @@ def _line_score(
             return THREE_OPEN_STONES
         if open_ends == 1:
             return THREE_HALF_BLOCKED_STONES
-        return THREE_BLOCKED_STONES
 
     return 0
 

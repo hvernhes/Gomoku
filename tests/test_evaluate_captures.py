@@ -5,7 +5,7 @@ from ai_engine import HeuristicWeights, compute_captures
 @pytest.fixture
 def weights():
     return HeuristicWeights(
-        10, 20, 30,
+        20, 30,
         40, 50, 60,
         70,
         80, 90, 100, 110,

@@ -1,6 +1,5 @@
     ORIGINAL
 
-three_blocked_stones = 5
 three_half_blocked_stones = 10
 three_open_stones = 50
 
@@ -17,49 +16,3 @@ capture_four = 1000
 
 stone_capture = 300
 central_position = 1
-
-
-
-    COMPUTED
-
-"three_blocked_stones": 2,
-"three_half_blocked_stones": 15,
-"three_open_stones": 42,
-"four_blocked_stones": 30,
-"four_half_blocked_stones": 148,
-"four_open_stones": 832,
-"five_open_stones": 28430,
-"capture_one": 17,
-"capture_two": 36,
-"capture_three": 163,
-"capture_four": 2845,
-"stone_capture": 36,
-"central_position": 4
-
-"three_blocked_stones": 8,
-"three_half_blocked_stones": 20,
-"three_open_stones": 42,
-"four_blocked_stones": 30,
-"four_half_blocked_stones": 148,
-"four_open_stones": 832,
-"five_open_stones": 95929,
-"capture_one": 17,
-"capture_two": 23,
-"capture_three": 291,
-"capture_four": 834,
-"stone_capture": 83,
-"central_position": 10
-
-"three_blocked_stones": 2,
-"three_half_blocked_stones": 15,
-"three_open_stones": 42,
-"four_blocked_stones": 27,
-"four_half_blocked_stones": 148,
-"four_open_stones": 496,
-"five_open_stones": 28430,
-"capture_one": 17,
-"capture_two": 36,
-"capture_three": 163,
-"capture_four": 2784,
-"stone_capture": 36,
-"central_position": 4

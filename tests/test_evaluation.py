@@ -19,7 +19,7 @@ def test_empty_alignments() -> None:
     [
         (2, False, 2, 0),
 
-        (3, False, 0, 10),
+        (3, False, 0, 0),
         (3, False, 1, 20),
         (3, False, 2, 30),
 
