@@ -46,6 +46,7 @@ void  add_alignment(
     CellState,
     CellState,
     bool,
+    std::size_t,
     PlayerSituation&
 );
 void  handle_blocked_adjacent_cell(

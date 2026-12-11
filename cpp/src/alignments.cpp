@@ -121,7 +121,6 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool, std::size_t>  get
             adjacent_cell.column
         );
         
-        std::cout << "Adjacent cell state:" << *adjacent_cell_state << std::endl;
         if (!adjacent_cell_state) {
             second_blocked_end = true;
             break;
@@ -172,7 +171,6 @@ std::tuple<std::array<Coordinate, 6>, std::size_t, bool, bool, std::size_t>  get
             }
         }
     }
-    std::cout << "Empty:" << empty_space << std::endl;
 
     return {cells, stones_count, has_hole, second_blocked_end, empty_space};
 }
@@ -237,11 +235,6 @@ bool    get_five_potential(
     int free,
     std::size_t empty_space
 ) {
-    std::cout << "Stones count:" << stones_count <<std::endl;
-    std::cout << "Free:" << free <<std::endl;
-    std::cout << "Has Hole:" << has_hole <<std::endl;
-    std::cout << "Empty space:" << empty_space <<std::endl;
-
     if (stones_count >= 5) {
         return true;
     }
@@ -270,10 +263,11 @@ void    add_alignment(
     CellState player,
     CellState opponent,
     bool first_end_blocked,
+    std::size_t empty,
     PlayerSituation &player_situation
 ) {
-    bool    has_five_potential;
     int     free;
+    bool    has_five_potential;
 
     auto [cells, stones_count, has_hole, second_end_blocked, empty_space] = get_alignment_properties(
         grid,
@@ -286,6 +280,7 @@ void    add_alignment(
 
     if (stones_count >= 3) {
         free = 2 - static_cast<int>(first_end_blocked) - static_cast<int>(second_end_blocked);
+        empty_space += empty;
         has_five_potential = get_five_potential(stones_count, has_hole, free, empty_space);
         Alignment new_alignment = {
             cells,
@@ -349,6 +344,7 @@ void    handle_blocked_adjacent_cell(
         player,
         opponent,
         true,
+        0,
         player_situation
     );
 }
@@ -370,7 +366,6 @@ void    handle_empty_adjacent_cell(
         player
     );
 
-    std::cout << "Start of alignment, sign:" << sign << std::endl;
     if (sign != 0) {
         const std::pair<int, int>   good_direction = {
             sign * direction.first,
@@ -384,6 +379,7 @@ void    handle_empty_adjacent_cell(
             player,
             opponent,
             blocked,
+            0,
             player_situation
         );
     }
@@ -418,6 +414,7 @@ void    handle_same_player_adjacent_cell(
             player,
             opponent,
             true,
+            0,
             player_situation
         );
     }
@@ -429,6 +426,13 @@ void    handle_same_player_adjacent_cell(
             starting_cell.column + opposite_direction.second * 2
         );
         if (!second_opposite_cell || *second_opposite_cell != player) {
+            std::size_t empty = 0;
+            if (second_opposite_cell && *second_opposite_cell == EMPTY) {
+                empty = 2;
+            }
+            else {
+                empty = 1;
+            }
             add_alignment(
                 alignments,
                 grid,
@@ -437,6 +441,7 @@ void    handle_same_player_adjacent_cell(
                 player,
                 opponent,
                 false,
+                empty,
                 player_situation
             );
         }
@@ -453,7 +458,6 @@ std::vector<Alignment>  get_alignment(
     std::vector<Alignment>  alignments;
     CellState               opponent = opponent_of(player);
 
-    std::cout << "In get alignment" << std::endl;
     for (const auto direction : AXES) {
         const Coordinate    adjacent_cell = {
             starting_cell.row + direction.first,
@@ -466,7 +470,6 @@ std::vector<Alignment>  get_alignment(
         );
 
         if (!adjacent_cell_state || *adjacent_cell_state == opponent) {
-            std::cout << "blocked" <<std::endl;
             handle_blocked_adjacent_cell(
                 alignments,
                 grid,
@@ -480,7 +483,6 @@ std::vector<Alignment>  get_alignment(
         }
 
         else if (*adjacent_cell_state == EMPTY) {
-            std::cout << "handle empty adjacent cell" << std::endl;
             handle_empty_adjacent_cell(
                 alignments,
                 grid,
@@ -493,7 +495,6 @@ std::vector<Alignment>  get_alignment(
         }
 
         else if (*adjacent_cell_state == player) {
-            std::cout << "same player" <<std::endl;
             handle_same_player_adjacent_cell(
                 alignments,
                 grid,

@@ -78,7 +78,7 @@ def test_add_alignment_with_three_stones():
         alignments,
         grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
@@ -98,7 +98,7 @@ def test_add_alignment_with_less_than_three_stones():
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
@@ -118,14 +118,14 @@ def test_add_alignment_does_not_add_duplicates():
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 11), (0, -1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
@@ -145,7 +145,7 @@ def test_add_alignment_properties():
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, True,
+        BLACK, WHITE, True, 0,
         player_situation,
     )
 
@@ -171,14 +171,14 @@ def test_add_alignment_keeps_different_alignments():
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
     alignments = add_alignment(
         alignments, grid,
         Coordinate(10, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 
@@ -203,7 +203,7 @@ def test_add_alignment_detects_possible_capture():
     alignments = add_alignment(
         alignments, grid,
         Coordinate(9, 9), (0, 1),
-        BLACK, WHITE, False,
+        BLACK, WHITE, False, 0,
         player_situation,
     )
 

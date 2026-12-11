@@ -150,6 +150,7 @@ PYBIND11_MODULE(ai_engine, module) {
             CellState player,
             CellState opponent,
             bool first_end_blocked,
+            std::size_t empty,
             PlayerSituation& player_situation
         ) {
             add_alignment(
@@ -160,6 +161,7 @@ PYBIND11_MODULE(ai_engine, module) {
                 player,
                 opponent,
                 first_end_blocked,
+                empty,
                 player_situation
             );
 
