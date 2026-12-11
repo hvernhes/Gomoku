@@ -87,15 +87,33 @@ class GameState:
     ) -> None:
         """Annule le dernier coup ; si la main revient a l'IA, annule aussi
         son coup, pour que ce soit a l'humain de jouer (sinon l'IA rejouerait
-        aussitot la meme chose)."""
+        aussitot la meme chose). Le temps de reflexion d'un coup de l'IA
+        annule est retire aussi : le compteur « Moves », le dernier temps, la
+        moyenne et le journal ne comptent que les coups encore sur le
+        plateau."""
 
-        self.board.undo()
+        self._undo_one()
         if (
             self.ai_player is not None
             and self.board.current_player == self.ai_player
             and self.board.history
         ):
-            self.board.undo()
+            self._undo_one()
+
+    def _undo_one(
+            self
+    ) -> None:
+        """Annule un coup. Apres l'annulation la main revient a la couleur qui
+        avait joue ce coup : si c'est celle de l'IA, c'etait un coup de l'IA
+        et son temps part avec lui."""
+
+        self.board.undo()
+        if (
+            self.ai_player is not None
+            and self.board.current_player == self.ai_player
+            and self.ai_times
+        ):
+            self.ai_times.pop()
 
     def save_log(
             self

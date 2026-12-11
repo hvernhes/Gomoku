@@ -32,7 +32,7 @@ from src.ai.candidates import (
 from src.ai.minimax import WIN_SCORE
 from src.ai.weights import (
     HeuristicWeights,
-    generate_weights
+    generate_reference
 )
 from src.debug.recorder import (
     Analysis,
@@ -742,7 +742,7 @@ def main() -> None:
             "cell": pygame.font.Font(None, 19),
         }
         clock = pygame.time.Clock()
-        weights = generate_weights()
+        weights = generate_reference()
 
         state = DebugState(moves=moves, ply=len(moves))
         refresh(state)
