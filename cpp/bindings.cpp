@@ -378,6 +378,15 @@ PYBIND11_MODULE(ai_engine, module) {
         py::arg("radius") = CANDIDATE_RADIUS,
         "Free cells near a stone, row by row (the centre on an empty board)"
     );
+    module.def(
+        "capture_cells",
+        [](const Board &board, int player) {
+            return to_pairs(capture_cells(board, to_player(player)));
+        },
+        py::arg("board"),
+        py::arg("player"),
+        "Free cells where the player would capture at least one pair"
+    );
     module.def("center_bonus", [](int row, int column) {
         check_in_bounds(row, column);
         return center_bonus(row, column);

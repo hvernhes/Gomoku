@@ -45,3 +45,19 @@ CellList    candidate_cells(const Board &board, int radius) {
 
     return candidates;
 }
+
+
+CellList    capture_cells(const Board &board, CellState player) {
+    const CellList  candidates = candidate_cells(board, 1);
+    CellList        cells;
+
+    for (int i = 0; i < candidates.count; ++i) {
+        const Coordinate    cell = candidates.cells[i];
+
+        if (board.find_captured(cell.row, cell.column, player).count > 0) {
+            cells.push_back(cell.row, cell.column);
+        }
+    }
+
+    return cells;
+}
