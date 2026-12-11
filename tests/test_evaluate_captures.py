@@ -1,5 +1,5 @@
 import pytest
-from ai_engine import HeuristicWeights, compute_captures
+from ai_engine import HeuristicWeights, compute_captures, Coordinate
 
 
 @pytest.fixture
@@ -14,7 +14,7 @@ def weights():
 
 
 @pytest.mark.parametrize(
-    "possible_captures, expected",
+    "number_of_captures, expected",
     [
         (0, 0),
         (1, 130),
@@ -23,5 +23,19 @@ def weights():
         (5, 650),
     ],
 )
-def test_compute_captures(possible_captures, expected, weights):
-    assert compute_captures(possible_captures, weights) == expected
+def test_compute_captures(number_of_captures, expected, weights):
+    threaten_cells = [
+        (
+            Coordinate(0, i),
+            Coordinate(1, i),
+        )
+        for i in range(number_of_captures)
+    ]
+
+    opponent_alignments = []
+
+    assert compute_captures(
+        weights,
+        threaten_cells,
+        opponent_alignments,
+    ) == expected

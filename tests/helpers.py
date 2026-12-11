@@ -27,7 +27,7 @@ def create_empty_grid():
 
 
 def make_player_situation():
-    return PlayerSituation([], 0, 0, 0)
+    return PlayerSituation([], 0, 0, [], 0)
 
 
 def get_coordinates(cells):

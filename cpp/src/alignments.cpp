@@ -15,26 +15,26 @@ void    get_capture_possibilities(
     bool    valid_direction = true;
 
     for (int i = 1; i < 3; i++) {
-        const auto  next_cell = get_cell_state(
+        const auto  next_cell_state = get_cell_state(
             grid,
             first_adjacent_cell.row + i * direction.first,
             first_adjacent_cell.column + i * direction.second
         );
 
-        if (!next_cell) {
+        if (!next_cell_state) {
             valid_direction = false;
             break;
         }
 
         if (i == 1) {
-            if (*next_cell != opponent) {
+            if (*next_cell_state != opponent) {
                 valid_direction = false;
                 break;
             }
         }
 
         else {
-            if (*next_cell != EMPTY) {
+            if (*next_cell_state != EMPTY) {
                 valid_direction = false;
                 break;
             }
@@ -42,6 +42,12 @@ void    get_capture_possibilities(
     }
     if (valid_direction) {
         player_situation.possible_captures++;
+        const Coordinate    second_adjacent_cell = {
+            first_adjacent_cell.row + direction.first,
+            first_adjacent_cell.column + direction.second
+        };
+        std::array<Coordinate, 2>   cells = {first_adjacent_cell, second_adjacent_cell};
+        player_situation.threaten_cells.push_back(cells);
     }
 }
 

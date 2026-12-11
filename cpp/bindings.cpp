@@ -123,11 +123,12 @@ PYBIND11_MODULE(ai_engine, module) {
 
     py::class_<PlayerSituation>(module, "PlayerSituation")
         .def(py::init<
-                std::vector<Alignment>, int, int, int
+                std::vector<Alignment>, int, int, std::vector<std::array<Coordinate, 2>>, int
             >())
         .def_readwrite("alignments", &PlayerSituation::alignments)
         .def_readwrite("captured_stones", &PlayerSituation::captured_stones)
         .def_readwrite("possible_captures", &PlayerSituation::possible_captures)
+        .def_readwrite("threaten_cells", &PlayerSituation::threaten_cells)
         .def_readwrite("central_position", &PlayerSituation::central_position);
 
     module.def("evaluate_alignments", &evaluate_alignments, "Give a score to alignments");

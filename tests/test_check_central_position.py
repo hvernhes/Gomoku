@@ -11,7 +11,7 @@ from board import NUMBER_OF_CELLS
 
 
 def create_player_situation(central_position=0):
-    situation = PlayerSituation([], 0, 0, 0)
+    situation = PlayerSituation([], 0, 0, [], 0)
     situation.central_position = central_position
     return situation
 
