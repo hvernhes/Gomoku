@@ -40,10 +40,12 @@ def save_game_log(
         board: Board,
         ai_player: int | None,
         ai_times: list[float],
-        depth: int | None = None
+        depth: int | None = None,
+        profile_log: list[dict] | None = None
 ) -> None:
     """Ecrit la partie telle qu'elle est (le fichier est ecrase) : coups,
-    captures, resultat s'il y en a un, plateau final, temps de l'IA.
+    captures, resultat s'il y en a un, plateau final, temps de l'IA et, s'il y
+    en a un, le profil de l'adversaire avant chaque coup de l'IA.
     Ne fait rien si aucun coup n'a ete joue."""
 
     if not board.history:
@@ -52,7 +54,9 @@ def save_game_log(
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as log_file:
-            log_file.write(_format_game(board, ai_player, ai_times, depth))
+            log_file.write(
+                _format_game(board, ai_player, ai_times, depth, profile_log)
+            )
     except OSError:
         pass
 
@@ -61,7 +65,8 @@ def _format_game(
         board: Board,
         ai_player: int | None,
         ai_times: list[float],
-        depth: int | None
+        depth: int | None,
+        profile_log: list[dict] | None = None
 ) -> str:
 
     if ai_player is None:
@@ -126,6 +131,21 @@ def _format_game(
             f" average {sum(ai_times) / len(ai_times):.2f},"
             f" max {max(ai_times):.2f})"
         )
+    if profile_log:
+        # No line of this section starts with a move number and a colour:
+        # the tools that read the logs only look at those lines.
+        lines.append(
+            "Opponent profile before each AI move"
+            " (captures taken / opportunities of the window):"
+        )
+        for entry in profile_log:
+            lines.append(
+                f"  move {entry['move']}:"
+                f" {entry['taken']}/{entry['opportunities']},"
+                f" rate {entry['rate']:.2f},"
+                f" factor {entry['factor']:.2f},"
+                f" stone_capture {entry['stone_capture']}"
+            )
     lines.append("")
     lines.append("Final board (X = Black, O = White):")
     lines.append(str(board))

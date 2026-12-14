@@ -48,7 +48,9 @@ def evaluate(
     ]
     player = ai_engine.CellState(ai_player)
     # score = evaluation(board.grid, weights, board.captures, ai_player)
-    score = ai_engine.evaluation(board.to_lists(), weights, captures, player)
+    score = ai_engine.evaluation(
+        board.to_lists(), weights, weights, captures, player
+    )
     if score != score:
         score = 0.0
     score = max(-EVALUATION_LIMIT, min(EVALUATION_LIMIT, score))

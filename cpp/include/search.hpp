@@ -96,6 +96,12 @@ public:
     // moves, with the full window (the AI maximizes, the opponent minimizes).
     double  score(Board &board, int depth, CellState ai_player);
 
+    // Other weights for the opponent of the side that is searching (see
+    // Evaluator). The order of the moves keeps using the weights given to the
+    // constructor: only the score of the leaves changes.
+    void    set_opponent_weights(const HeuristicWeights &weights);
+    void    reset_opponent_weights();
+
     const SearchStats               &stats() const;
     const std::vector<RootScore>    &root_scores() const;
 

@@ -163,7 +163,8 @@ void    player_evaluation(
 
 float evaluation(
     const std::vector<std::vector<int>> &grid,
-    const HeuristicWeights &weights,
+    const HeuristicWeights &player_weights,
+    const HeuristicWeights &opponent_weights,
     const std::array<int, 2> &captures,
     CellState player
 ){
@@ -204,7 +205,7 @@ float evaluation(
     }
 
     return (
-        compute_player_score(current_player_situation, weights, opponent_situation.alignments)
-        - compute_player_score(opponent_situation, weights, current_player_situation.alignments)
+        compute_player_score(current_player_situation, player_weights, opponent_situation.alignments)
+        - compute_player_score(opponent_situation, opponent_weights, current_player_situation.alignments)
     );
 }

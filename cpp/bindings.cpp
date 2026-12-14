@@ -356,6 +356,9 @@ PYBIND11_MODULE(ai_engine, module) {
         .def("evaluate", [](Evaluator &evaluator, const Board &board, int player) {
             return evaluator.evaluate(board, to_player(player));
         })
+        .def("set_opponent_weights", &Evaluator::set_opponent_weights, py::arg("weights"))
+        .def("reset_opponent_weights", &Evaluator::reset_opponent_weights)
+        .def("opponent_weights", &Evaluator::opponent_weights)
         // Measurement helper: repeats the evaluation in C++ (no Python call
         // in the loop) and returns (seconds, sum of the scores).
         .def("benchmark", [](Evaluator &evaluator, const Board &board, int player, int repetitions) {
@@ -482,6 +485,8 @@ PYBIND11_MODULE(ai_engine, module) {
             }
             return searcher.score(board, depth, to_player(ai_player));
         })
+        .def("set_opponent_weights", &Searcher::set_opponent_weights, py::arg("weights"))
+        .def("reset_opponent_weights", &Searcher::reset_opponent_weights)
         .def("stats", [](const Searcher &searcher) {
             return std::make_pair(searcher.stats().nodes, searcher.stats().evaluations);
         })

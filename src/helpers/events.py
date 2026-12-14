@@ -47,7 +47,7 @@ def handle_click(
             cell = Cell(*cell)
 
             if state.board.is_legal(cell):
-                state.board.play(cell)
+                state.play_human(cell)
 
                 changed = True
 

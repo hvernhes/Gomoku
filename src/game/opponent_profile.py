@@ -28,7 +28,7 @@ MAX_TAKEN = 4
 
 # Same order as the constructor of ai_engine.HeuristicWeights.
 WEIGHT_FIELDS = (
-    "three_blocked_stones", "three_half_blocked_stones", "three_open_stones",
+    "three_half_blocked_stones", "three_open_stones",
     "four_blocked_stones", "four_half_blocked_stones", "four_open_stones",
     "five_open_stones",
     "capture_one", "capture_two", "capture_three", "capture_four",
@@ -145,6 +145,22 @@ class OpponentProfile:
             "factor": self.factor(),
             "stone_capture": getattr(self.weights(), ADJUSTED_FIELD),
         }
+
+    def describe_last_note(self, cell: Cell) -> str:
+        """One line about the last move noted, to follow the profile in the
+        terminal while playing."""
+
+        if not self._notes:
+            return ""
+        note = self._notes[-1]
+        if not note.opportunity:
+            result = "no capture possible"
+        elif note.taken:
+            result = "capture possible, taken"
+        else:
+            result = "capture possible, missed"
+
+        return f"opponent played ({cell.row}, {cell.column}): {result}"
 
     def describe(self) -> str:
         """One line for the terminal, to follow the profile while playing."""

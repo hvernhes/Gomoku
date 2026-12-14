@@ -15,7 +15,7 @@ the line of play the search expects after it.
 import math
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 
 import pygame
 
@@ -30,10 +30,7 @@ from src.ai.candidates import (
     candidate_cells
 )
 from src.ai.minimax import WIN_SCORE
-from src.ai.weights import (
-    HeuristicWeights,
-    generate_reference
-)
+from src.ai.weights import HeuristicWeights
 from src.debug.recorder import (
     Analysis,
     analyse,
@@ -50,6 +47,7 @@ from src.helpers.computation import (
     intersection_to_pixel,
     pixel_to_intersection
 )
+from src.helpers.config import load_config
 from src.helpers.ui import (
     get_player_name,
     get_stone_color
@@ -103,6 +101,18 @@ class DebugState:
     cursor_result: str | int | None = None
     cursor_candidates: list[tuple[int, int]] = field(default_factory=list)
     cursor_illegal: set = field(default_factory=set)
+
+
+def weights_from_config() -> HeuristicWeights:
+    """The weights of the game (gomoku.conf), as the Python weights that the
+    search under analysis expects."""
+
+    config_weights = load_config().weights
+
+    return HeuristicWeights(**{
+        weight.name: getattr(config_weights, weight.name)
+        for weight in fields(HeuristicWeights)
+    })
 
 
 def load_log_moves(
@@ -485,8 +495,9 @@ def draw_panel(
     write(f"Captures: Black {board.captures[BLACK]}, "
           f"White {board.captures[WHITE]}")
     mode = "exact root scores" if state.exact_root else "real search"
-    write(f"Depth {state.depth}   Radius {state.radius}   ({mode})",
-          gap=line + 8)
+    write(f"Depth {state.depth}   Radius {state.radius}   ({mode})")
+    write("Weights: gomoku.conf   Search: full width (no top-K)",
+          DIM_TEXT_COLOR, gap=line + 8)
 
     if analysis is None:
         write("Press A to analyse this position.", DIM_TEXT_COLOR)
@@ -742,7 +753,7 @@ def main() -> None:
             "cell": pygame.font.Font(None, 19),
         }
         clock = pygame.time.Clock()
-        weights = generate_reference()
+        weights = weights_from_config()
 
         state = DebugState(moves=moves, ply=len(moves))
         refresh(state)

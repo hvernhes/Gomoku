@@ -242,6 +242,16 @@ double  Searcher::score(Board &board, int depth, CellState ai_player) {
 }
 
 
+void    Searcher::set_opponent_weights(const HeuristicWeights &weights) {
+    evaluator_.set_opponent_weights(weights);
+}
+
+
+void    Searcher::reset_opponent_weights() {
+    evaluator_.reset_opponent_weights();
+}
+
+
 const SearchStats   &Searcher::stats() const {
     return stats_;
 }
