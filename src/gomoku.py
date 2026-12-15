@@ -27,10 +27,10 @@ def main(
         ai_player: int | None = WHITE,
         show_menu: bool = True
 ):
-    """Lance le jeu. Avec le menu (par defaut), le joueur choisit le mode, sa
-    couleur et le niveau de l'IA. Sans menu, la partie demarre tout de suite :
-    ai_player = couleur jouee par l'IA, ou None pour un hotseat (deux
-    humains), a la profondeur de gomoku.conf."""
+    """Start the game. With the menu (the default), the player chooses the
+    mode, their colour and the level of the AI. Without the menu, the game
+    starts at once: ai_player = colour played by the AI, or None for a hotseat
+    (two humans), at the depth of gomoku.conf."""
 
     # The settings come first: an invalid gomoku.conf must stop the program
     # with a clear message, before any window is opened.
@@ -107,9 +107,9 @@ def main(
 
             pygame.display.flip()
 
-            # Le tour de l'IA (et la suggestion de coup) viennent apres
-            # l'affichage : la pierre de l'humain et "AI thinking..." sont
-            # deja a l'ecran quand la fenetre se fige.
+            # The AI's turn (and the move suggestion) come after the display:
+            # the human's stone and "AI thinking..." are already on screen when
+            # the window freezes.
             if ai_turn:
                 state.play_ai_turn()
             elif state.hint_requested:
@@ -118,7 +118,7 @@ def main(
             clock.tick(FPS)
 
     finally:
-        # Le journal est sauvegarde aussi si le programme plante.
+        # The log is saved even if the program crashes.
         if state is not None:
             state.save_log()
         pygame.quit()

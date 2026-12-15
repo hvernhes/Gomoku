@@ -20,13 +20,13 @@ FORBIDDEN_RADIUS = 8
 
 PLAYGROUND_COLOR = BOARD_COLOR
 FORBIDDEN_COLOR = (200, 30, 30)
-HINT_COLOR = (60, 180, 75)      # pierre fantome de la suggestion de coup
-LAST_MOVE_COLOR = (220, 40, 40)     # point sur la derniere pierre posee
+HINT_COLOR = (60, 180, 75)      # ghost stone of the move suggestion
+LAST_MOVE_COLOR = (220, 40, 40)     # dot on the last stone played
 LAST_MOVE_RADIUS = 6
-WINNING_COLOR = (255, 30, 30)       # anneau autour des pierres alignees gagnantes
+WINNING_COLOR = (255, 30, 30)       # ring around the winning aligned stones
 WINNING_WIDTH = 4
-DIM_COLOR = (110, 110, 110, 90)     # voile gris leger sur le plateau en fin de partie
-GHOST_ALPHA = 110    # transparence de l'apercu (0 = invisible, 255 = opaque)
+DIM_COLOR = (110, 110, 110, 90)     # light grey veil over the board at the end of the game
+GHOST_ALPHA = 110    # transparency of the preview (0 = invisible, 255 = opaque)
 
 CLOCK_LOW_COLOR = (255, 80, 80)     # blitz countdown when little time is left
 CLOCK_LOW_SECONDS = 5

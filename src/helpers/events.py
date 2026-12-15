@@ -59,7 +59,8 @@ def wants_menu(
         state: GameState,
         layout: UILayout
 ) -> bool:
-    """Clic sur le bouton Menu du panneau (en partie comme apres la fin)."""
+    """Click on the Menu button of the panel (during the game and after the
+    end)."""
 
     return layout.panel_menu_button.collidepoint(pos)
 
@@ -68,8 +69,8 @@ def process_events(
         state: GameState,
         layout: UILayout
 ) -> str | None:
-    """Lit les evenements. Renvoie ACTION_QUIT quand la fenetre est fermee,
-    ACTION_MENU quand le joueur demande le menu, None sinon."""
+    """Read the events. Returns ACTION_QUIT when the window is closed,
+    ACTION_MENU when the player asks for the menu, None otherwise."""
 
     action = None
     changed = False

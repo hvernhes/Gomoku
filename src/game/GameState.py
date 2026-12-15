@@ -39,13 +39,13 @@ class GameState:
     board: Board
     result: str | int | None
     forbidden: list[tuple[int, int]]
-    ai_times: list[float]   # duree de reflexion de l'IA a chaque coup (s)
+    ai_times: list[float]   # thinking time of the AI for each move (s)
     log_path: str
-    ai_player: int | None   # couleur de l'IA, None en hotseat
-    depth: int              # profondeur de recherche de l'IA (journalisee)
-    searcher: ai_engine.Searcher   # recherche C++ (IA et suggestion de coup)
-    # Suggestion de coup : la case conseillee tant que le plateau n'a pas
-    # change, le temps de la derniere suggestion, et la demande en attente.
+    ai_player: int | None   # colour of the AI, None in hotseat
+    depth: int              # search depth of the AI (written in the log)
+    searcher: ai_engine.Searcher   # C++ search (AI and move suggestion)
+    # Move suggestion: the suggested cell while the board has not changed,
+    # the time of the last suggestion, and the pending request.
     hint: tuple[int, int] | None = None
     hint_time: float | None = None
     hint_requested: bool = False
@@ -218,8 +218,8 @@ class GameState:
     def is_ai_turn(
             self
     ) -> bool:
-        """C'est a l'IA de jouer : partie en cours et main a la couleur de
-        l'IA (jamais en hotseat, ai_player vaut alors None)."""
+        """It is the AI's turn: the game is running and the player to move
+        has the AI's colour (never in hotseat, where ai_player is None)."""
 
         return (
             self.ai_player is not None
@@ -231,8 +231,8 @@ class GameState:
             self,
             cell: Cell
     ) -> None:
-        """Joue le coup de l'humain. Le profil le note AVANT : apres le coup,
-        les pierres capturees ont disparu."""
+        """Play the human's move. The profile notes it BEFORE: after the
+        move, the captured stones are gone."""
 
         if self.profile is not None and self.board.is_legal(cell):
             self.profile.record(self.board, cell, self.board.current_player)
@@ -243,12 +243,11 @@ class GameState:
     def undo_for_human(
             self
     ) -> None:
-        """Annule le dernier coup ; si la main revient a l'IA, annule aussi
-        son coup, pour que ce soit a l'humain de jouer (sinon l'IA rejouerait
-        aussitot la meme chose). Le temps de reflexion d'un coup de l'IA
-        annule est retire aussi : le compteur « Moves », le dernier temps, la
-        moyenne et le journal ne comptent que les coups encore sur le
-        plateau."""
+        """Take back the last move; if the turn goes back to the AI, take back
+        its move too, so that it is the human's turn (otherwise the AI would
+        play the same thing again at once). The thinking time of an undone AI
+        move is removed as well: the "Moves" counter, the last time, the
+        average and the log only count the moves still on the board."""
 
         if not self.can_undo():
             return
@@ -263,10 +262,10 @@ class GameState:
     def _undo_one(
             self
     ) -> None:
-        """Annule un coup. Apres l'annulation la main revient a la couleur qui
-        avait joue ce coup : si c'est celle de l'IA, c'etait un coup de l'IA
-        et son temps part avec lui. Sinon c'etait un coup de l'humain et la
-        note du profil part avec lui."""
+        """Take back one move. After the undo, the turn goes back to the colour
+        that had played it: if it is the AI's, it was an AI move and its time
+        goes with it. Otherwise it was a human move and the note of the
+        profile goes with it."""
 
         self.board.undo()
         # The profile logged before an AI move that is no longer on the board.
@@ -302,7 +301,7 @@ class GameState:
     def restart(
             self
     ) -> None:
-        """La partie finie est sauvegardee avant d'etre remplacee."""
+        """The finished game is saved before it is replaced."""
 
         self.save_log()
         self.board = Board()
@@ -323,8 +322,7 @@ class GameState:
     def refresh(
             self
     ) -> None:
-        """Recalcule le resultat et les cases interdites apres un
-        changement."""
+        """Recompute the result and the forbidden cells after a change."""
 
         # The position changed: the suggestion no longer applies.
         self.hint = None
@@ -332,7 +330,7 @@ class GameState:
         # A game lost on time stays lost: the board has no winner.
         if self.result is None and self.timed_out is not None:
             self.result = _opponent(self.timed_out)
-        # Cases interdites : inutile de les calculer pour l'IA.
+        # Forbidden cells: no need to compute them for the AI.
         if self.result is not None or self.is_ai_turn():
             self.forbidden = []
         else:
@@ -341,9 +339,9 @@ class GameState:
     def request_hint(
             self
     ) -> None:
-        """Demande une suggestion de coup (calculee apres le prochain
-        affichage, comme le coup de l'IA). Sans effet si la partie est
-        finie ou si c'est a l'IA de jouer."""
+        """Ask for a move suggestion (computed after the next display, like
+        the AI's move). No effect if the game is over or if it is the AI's
+        turn."""
 
         if self.result is None and not self.is_ai_turn():
             self.hint_requested = True
@@ -351,10 +349,10 @@ class GameState:
     def compute_hint(
             self
     ) -> None:
-        """Cherche le meilleur coup du joueur courant (profondeur HINT_DEPTH)
-        et note le temps que ca a pris. Les poids du profil sont ceux de
-        l'adversaire de l'IA (l'humain) : ici le joueur qui cherche est
-        l'humain, on revient aux poids de base."""
+        """Search the best move of the current player (depth HINT_DEPTH) and
+        note how long it took. The weights of the profile are those of the AI's
+        opponent (the human): here the player who searches is the human, so we
+        go back to the base weights."""
 
         self.searcher.reset_opponent_weights()
         start = time.perf_counter()
@@ -384,8 +382,8 @@ class GameState:
         cell = self.board.best_move(self.searcher, self.depth)
         self.ai_times.append(time.perf_counter() - start)
         if cell is None:
-            # Aucun coup legal alors que la partie n'est pas finie :
-            # on la termine plutot que de reboucler.
+            # No legal move although the game is not over: end it rather
+            # than loop forever.
             self.result = "draw"
         else:
             self.board.play(cell)

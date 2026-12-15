@@ -1,7 +1,7 @@
-"""Journal d'une partie, ecrit en une fois a partir de board.history.
+"""Log of a game, written in one go from board.history.
 
-Sert a etudier une partie apres coup. Une erreur d'ecriture est ignoree : le
-jeu ne doit jamais planter a cause du journal.
+Used to study a game afterwards. A write error is ignored: the game must never
+crash because of the log.
 """
 import os
 from datetime import datetime
@@ -16,7 +16,7 @@ from src.helpers.utils import opponent_of
 
 PLAYER_NAMES = {BLACK: "Black", WHITE: "White"}
 
-# Dossier logs/ a la racine du depot (ignore par git).
+# logs/ folder at the root of the repository (ignored by git).
 LOG_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__)
@@ -28,7 +28,7 @@ LOG_DIR = os.path.join(
 def new_log_path(
         directory: str = LOG_DIR
 ) -> str:
-    """Chemin du fichier de la partie qui commence."""
+    """Path of the file of the game that starts."""
 
     stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
@@ -46,14 +46,14 @@ def save_game_log(
         blitz_seconds: float | None = None,
         timed_out: int | None = None
 ) -> None:
-    """Ecrit la partie telle qu'elle est (le fichier est ecrase) : coups,
-    captures, resultat s'il y en a un, plateau final, temps de l'IA et, s'il y
-    en a un, le profil de l'adversaire avant chaque coup de l'IA. `opening`
-    (ex. "pro (pro_3)") est ecrit dans l'en-tete ; les coups de l'ouverture
-    sont les premiers coups de la liste. En blitz, `blitz_seconds` (la limite
-    par coup) est ecrit dans l'en-tete, et `timed_out` (la couleur qui a
-    depasse le temps) donne le resultat quand le plateau n'a pas de vainqueur.
-    Ne fait rien si aucun coup n'a ete joue."""
+    """Write the game as it is (the file is overwritten): moves, captures,
+    the result if there is one, the final board, the AI times and, if there
+    is one, the profile of the opponent before each AI move. `opening`
+    (e.g. "pro (pro_3)") is written in the header; the moves of the opening
+    are the first moves of the list. In blitz, `blitz_seconds` (the limit per
+    move) is written in the header, and `timed_out` (the colour that ran out
+    of time) gives the result when the board has no winner. Does nothing if
+    no move has been played."""
 
     if not board.history:
         return
@@ -100,9 +100,9 @@ def _format_game(
         ""
     ]
 
-    # history ne garde pas le joueur de chaque coup, et une pierre capturee
-    # n'est plus sur la grille : on remonte l'alternance depuis le dernier
-    # joueur (celui qui n'a pas la main).
+    # history does not keep the player of each move, and a captured stone is
+    # no longer on the grid: the alternation is rebuilt from the last mover
+    # (the one who is not to play).
     total = len(board.history)
     last_mover = opponent_of(board.current_player)
     captured_by = {BLACK: 0, WHITE: 0}
@@ -115,8 +115,8 @@ def _format_game(
         line = f"{number:<4}{name:<7}({row}, {col})"
         if captured:
             captured_by[player] += len(captured)
-            # Tri : l'ordre de board.history depend de la direction de la
-            # capture, le journal doit etre lisible et previsible.
+            # Sorted: the order in board.history depends on the direction of
+            # the capture, and the log must be readable and predictable.
             pairs = " ".join(
                 f"({cell.row}, {cell.column})"
                 for cell in sorted(
@@ -145,7 +145,7 @@ def _format_game(
         f" White {board.captures[WHITE]}"
     )
     if ai_times:
-        # Apres un Undo, la liste peut contenir le temps d'un coup annule.
+        # After an Undo, the list may hold the time of an undone move.
         lines.append(
             "AI times (s): "
             + ", ".join(f"{t:.2f}" for t in ai_times)

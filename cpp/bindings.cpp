@@ -1,12 +1,9 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
-#include <chrono>
 #include <stdexcept>
-#include "alignments.hpp"
 #include "board.hpp"
 #include "candidates.hpp"
 #include "config.hpp"
-#include "central_position.hpp"
 #include "constants.hpp"
 #include "evaluation.hpp"
 #include "evaluator.hpp"
@@ -17,10 +14,6 @@
 
 namespace py = pybind11;
 
-
-int add(int a, int b) {
-    return a + b;
-}
 
 namespace {
 
@@ -69,8 +62,6 @@ std::vector<std::pair<int, int>> to_pairs(const CellList &list) {
 PYBIND11_MODULE(ai_engine, module) {
     module.doc() = "Gomoku AI engine";
 
-    module.def("add", &add, "Add two integers");
-
     py::class_<HeuristicWeights>(module, "HeuristicWeights")
         .def(
             py::init<
@@ -99,160 +90,7 @@ PYBIND11_MODULE(ai_engine, module) {
         .value("BLACK", BLACK)
         .value("WHITE", WHITE);
 
-    module.def("opponent_of", &opponent_of, "Find the opponent of a player");
-
-    py::class_<Coordinate>(module, "Coordinate")
-        .def(py::init<int, int>())
-        .def_readwrite("row", &Coordinate::row)
-        .def_readwrite("column", &Coordinate::column);
-
-    py::class_<Alignment>(module, "Alignment")
-        .def(py::init<
-                const std::vector<Coordinate>&,
-                std::size_t,
-                bool,
-                int,
-                bool
-            >())
-        .def_readwrite("cells", &Alignment::cells)
-        .def_readwrite("stones_count", &Alignment::stones_count)
-        .def_readwrite("broken", &Alignment::broken)
-        .def_readwrite("free", &Alignment::free)
-        .def_readwrite("has_five_potential", &Alignment::has_five_potential);
-
-    py::class_<PlayerSituation>(module, "PlayerSituation")
-        .def(py::init<
-                std::vector<Alignment>, int, int, std::vector<std::array<Coordinate, 2>>, int
-            >())
-        .def_readwrite("alignments", &PlayerSituation::alignments)
-        .def_readwrite("captured_stones", &PlayerSituation::captured_stones)
-        .def_readwrite("possible_captures", &PlayerSituation::possible_captures)
-        .def_readwrite("threaten_cells", &PlayerSituation::threaten_cells)
-        .def_readwrite("central_position", &PlayerSituation::central_position);
-
-    module.def("evaluate_alignments", &evaluate_alignments, "Give a score to alignments");
-    module.def("evaluate_capture_count", &evaluate_capture_count, "Give a score for all executed captures");
-    module.def("compute_captures", &compute_captures, "Give a score for all possible captures");
-    module.def("compute_player_score", &compute_player_score, "Give a score for a player situation");
     module.def("evaluation", &evaluation, "Evaluate a Gomoku board");
-
-    module.def("get_cell_state", &get_cell_state, "Get the state of a cell");
-    module.def("get_alignment_properties", &get_alignment_properties, "Get the properties of an alignment");
-    module.def("start_of_alignment", &start_of_alignment, "Find if a cell is a start of an alignment and return direction");
-    module.def(
-        "add_alignment",
-        [](
-            std::vector<Alignment> alignments,
-            const std::vector<std::vector<int>>& grid,
-            Coordinate starting_cell,
-            std::pair<int, int> direction,
-            CellState player,
-            CellState opponent,
-            bool first_end_blocked,
-            std::size_t empty,
-            PlayerSituation& player_situation
-        ) {
-            add_alignment(
-                alignments,
-                grid,
-                starting_cell,
-                direction,
-                player,
-                opponent,
-                first_end_blocked,
-                empty,
-                player_situation
-            );
-
-            return alignments;
-        },
-        "Add alignment to a list"
-    );
-    module.def("same_alignment", &same_alignment, "Return if two alignments are similar");
-    module.def(
-        "handle_blocked_adjacent_cell",
-        [](
-            std::vector<Alignment> alignments,
-            const std::vector<std::vector<int>>& grid,
-            Coordinate starting_cell,
-            std::pair<int, int> direction,
-            CellState player,
-            CellState opponent,
-            std::optional<Coordinate> adjacent_cell,
-            PlayerSituation& player_situation
-        ) {
-            handle_blocked_adjacent_cell(
-                alignments,
-                grid,
-                starting_cell,
-                direction,
-                player,
-                opponent,
-                adjacent_cell,
-                player_situation
-            );
-
-            return alignments;
-        },
-        "Handle alignment if adjacent cell is blocked"
-    );
-    module.def(
-        "handle_empty_adjacent_cell",
-        [](
-            std::vector<Alignment> alignments,
-            const std::vector<std::vector<int>>& grid,
-            Coordinate starting_cell,
-            std::pair<int, int> direction,
-            CellState player,
-            CellState opponent,
-            PlayerSituation& player_situation
-        ) {
-            handle_empty_adjacent_cell(
-                alignments,
-                grid,
-                starting_cell,
-                direction,
-                player,
-                opponent,
-                player_situation
-            );
-
-            return alignments;
-        },
-        "Handle alignment if adjacent cell is empty"
-    );
-    module.def(
-        "handle_same_player_adjacent_cell",
-        [](
-            std::vector<Alignment> alignments,
-            const std::vector<std::vector<int>>& grid,
-            Coordinate starting_cell,
-            std::pair<int, int> direction,
-            CellState player,
-            CellState opponent,
-            PlayerSituation& player_situation
-        ) {
-            handle_same_player_adjacent_cell(
-                alignments,
-                grid,
-                starting_cell,
-                direction,
-                player,
-                opponent,
-                player_situation
-            );
-
-            return alignments;
-        },
-        "Handle alignment if adjacent cell is same player"
-    );
-    module.def("get_alignment", &get_alignment, "Get alignments of cell");
-    module.def("check_alignment", &check_alignment, "Add alignment in player situation if exists");
-    module.def("get_capture_possibilities", &get_capture_possibilities, "Get if an alignment is a possibility of captures");
-
-    // module.def("check_captures", &check_captures, "Get the count of possibilities of capture");
-
-    module.def("check_central_position", &check_central_position, "Get how a position is central or not");
 
     py::class_<Board>(module, "Board")
         .def(py::init<>())
@@ -357,21 +195,7 @@ PYBIND11_MODULE(ai_engine, module) {
         })
         .def("set_opponent_weights", &Evaluator::set_opponent_weights, py::arg("weights"))
         .def("reset_opponent_weights", &Evaluator::reset_opponent_weights)
-        .def("opponent_weights", &Evaluator::opponent_weights)
-        // Measurement helper: repeats the evaluation in C++ (no Python call
-        // in the loop) and returns (seconds, sum of the scores).
-        .def("benchmark", [](Evaluator &evaluator, const Board &board, int player, int repetitions) {
-            const CellState state = to_player(player);
-            double          checksum = 0;
-            const auto      start = std::chrono::steady_clock::now();
-
-            for (int i = 0; i < repetitions; ++i) {
-                checksum += evaluator.evaluate(board, state);
-            }
-            const std::chrono::duration<double> elapsed =
-                std::chrono::steady_clock::now() - start;
-            return std::make_pair(elapsed.count(), checksum);
-        });
+        .def("opponent_weights", &Evaluator::opponent_weights);
 
     module.def(
         "candidate_cells",
@@ -416,23 +240,6 @@ PYBIND11_MODULE(ai_engine, module) {
         order_moves(board, list, weights);
         return to_pairs(list);
     });
-    // Measurement helper: the work done at one node of the search (candidates
-    // then ordering), repeated in C++. Returns (seconds, checksum).
-    module.def("benchmark_move_generation", [](const Board &board, const HeuristicWeights &weights, int radius, int repetitions) {
-        long        checksum = 0;
-        const auto  start = std::chrono::steady_clock::now();
-
-        for (int i = 0; i < repetitions; ++i) {
-            CellList moves = candidate_cells(board, radius);
-
-            order_moves(board, moves, weights);
-            checksum += moves.count + moves.cells[0].row;
-        }
-        const std::chrono::duration<double> elapsed =
-            std::chrono::steady_clock::now() - start;
-        return std::make_pair(elapsed.count(), checksum);
-    });
-
     py::class_<Config>(module, "Config")
         .def(py::init<>())
         .def_readwrite("depth", &Config::depth)

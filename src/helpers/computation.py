@@ -17,7 +17,7 @@ def intersection_to_pixel(
         row: int,
         col: int
 ) -> int:
-    """Position en pixels (x, y) d'une intersection (ligne, colonne)."""
+    """Position in pixels (x, y) of an intersection (row, column)."""
 
     return BOARD_MARGIN + col * CELL_SIZE, BOARD_MARGIN + row * CELL_SIZE
 
@@ -26,10 +26,10 @@ def pixel_to_intersection(
         x: int,
         y: int
 ) -> tuple[int, int]:
-    """Intersection (ligne, colonne) sous le point (x, y), ou None si le
-    point est hors du plateau ou trop loin de toute intersection."""
+    """Intersection (row, column) under the point (x, y), or None if the
+    point is outside the board or too far from every intersection."""
 
-    # Intersection la plus proche (division entiere : pas de cas limite).
+    # Nearest intersection (integer division: no edge case).
     col = (x - BOARD_MARGIN + CELL_SIZE // 2) // CELL_SIZE
     row = (y - BOARD_MARGIN + CELL_SIZE // 2) // CELL_SIZE
     if not (0 <= row < NUMBER_OF_CELLS and 0 <= col < NUMBER_OF_CELLS):
@@ -43,8 +43,8 @@ def pixel_to_intersection(
 
 
 def compute_forbidden(board):
-    """Intersections libres interdites au joueur courant (double-three).
-    Calcule une fois par coup, pas a chaque image : c'est couteux."""
+    """Free intersections forbidden to the current player (double-three).
+    Computed once per move, not at every frame: it is costly."""
 
     return [(row, col)
             for row in range(NUMBER_OF_CELLS)
@@ -95,7 +95,7 @@ def compute_winning_cells(board, winner):
 
 
 def compute_result(board):
-    """BLACK, WHITE, DRAW (plateau plein) ou None si la partie continue."""
+    """BLACK, WHITE, DRAW (full board) or None if the game goes on."""
 
     winner = board.winner()
     if winner is not None:

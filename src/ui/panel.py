@@ -113,8 +113,8 @@ def _draw_ai_time(
         ai_times: list[float],
         x: int
 ) -> None:
-    """Temps de reflexion de l'IA : dernier coup et moyenne (le sujet exige
-    une moyenne inferieure a 0,5 s)."""
+    """Thinking time of the AI: last move and average (the subject requires
+    an average below 0.5 s)."""
 
     title = fonts["normal"].render("AI time", True, TEXT_COLOR)
     screen.blit(title, (x, 330))

@@ -39,7 +39,7 @@ def _open_window(
 
 
 def _make_ghost(color):
-    """Pierre semi-transparente de la couleur donnee (creee une fois)."""
+    """Semi-transparent stone of the given colour (created once)."""
 
     size = 2 * STONE_RADIUS
     ghost = pygame.Surface((size, size), pygame.SRCALPHA)
