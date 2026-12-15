@@ -1,6 +1,6 @@
 import random
 from dataclasses import fields
-from src.ai.weights import HeuristicWeights
+from src.genetic.weights import HeuristicWeights
 
 
 def crossover(

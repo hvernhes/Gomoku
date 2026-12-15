@@ -1,6 +1,6 @@
 import copy
 import random
-from src.ai.weights import HeuristicWeights
+from src.genetic.weights import HeuristicWeights
 from src.genetic.train.mutation import mutate
 
 

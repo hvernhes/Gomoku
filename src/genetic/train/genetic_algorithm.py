@@ -14,7 +14,7 @@ import time
 from datetime import datetime
 from dataclasses import asdict
 from pathlib import Path
-from src.ai.weights import (
+from src.genetic.weights import (
     generate_reference,
     HeuristicWeights
 )

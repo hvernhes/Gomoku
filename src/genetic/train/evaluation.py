@@ -1,6 +1,6 @@
 import ai_engine
 from copy import deepcopy
-from src.ai.weights import (
+from src.genetic.weights import (
     convert_weights,
     HeuristicWeights
 )

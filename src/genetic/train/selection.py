@@ -1,4 +1,4 @@
-from src.ai.weights import HeuristicWeights
+from src.genetic.weights import HeuristicWeights
 
 
 def select_bests(

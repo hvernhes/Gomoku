@@ -1,5 +1,5 @@
 import ai_engine
-from src.ai.weights import (
+from src.genetic.weights import (
     convert_weights,
     HeuristicWeights
 )

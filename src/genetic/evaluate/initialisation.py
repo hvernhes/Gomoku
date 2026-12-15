@@ -1,5 +1,5 @@
 import random
-from src.ai.weights import HeuristicWeights
+from src.genetic.weights import HeuristicWeights
 
 
 def generate_current_ai(
