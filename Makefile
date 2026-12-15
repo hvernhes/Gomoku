@@ -21,6 +21,19 @@ BUILD_DIR   := $(CPP_DIR)/build
 all: build
 
 # ============================================================
+# Executable
+# ============================================================
+
+$(NAME): Makefile
+	printf '%s\n' \
+		'#!/bin/sh' \
+		'' \
+		'cd "$$(dirname "$$0")"' \
+		'export PYTHONPATH="$(BUILD_DIR)"' \
+		'exec "$(PYTHON)" -m src.gomoku' > $@
+	chmod 755 $@
+
+# ============================================================
 # Python environment
 # ============================================================
 
@@ -49,7 +62,7 @@ configure: install
 		-DCMAKE_BUILD_TYPE=Release \
 		-Dpybind11_DIR="$$($(PYTHON) -m pybind11 --cmakedir)"
 
-build: configure
+build: configure $(NAME)
 	$(CMAKE) --build $(BUILD_DIR) --parallel
 
 # ============================================================
@@ -85,6 +98,7 @@ clean:
 
 fclean: clean
 	rm -rf $(VENV_DIR)
+	rm -f $(NAME)
 
 re:
 	$(MAKE) fclean
