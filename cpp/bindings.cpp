@@ -6,7 +6,6 @@
 #include "board.hpp"
 #include "candidates.hpp"
 #include "config.hpp"
-#include "captures.hpp"
 #include "central_position.hpp"
 #include "constants.hpp"
 #include "evaluation.hpp"

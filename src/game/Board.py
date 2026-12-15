@@ -1,11 +1,10 @@
 """Gomoku board: a thin Python wrapper around the C++ board (ai_engine.Board).
 
 The state and the rules live in the C++ board. This class keeps the interface
-of the old Python board (kept as PythonBoard.py, the reference of the C++
-version) so that the interface, GameState, the log and the tests do not have
-to change. `grid`, `captures` and `history` are small view objects: reading
-and writing them goes straight to the C++ board, so `board.grid[row][col] =
-BLACK` still sets a stone.
+of the former pure-Python board, so that the interface, GameState and the log
+do not have to change. `grid`, `captures` and `history` are small view
+objects: reading and writing them goes straight to the C++ board, so
+`board.grid[row][col] = BLACK` still sets a stone.
 """
 from collections.abc import MutableMapping, Sequence
 
