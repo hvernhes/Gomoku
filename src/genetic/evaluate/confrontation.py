@@ -43,7 +43,7 @@ def play_game(
     while not board.is_full():
         player = board.current_player
 
-        move = searchers[player].best_move(board, 10)
+        move = searchers[player].best_move(board, 2)
         if move is None:
             break
 

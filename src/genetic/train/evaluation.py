@@ -1,16 +1,25 @@
 import ai_engine
+from copy import deepcopy
 from src.ai.weights import (
     convert_weights,
     HeuristicWeights
 )
 
 
+def _flat_grid(
+        grid: list[list[int]]
+) -> list[int]:
+
+    return [cell for row in grid for cell in row]
+
+
 def play_game(
+    grid: list[list[int]],
     player1: HeuristicWeights,
     player2: HeuristicWeights,
 ) -> str:
 
-    board = ai_engine.Board()
+    board = ai_engine.Board(_flat_grid(grid), [0, 0, 0])
 
     searchers = {
         ai_engine.CellState.BLACK: ai_engine.Searcher(
@@ -25,7 +34,7 @@ def play_game(
     while not board.is_full():
         player = board.current_player
 
-        move = searchers[player].best_move(board, 2)
+        move = searchers[player].best_move(board, 4)
         if move is None:
             break
 
@@ -44,27 +53,24 @@ def play_game(
 def fitness(
         individual: HeuristicWeights,
         opponents: list[HeuristicWeights],
-        number_of_games: int = 1
+        grids: list[list[int]]
 ) -> float:
-
-    if not opponents or number_of_games <= 0:
-        raise ValueError("At least one opponent and one game are required")
 
     wins = 0
     draws = 0
     total_games = 0
 
     for opponent in opponents:
-        for _ in range(number_of_games):
+        for scenario in grids:
 
-            result = play_game(individual, opponent)
+            result = play_game(deepcopy(scenario), individual, opponent)
             if result == "player1":
                 wins += 1
             elif result == "draw":
                 draws += 1
             total_games += 1
 
-            result = play_game(opponent, individual)
+            result = play_game(deepcopy(scenario), opponent, individual)
             if result == "player2":
                 wins += 1
             elif result == "draw":

@@ -26,8 +26,8 @@ from src.genetic.train.mutation import mutate
 from src.genetic.train.selection import select_bests
 
 
-POPULATION_SIZE = 50
-EPOCHS = 100
+POPULATION_SIZE = 30
+EPOCHS = 60
 
 MUTATION_RATE = 0.2
 MUTATION_STRENGTH = 0.2
@@ -36,6 +36,43 @@ SELECTION_RATE = 0.5
 ELITE_COUNT = 3
 
 RESULTS_PATH = Path("src/genetic/results/final_weights.json")
+
+SCENARIOS_FILE = "src/genetic/train/scenarios.txt"
+
+
+def _get_row(
+        line: str
+) -> list[int]:
+
+    cell_values = {
+        ".": 0,
+        "X": 1,
+        "O": 2
+    }
+
+    row = [cell_values[cell] for cell in line.split()]
+
+    return row
+
+
+def get_starting_grids(
+) -> list[list[list[int]]]:
+
+    grids: list[list[list[int]]] = []
+    grid: list[list[int]] = []
+
+    scenarios_path = Path(SCENARIOS_FILE)
+    with scenarios_path.open() as file:
+        for line in file:
+            if not line.strip():
+                grids.append(grid)
+                grid = []
+            else:
+                grid.append(_get_row(line))
+
+        grids.append(grid)
+
+    return grids
 
 
 def display_generation(
@@ -112,6 +149,8 @@ def main(
     best_historical = None
     best_historical_fitness = -1.0
 
+    grids = get_starting_grids()
+
     for generation in range(1, EPOCHS + 1):
         opponents = generate_opponents(
             reference,
@@ -119,7 +158,7 @@ def main(
         )
 
         strengths = [
-            fitness(individual, opponents)
+            fitness(individual, opponents, grids)
             for individual in individuals
         ]
 

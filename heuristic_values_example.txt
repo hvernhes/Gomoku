@@ -16,3 +16,43 @@ capture_four = 1000
 
 stone_capture = 300
 central_position = 1
+
+
+    TRAINED BEFORE OPTIMISATION
+
+three_half_blocked_stones = 1
+three_open_stones = 2
+
+four_blocked_stones = 1
+four_half_blocked_stones = 1
+four_open_stones = 17
+
+five_open_stones = 350
+
+capture_one = 1
+capture_two = 1
+capture_three = 5
+capture_four = 30
+
+stone_capture = 5
+central_position = 2
+
+
+    TRAINED AFTER OPTIMISATION
+
+three_half_blocked_stones = 1
+three_open_stones = 10
+
+four_blocked_stones = 3
+four_half_blocked_stones = 5
+four_open_stones = 44
+
+five_open_stones = 112
+
+capture_one = 1
+capture_two = 10
+capture_three = 15
+capture_four = 47
+
+stone_capture = 7
+central_position = 2
