@@ -1,18 +1,4 @@
 from dataclasses import dataclass
-from heuristic import (
-    THREE_HALF_BLOCKED_STONES,
-    THREE_OPEN_STONES,
-    FOUR_BLOCKED_STONES,
-    FOUR_HALF_BLOCKED_STONES,
-    FOUR_OPEN_STONES,
-    FIVE_OPEN_STONES,
-    CAPTURE_ONE,
-    CAPTURE_TWO,
-    CAPTURE_THREE,
-    CAPTURE_FOUR,
-    STONE_CAPTURE,
-    CENTRAL_POSITION
-)
 import ai_engine
 
 
@@ -30,25 +16,6 @@ class HeuristicWeights:
         capture_four: int
         stone_capture: int
         central_position: int
-
-
-# def generate_reference(
-# ) -> HeuristicWeights:
-
-#     return HeuristicWeights(
-#         three_half_blocked_stones=THREE_HALF_BLOCKED_STONES,
-#         three_open_stones=THREE_OPEN_STONES,
-#         four_blocked_stones=FOUR_BLOCKED_STONES,
-#         four_half_blocked_stones=FOUR_HALF_BLOCKED_STONES,
-#         four_open_stones=FOUR_OPEN_STONES,
-#         five_open_stones=FIVE_OPEN_STONES,
-#         capture_one=CAPTURE_ONE,
-#         capture_two=CAPTURE_TWO,
-#         capture_three=CAPTURE_THREE,
-#         capture_four=CAPTURE_FOUR,
-#         stone_capture=STONE_CAPTURE,
-#         central_position=CENTRAL_POSITION
-#     )
 
 
 def generate_reference(

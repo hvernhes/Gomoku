@@ -40,19 +40,19 @@ central_position = 2
 
     TRAINED AFTER OPTIMISATION
 
-three_half_blocked_stones = 1
-three_open_stones = 10
+three_half_blocked_stones = 4
+three_open_stones = 8
 
-four_blocked_stones = 3
-four_half_blocked_stones = 5
-four_open_stones = 44
+four_blocked_stones = 2
+four_half_blocked_stones = 6
+four_open_stones = 45
 
-five_open_stones = 112
+five_open_stones = 320
 
-capture_one = 1
-capture_two = 10
-capture_three = 15
-capture_four = 47
+capture_one = 2
+capture_two = 14
+capture_three = 30
+capture_four = 50
 
-stone_capture = 7
-central_position = 2
+stone_capture = 5
+central_position = 1

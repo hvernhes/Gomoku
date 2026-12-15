@@ -124,14 +124,6 @@ int compute_captures(
 }
 
 
-// int compute_captures(
-//     int possible_captures,
-//     const HeuristicWeights &weights,
-// ) {
-//     return possible_captures * weights.stone_capture;
-// }
-
-
 int compute_player_score(
     const PlayerSituation &player_situation,
     const HeuristicWeights &weights,
