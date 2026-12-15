@@ -1,3 +1,4 @@
+import math
 import pygame
 from board import (
     CAPTURES_TO_WIN,
@@ -13,6 +14,8 @@ from src.helpers.ui import (
 from src.ui.button import draw_button
 from src.ui.UILayout import UILayout
 from window import (
+    CLOCK_LOW_COLOR,
+    CLOCK_LOW_SECONDS,
     PLAYGROUND_SIZE,
     PANEL_COLOR,
     PANEL_MARGIN,
@@ -68,6 +71,22 @@ def _draw_player_to_play(
     text = "Draw" if result == "draw" else f"{get_player_name(result)} wins"
     label = font.render(text, True, TEXT_COLOR)
     screen.blit(label, label.get_rect(center=card.center))
+
+
+def _draw_time_left(
+        screen: pygame.Surface,
+        font: pygame.font.Font,
+        time_left: float,
+        x: int
+) -> None:
+    """Blitz countdown under "... to play": whole seconds, rounded up (the
+    move is still in time while it shows 1), red when little time is left."""
+
+    color = CLOCK_LOW_COLOR if time_left <= CLOCK_LOW_SECONDS else TEXT_COLOR
+    label = font.render(
+        f"Time left: {math.ceil(time_left)} s", True, color
+    )
+    screen.blit(label, (x, 175))
 
 
 def _draw_captures(
@@ -151,7 +170,8 @@ def draw_panel(
         ai_times: list[float],
         thinking: bool,
         depth: int,
-        hint_time: float | None
+        hint_time: float | None,
+        time_left: float | None = None
 ) -> None:
 
     screen.fill(
@@ -179,6 +199,8 @@ def draw_panel(
             (x, layout.action_panel_button.top - 30)
         )
     _draw_player_to_play(screen, fonts["normal"], board, result, thinking, x)
+    if time_left is not None:
+        _draw_time_left(screen, fonts["small"], time_left, x)
     _draw_captures(screen, fonts, board, x)
     if ai_player is not None:
         _draw_ai_time(screen, fonts, ai_times, x)

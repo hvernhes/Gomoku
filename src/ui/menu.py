@@ -2,7 +2,7 @@ from dataclasses import dataclass
 import pygame
 from board import BLACK, WHITE
 from src.helpers.openings import RULES
-from src.helpers.ui import LEVELS
+from src.helpers.ui import BLITZ_SECONDS, LEVELS
 from window import (
     DISABLED_COLOR,
     DISABLED_TEXT_COLOR,
@@ -12,6 +12,7 @@ from window import (
     MENU_BUTTON_HEIGHT,
     MENU_BUTTONS_WIDTH,
     MENU_BUTTONS_X,
+    MENU_CLOCK_Y,
     MENU_COLOR_Y,
     MENU_LABEL_X,
     MENU_LEVEL_Y,
@@ -43,6 +44,7 @@ class MenuSettings:
     human_color: int = BLACK
     level: int = FALLBACK_LEVEL     # index in LEVELS
     opening: int = 0                # index in RULES (0 = Standard)
+    blitz: bool = False             # clock: a move must be played in time
 
     @classmethod
     def from_depth(cls, depth: int) -> "MenuSettings":
@@ -81,6 +83,7 @@ class MenuLayout:
     color_buttons: list[pygame.Rect]    # [Black, White]
     level_buttons: list[pygame.Rect]    # one per level, in the order of LEVELS
     opening_buttons: list[pygame.Rect]  # one per rule, in the order of RULES
+    clock_buttons: list[pygame.Rect]    # [Standard, Blitz]
     play_button: pygame.Rect
     quit_button: pygame.Rect
 
@@ -113,6 +116,7 @@ def build_menu_layout() -> MenuLayout:
         _split_row(MENU_COLOR_Y, 2),
         _split_row(MENU_LEVEL_Y, len(LEVELS)),
         _split_row(MENU_OPENING_Y, len(RULES)),
+        _split_row(MENU_CLOCK_Y, 2),
         pygame.Rect(
             MENU_BUTTONS_X, MENU_PLAY_Y, MENU_BUTTONS_WIDTH, 64
         ),
@@ -143,6 +147,11 @@ def handle_menu_click(
     for i, button in enumerate(layout.opening_buttons):
         if button.collidepoint(pos):
             settings.opening = i
+
+    # The clock applies to both modes: the AI is timed like a human.
+    for i, button in enumerate(layout.clock_buttons):
+        if button.collidepoint(pos):
+            settings.blitz = (i == 1)
 
     if settings.vs_ai:
         for color, button in zip(
@@ -247,6 +256,11 @@ def draw_menu(
     _draw_row(
         screen, fonts, "Opening", layout.opening_buttons,
         list(RULES), settings.opening, True
+    )
+    _draw_row(
+        screen, fonts, "Clock", layout.clock_buttons,
+        ["Standard", f"Blitz ({BLITZ_SECONDS} s)"],
+        1 if settings.blitz else 0, True
     )
 
     _draw_choice(

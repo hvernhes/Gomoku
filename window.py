@@ -29,6 +29,9 @@ WINNING_WIDTH = 4
 DIM_COLOR = (110, 110, 110, 90)     # voile gris leger sur le plateau en fin de partie
 GHOST_ALPHA = 110    # transparence de l'apercu (0 = invisible, 255 = opaque)
 
+CLOCK_LOW_COLOR = (255, 80, 80)     # blitz countdown when little time is left
+CLOCK_LOW_SECONDS = 5
+
 PANEL_COLOR = (45, 45, 48)
 BUTTON_COLOR = (90, 90, 96)
 TEXT_COLOR = (240, 240, 240)
@@ -51,8 +54,9 @@ MENU_MODE_Y = 290
 MENU_COLOR_Y = 390
 MENU_LEVEL_Y = 490
 MENU_OPENING_Y = 600
-MENU_PLAY_Y = 690
-MENU_QUIT_Y = 770
+MENU_CLOCK_Y = 690
+MENU_PLAY_Y = 780
+MENU_QUIT_Y = 860
 
 BIG_FONT = 64
 NORMAL_FONT = 30
