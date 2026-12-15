@@ -27,7 +27,8 @@ def draw_all_window(
         thinking: bool,
         depth: int,
         hint: tuple[int, int] | None,
-        hint_time: float | None
+        hint_time: float | None,
+        time_left: float | None = None
 ) -> None:
 
     # The winning line, when the game was won by an alignment (not by
@@ -67,5 +68,6 @@ def draw_all_window(
         ai_times,
         thinking,
         depth,
-        hint_time
+        hint_time,
+        time_left
     )

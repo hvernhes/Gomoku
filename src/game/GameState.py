@@ -2,6 +2,7 @@ import os
 import time
 from dataclasses import dataclass, field
 import ai_engine
+from board import BLACK, WHITE
 from src.game.Board import Board
 from src.game.Cell import Cell
 from src.game.opponent_profile import OpponentProfile
@@ -16,7 +17,7 @@ from src.helpers.game_log import (
 )
 from src.helpers.initialisation import iniatilze_game
 from src.helpers.openings import STANDARD, Opening, pick_opening
-from src.helpers.ui import LEVELS
+from src.helpers.ui import BLITZ_SECONDS, LEVELS
 
 # The suggestion always uses the strongest level, whatever the level of the AI.
 HINT_DEPTH = LEVELS[-1][1]
@@ -24,6 +25,13 @@ HINT_DEPTH = LEVELS[-1][1]
 # With GOMOKU_SHOW_PROFILE set, the profile of the opponent is printed in the
 # terminal (the note of each move of the human, the weights at each AI turn).
 SHOW_PROFILE = bool(os.environ.get("GOMOKU_SHOW_PROFILE"))
+
+
+def _opponent(
+        player: int
+) -> int:
+
+    return WHITE if player == BLACK else BLACK
 
 
 @dataclass
@@ -49,18 +57,29 @@ class GameState:
     # moves are the first moves of the game (None: the board started empty).
     opening_rule: str = STANDARD
     opening: Opening | None = None
+    # Blitz clock: seconds allowed for each move (None: no clock). Whoever has
+    # to move, human or AI, loses when the limit is passed; timed_out is the
+    # colour that lost on time.
+    turn_limit: float | None = None
+    timed_out: int | None = None
+    # The clock of the current turn: when it started, and the number of moves
+    # on the board at that moment (a different number = a new turn).
+    _turn_start: float = field(default=0.0, init=False, repr=False)
+    _clock_moves: int = field(default=0, init=False, repr=False)
 
     @classmethod
     def new(
             cls,
             ai_player: int | None,
             config: ai_engine.Config | None = None,
-            opening_rule: str = STANDARD
+            opening_rule: str = STANDARD,
+            blitz: bool = False
     ) -> "GameState":
         """New game. `config`: the settings (depth, radius of the candidate
         cells, top-K, heuristic weights); by default the ones of gomoku.conf.
         `opening_rule`: the start rule; with Pro, Swap or Swap2 the game starts
-        after an opening drawn from openings/ (it is White's turn)."""
+        after an opening drawn from openings/ (it is White's turn). `blitz`:
+        every move must be played within BLITZ_SECONDS."""
 
         if config is None:
             config = load_config()
@@ -92,9 +111,11 @@ class GameState:
             config.depth,
             searcher,
             profile=profile,
-            opening_rule=opening_rule
+            opening_rule=opening_rule,
+            turn_limit=BLITZ_SECONDS if blitz else None
         )
         state._start_opening()
+        state._start_clock()
 
         return state
 
@@ -128,9 +149,71 @@ class GameState:
     def can_undo(
             self
     ) -> bool:
-        """There is a move to take back: the moves of the opening are not."""
+        """There is a move to take back: the moves of the opening are not, and
+        a game lost on time is over (taking a move back would not undo it)."""
 
-        return len(self.board.history) > self.opening_length
+        return (
+            len(self.board.history) > self.opening_length
+            and self.timed_out is None
+        )
+
+    def _start_clock(
+            self,
+            now: float | None = None
+    ) -> None:
+        """A new turn starts now: the clock of the move restarts."""
+
+        self._turn_start = time.perf_counter() if now is None else now
+        self._clock_moves = len(self.board.history)
+
+    def time_left(
+            self,
+            now: float | None = None
+    ) -> float | None:
+        """Seconds left to play the move; None without a clock or when the
+        game is over."""
+
+        if self.turn_limit is None or self.result is not None:
+            return None
+        if now is None:
+            now = time.perf_counter()
+
+        return max(0.0, self.turn_limit - (now - self._turn_start))
+
+    def update_clock(
+            self,
+            now: float | None = None
+    ) -> None:
+        """Called once per frame. A different number of moves on the board
+        means a new turn: the clock restarts, and a move that arrived after
+        the limit loses (the search of the AI cannot be interrupted, so its
+        late move is noticed only when it is played). Otherwise, the player to
+        move loses when the limit is passed. `now` is for the tests."""
+
+        if self.turn_limit is None or self.result is not None:
+            return
+        if now is None:
+            now = time.perf_counter()
+
+        moves = len(self.board.history)
+        late = now - self._turn_start > self.turn_limit
+        if moves != self._clock_moves:
+            played = moves > self._clock_moves
+            self._start_clock(now)
+            if played and late:
+                self._time_out(_opponent(self.board.current_player))
+        elif late:
+            self._time_out(self.board.current_player)
+
+    def _time_out(
+            self,
+            loser: int
+    ) -> None:
+        """`loser` ran out of time: the other colour wins."""
+
+        self.timed_out = loser
+        self.hint_requested = False
+        self.refresh()
 
     def is_ai_turn(
             self
@@ -211,7 +294,9 @@ class GameState:
             self.ai_times,
             self.depth,
             self.profile_log,
-            None if self.opening is None else self.opening.label
+            None if self.opening is None else self.opening.label,
+            self.turn_limit,
+            self.timed_out
         )
 
     def restart(
@@ -230,8 +315,10 @@ class GameState:
         self.hint_time = None
         self.hint_requested = False
         self.log_path = new_log_path()
+        self.timed_out = None
         # A new opening of the same rule (none for Standard).
         self._start_opening()
+        self._start_clock()
 
     def refresh(
             self
@@ -242,6 +329,9 @@ class GameState:
         # The position changed: the suggestion no longer applies.
         self.hint = None
         self.result = compute_result(self.board)
+        # A game lost on time stays lost: the board has no winner.
+        if self.result is None and self.timed_out is not None:
+            self.result = _opponent(self.timed_out)
         # Cases interdites : inutile de les calculer pour l'IA.
         if self.result is not None or self.is_ai_turn():
             self.forbidden = []

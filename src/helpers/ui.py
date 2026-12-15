@@ -15,6 +15,10 @@ LEVELS = (
     ("Hardcore", 10),
 )
 
+# Blitz clock: every move must be played within this time (in seconds), or the
+# player who has to move loses.
+BLITZ_SECONDS = 15
+
 
 def get_level_name(
         depth: int

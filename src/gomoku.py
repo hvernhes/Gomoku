@@ -64,7 +64,10 @@ def main(
                     # gomoku.conf are those of every level.
                     config.depth = settings.depth
                     state = GameState.new(
-                        settings.ai_player, config, settings.opening_rule
+                        settings.ai_player,
+                        config,
+                        settings.opening_rule,
+                        settings.blitz
                     )
                 clock.tick(FPS)
                 continue
@@ -77,6 +80,10 @@ def main(
                 state.save_log()
                 state = None
                 continue
+
+            # Blitz: a new turn restarts the clock, a late one loses. Before
+            # ai_turn: a game lost on time is over, the AI must not play.
+            state.update_clock()
 
             ai_turn = state.is_ai_turn()
             thinking = ai_turn or state.hint_requested
@@ -94,7 +101,8 @@ def main(
                 thinking,
                 state.depth,
                 state.hint,
-                state.hint_time
+                state.hint_time,
+                state.time_left()
             )
 
             pygame.display.flip()

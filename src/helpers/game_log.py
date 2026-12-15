@@ -42,14 +42,18 @@ def save_game_log(
         ai_times: list[float],
         depth: int | None = None,
         profile_log: list[dict] | None = None,
-        opening: str | None = None
+        opening: str | None = None,
+        blitz_seconds: float | None = None,
+        timed_out: int | None = None
 ) -> None:
     """Ecrit la partie telle qu'elle est (le fichier est ecrase) : coups,
     captures, resultat s'il y en a un, plateau final, temps de l'IA et, s'il y
     en a un, le profil de l'adversaire avant chaque coup de l'IA. `opening`
     (ex. "pro (pro_3)") est ecrit dans l'en-tete ; les coups de l'ouverture
-    sont les premiers coups de la liste. Ne fait rien si aucun coup n'a ete
-    joue."""
+    sont les premiers coups de la liste. En blitz, `blitz_seconds` (la limite
+    par coup) est ecrit dans l'en-tete, et `timed_out` (la couleur qui a
+    depasse le temps) donne le resultat quand le plateau n'a pas de vainqueur.
+    Ne fait rien si aucun coup n'a ete joue."""
 
     if not board.history:
         return
@@ -59,7 +63,8 @@ def save_game_log(
         with open(path, "w", encoding="utf-8") as log_file:
             log_file.write(
                 _format_game(
-                    board, ai_player, ai_times, depth, profile_log, opening
+                    board, ai_player, ai_times, depth, profile_log, opening,
+                    blitz_seconds, timed_out
                 )
             )
     except OSError:
@@ -72,7 +77,9 @@ def _format_game(
         ai_times: list[float],
         depth: int | None,
         profile_log: list[dict] | None = None,
-        opening: str | None = None
+        opening: str | None = None,
+        blitz_seconds: float | None = None,
+        timed_out: int | None = None
 ) -> str:
 
     if ai_player is None:
@@ -83,6 +90,8 @@ def _format_game(
             mode += f", depth {depth}"
     if opening:
         mode += f", opening: {opening}"
+    if blitz_seconds is not None:
+        mode += f", blitz {blitz_seconds:g} s"
 
     lines = [
         f"Game log - saved {datetime.now():%Y-%m-%d %H:%M:%S}"
@@ -120,7 +129,12 @@ def _format_game(
 
     lines.append("")
     result = compute_result(board)
-    if result is None:
+    if result is None and timed_out is not None:
+        lines.append(
+            f"Result: {PLAYER_NAMES[opponent_of(timed_out)]} wins on time"
+            f" ({PLAYER_NAMES[timed_out]} ran out of time)"
+        )
+    elif result is None:
         lines.append("Result: game not finished")
     elif result == "draw":
         lines.append("Result: Draw")
