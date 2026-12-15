@@ -8,7 +8,7 @@
 # include "structures.hpp"
 
 
-// Game constants (same values as board.py).
+// Game constants (same values as board_constants.py).
 inline constexpr int ALIGN_TO_WIN = 5;
 inline constexpr int CAPTURES_TO_WIN = 10;
 inline constexpr int BOARD_SIZE = NUMBER_OF_CELLS * NUMBER_OF_CELLS;

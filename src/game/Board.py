@@ -10,7 +10,7 @@ from collections.abc import MutableMapping, Sequence
 
 import ai_engine
 
-from board import (
+from board_constants import (
     BLACK,
     EMPTY,
     NUMBER_OF_CELLS,

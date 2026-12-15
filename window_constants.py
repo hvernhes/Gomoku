@@ -1,4 +1,4 @@
-from board import (
+from board_constants import (
     BOARD_COLOR,
     NUMBER_OF_CELLS,
     STONE_RADIUS

@@ -1,4 +1,4 @@
-from board import (
+from board_constants import (
     BLACK,
     NUMBER_OF_CELLS,
     WHITE

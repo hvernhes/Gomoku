@@ -1,6 +1,6 @@
 import math
 import pygame
-from board import (
+from board_constants import (
     CAPTURES_TO_WIN,
     BLACK,
     WHITE
@@ -13,7 +13,7 @@ from src.helpers.ui import (
 )
 from src.ui.button import draw_button
 from src.ui.UILayout import UILayout
-from window import (
+from window_constants import (
     CLOCK_LOW_COLOR,
     CLOCK_LOW_SECONDS,
     PLAYGROUND_SIZE,

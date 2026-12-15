@@ -1,5 +1,5 @@
 import pygame
-from board import (
+from board_constants import (
     BLACK,
     BLACK_STONE_COLOR,
     LINE_COLOR,
@@ -10,7 +10,7 @@ from board import (
 from src.game.Board import Board
 from src.helpers.computation import compute_forbidden
 from src.ui.UILayout import UILayout
-from window import (
+from window_constants import (
     BIG_FONT,
     FORBIDDEN_COLOR,
     HINT_COLOR,

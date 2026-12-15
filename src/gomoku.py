@@ -1,6 +1,6 @@
 import pygame
 import sys
-from board import WHITE
+from board_constants import WHITE
 from src.game.GameState import GameState
 from src.helpers.config import load_config
 from src.helpers.events import (
@@ -17,7 +17,7 @@ from src.ui.menu import (
     draw_menu
 )
 from src.ui.window import draw_all_window
-from window import FPS
+from window_constants import FPS
 
 
 USAGE = "usage: python3 -m src.gomoku [--hotseat]"

@@ -2,7 +2,7 @@ import os
 import time
 from dataclasses import dataclass, field
 import ai_engine
-from board import BLACK, WHITE
+from board_constants import BLACK, WHITE
 from src.game.Board import Board
 from src.game.Cell import Cell
 from src.game.opponent_profile import OpponentProfile

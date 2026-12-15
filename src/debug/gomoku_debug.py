@@ -21,7 +21,7 @@ import pygame
 
 import ai_engine
 
-from board import (
+from board_constants import (
     BLACK,
     STONE_RADIUS,
     WHITE
@@ -47,7 +47,7 @@ from src.helpers.ui import (
     get_stone_color
 )
 from src.ui.board import draw_board
-from window import (
+from window_constants import (
     CELL_SIZE,
     FPS,
     PANEL_COLOR,

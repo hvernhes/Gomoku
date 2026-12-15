@@ -1,5 +1,5 @@
 import pygame
-from window import (
+from window_constants import (
     BUTTON_COLOR,
     TEXT_COLOR
 )

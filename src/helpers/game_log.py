@@ -6,7 +6,7 @@ jeu ne doit jamais planter a cause du journal.
 import os
 from datetime import datetime
 
-from board import (
+from board_constants import (
     BLACK,
     WHITE
 )

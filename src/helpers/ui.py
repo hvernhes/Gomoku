@@ -1,8 +1,8 @@
-from board import (
+from board_constants import (
     BLACK_STONE_COLOR,
     WHITE_STONE_COLOR
 )
-from board import BLACK
+from board_constants import BLACK
 
 
 # Difficulty levels: (name, search depth). Only the depth changes from one level

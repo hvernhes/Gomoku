@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 import pygame
-from board import BLACK, WHITE
+from board_constants import BLACK, WHITE
 from src.helpers.openings import RULES
 from src.helpers.ui import BLITZ_SECONDS, LEVELS
-from window import (
+from window_constants import (
     DISABLED_COLOR,
     DISABLED_TEXT_COLOR,
     HOVER_COLOR,

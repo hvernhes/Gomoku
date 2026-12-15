@@ -1,11 +1,11 @@
-from board import (
+from board_constants import (
     ALIGN_TO_WIN,
     AXES,
     CAPTURES_TO_WIN,
     EMPTY,
     NUMBER_OF_CELLS
 )
-from window import (
+from window_constants import (
     CELL_SIZE,
     BOARD_MARGIN,
     SNAP_DISTANCE

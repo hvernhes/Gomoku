@@ -1,5 +1,5 @@
 import pygame
-from board import EMPTY
+from board_constants import EMPTY
 from src.game.Board import Board
 from src.game.Cell import Cell
 from src.helpers.computation import (

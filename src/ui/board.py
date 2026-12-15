@@ -1,9 +1,9 @@
 import pygame
-from board import (
+from board_constants import (
     STAR_POINTS,
     STAR_RADIUS
 )
-from board import (
+from board_constants import (
     EMPTY,
     LINE_COLOR,
     NUMBER_OF_CELLS,
@@ -13,7 +13,7 @@ from src.game.Board import Board
 from src.game.Cell import Cell
 from src.helpers.computation import intersection_to_pixel
 from src.helpers.ui import get_stone_color
-from window import (
+from window_constants import (
     BOARD_MARGIN,
     CELL_SIZE,
     FORBIDDEN_COLOR,
