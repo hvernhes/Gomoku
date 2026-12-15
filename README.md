@@ -112,6 +112,34 @@ The project also includes a genetic algorithm to optimize the heuristic weights 
 
 ---
 
+## 🚀 Usage
+
+The project uses a Makefile to build and run the game, launch the debug mode and train the AI.
+
+First, build the project and install its dependencies:
+
+```bash
+make
+```
+
+Then, launch the game:
+
+```bash
+./Gomoku
+```
+
+### Additional commands
+
+- `make run` — launch the game.
+- `make debug LOG=logs/game_X.log` — open the debug mode using a game log.
+- `make train` — train the AI using the genetic algorithm to optimize its heuristic weights.
+- `make evaluate` — evaluate and compare trained AI weights against the original AI and a fixed opponent.
+- `make tests` — run the test suite.
+
+Run `make help` to see all available commands.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Python** — graphical interface (Pygame), game loop, game logs, AI training and evaluation tools.
