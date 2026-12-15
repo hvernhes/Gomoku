@@ -1,0 +1,9 @@
+Opening - swap2 (5 moves) - generated 2026-12-14
+Balance (score for White, who plays next): depth 4: +0, depth 6: +1, depth 8: +1, depth 10: +0
+Coordinates are (row, col), from 0 to 18.
+
+1   Black  (9, 10)
+2   White  (10, 9)
+3   Black  (10, 8)
+4   White  (11, 10)
+5   Black  (8, 11)

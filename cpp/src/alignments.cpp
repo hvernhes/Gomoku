@@ -464,7 +464,7 @@ std::vector<Alignment>  get_alignment(
     std::vector<Alignment>  alignments;
     CellState               opponent = opponent_of(player);
 
-    for (const auto direction : AXES) {
+    for (const auto &direction : AXES) {
         const Coordinate    adjacent_cell = {
             starting_cell.row + direction.first,
             starting_cell.column + direction.second

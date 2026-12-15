@@ -16,13 +16,22 @@ class Evaluator {
 public:
     explicit Evaluator(const HeuristicWeights &weights);
 
-    // Score of the position for `player`: score(player) - score(opponent),
-    // so a positive value is good for `player`.
+    // Score of the position for `player`: score(player, weights) -
+    // score(opponent, opponent weights), so a positive value is good for
+    // `player`. The opponent weights are those of the constructor until
+    // set_opponent_weights is called.
     float   evaluate(const Board &board, CellState player);
 
+    // Other weights for the score of the opponent of `player` (the profile of
+    // the human). reset_opponent_weights gives back the weights of `player`.
+    void    set_opponent_weights(const HeuristicWeights &weights);
+    void    reset_opponent_weights();
+
     const HeuristicWeights  &weights() const;
+    const HeuristicWeights  &opponent_weights() const;
 
 private:
     HeuristicWeights                weights_;
+    HeuristicWeights                opponent_weights_;
     std::vector<std::vector<int>>   grid_;
 };

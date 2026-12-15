@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import pygame
 from board import BLACK, WHITE
+from src.helpers.openings import RULES
 from src.helpers.ui import LEVELS
 from window import (
     DISABLED_COLOR,
@@ -15,6 +16,7 @@ from window import (
     MENU_LABEL_X,
     MENU_LEVEL_Y,
     MENU_MODE_Y,
+    MENU_OPENING_Y,
     MENU_PLAY_Y,
     MENU_QUIT_Y,
     MENU_TITLE_Y,
@@ -40,6 +42,7 @@ class MenuSettings:
     vs_ai: bool = True
     human_color: int = BLACK
     level: int = FALLBACK_LEVEL     # index in LEVELS
+    opening: int = 0                # index in RULES (0 = Standard)
 
     @classmethod
     def from_depth(cls, depth: int) -> "MenuSettings":
@@ -65,12 +68,19 @@ class MenuSettings:
     def depth(self) -> int:
         return LEVELS[self.level][1]
 
+    @property
+    def opening_rule(self) -> str:
+        """Start rule chosen: Standard, Pro, Swap or Swap2."""
+
+        return RULES[self.opening]
+
 
 @dataclass
 class MenuLayout:
     mode_buttons: list[pygame.Rect]     # [vs AI, hotseat]
     color_buttons: list[pygame.Rect]    # [Black, White]
     level_buttons: list[pygame.Rect]    # one per level, in the order of LEVELS
+    opening_buttons: list[pygame.Rect]  # one per rule, in the order of RULES
     play_button: pygame.Rect
     quit_button: pygame.Rect
 
@@ -102,6 +112,7 @@ def build_menu_layout() -> MenuLayout:
         _split_row(MENU_MODE_Y, 2),
         _split_row(MENU_COLOR_Y, 2),
         _split_row(MENU_LEVEL_Y, len(LEVELS)),
+        _split_row(MENU_OPENING_Y, len(RULES)),
         pygame.Rect(
             MENU_BUTTONS_X, MENU_PLAY_Y, MENU_BUTTONS_WIDTH, 64
         ),
@@ -127,6 +138,11 @@ def handle_menu_click(
     for i, button in enumerate(layout.mode_buttons):
         if button.collidepoint(pos):
             settings.vs_ai = (i == 0)
+
+    # The start rule applies to both modes (an opening also fits a hotseat).
+    for i, button in enumerate(layout.opening_buttons):
+        if button.collidepoint(pos):
+            settings.opening = i
 
     if settings.vs_ai:
         for color, button in zip(
@@ -227,6 +243,11 @@ def draw_menu(
                 MENU_LEVEL_Y + MENU_BUTTON_HEIGHT + MENU_BUTTON_GAP
             )
         )
+
+    _draw_row(
+        screen, fonts, "Opening", layout.opening_buttons,
+        list(RULES), settings.opening, True
+    )
 
     _draw_choice(
         screen, fonts["big"], layout.play_button, "Play", True, True

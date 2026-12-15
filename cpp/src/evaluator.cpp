@@ -5,6 +5,7 @@
 
 Evaluator::Evaluator(const HeuristicWeights &weights)
     : weights_(weights),
+      opponent_weights_(weights),
       grid_(NUMBER_OF_CELLS, std::vector<int>(NUMBER_OF_CELLS))
 {
 }
@@ -23,10 +24,25 @@ float   Evaluator::evaluate(const Board &board, CellState player) {
         board.captures(WHITE)
     };
 
-    return evaluation(grid_, weights_, captures, player);
+    return evaluation(grid_, weights_, opponent_weights_, captures, player);
+}
+
+
+void    Evaluator::set_opponent_weights(const HeuristicWeights &weights) {
+    opponent_weights_ = weights;
+}
+
+
+void    Evaluator::reset_opponent_weights() {
+    opponent_weights_ = weights_;
 }
 
 
 const HeuristicWeights  &Evaluator::weights() const {
     return weights_;
+}
+
+
+const HeuristicWeights  &Evaluator::opponent_weights() const {
+    return opponent_weights_;
 }

@@ -253,6 +253,15 @@ class Board:
     ) -> list[Cell]:
         return [Cell(row, col) for row, col in self._core.legal_moves()]
 
+    def capture_cells(
+            self,
+            player: int
+    ) -> set[tuple[int, int]]:
+        """Free cells where `player` would capture at least one pair (a move
+        that captures is always legal). Computed in C++."""
+
+        return set(ai_engine.capture_cells(self._core, player))
+
     def forbidden_cells(
             self
     ) -> list[tuple[int, int]]:

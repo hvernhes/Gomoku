@@ -1,271 +1,220 @@
-"""Search recorder for the visual debug tool.
+"""Analysis of one position with the real search of the game.
 
-Runs one analysis of a position and keeps the search tree: every node with
-its move, its score, its alpha-beta window, its subtree size and its
-children. The search code is not modified: the functions of the minimax
-module are wrapped for the duration of the analysis (like the counters of the
-tests) and always restored.
+The tool asks the Searcher (C++) the same question as the game: the best move
+of the player to move, with the settings of gomoku.conf (weights, radius,
+top-K) and a chosen depth. What is shown is what the Searcher reports: the
+moves it was given at the root, the score it returned for each of them
+(root_scores) and its counters (nodes, evaluations). The search is neither
+modified nor copied.
 
-The tree is capped (MAX_RECORDED_NODES) so a deep search cannot exhaust the
-memory; the counters stay exact even when the tree is truncated.
+To explain why a move was sent to the search (or not), the order of the
+candidate moves is computed with the same C++ functions as the search
+(candidate_cells, order_moves, score_move) and compared with what the
+Searcher really did.
 """
 import time
 from dataclasses import dataclass, field
 
-import src.ai.minimax as minimax_module
-from src.ai.candidates import CANDIDATE_RADIUS
-from src.ai.candidates import candidate_cells as original_candidate_cells
-from src.ai.weights import HeuristicWeights, convert_weights
+import ai_engine
+
 from src.game.Board import Board
+from src.game.Cell import Cell
 
+# Score of a win in the search (cpp/include/search.hpp): a win found with
+# `depth` levels left is worth WIN_SCORE + depth.
+WIN_SCORE = 1_000_000
 INFINITY = float("inf")
-MAX_RECORDED_NODES = 300_000
-
-
-@dataclass
-class Node:
-    cell: tuple[int, int] | None    # move that led to this node (None: root)
-    level: int                      # 0 = the analysed position
-    alpha: float                    # window the node was called with
-    beta: float
-    score: float | None = None      # value returned by minimax
-    nodes: int = 1                  # size of the subtree (itself included)
-    leaves: int = 0                 # evaluations done in the subtree
-    own_leaves: int = 0
-    seconds: float = 0.0
-    children: list[int] = field(default_factory=list)   # indices in the tree
+NO_TOP_K = (0, 0, 0)
 
 
 @dataclass
 class RootMove:
     cell: tuple[int, int]
-    score: float      # value returned by minimax for this root move
-    exact: bool       # False: only a bound (the real value is <= score)
-    nodes: int        # nodes explored in its subtree (itself included)
-    leaves: int       # evaluations done in its subtree
-    seconds: float
+    score: float        # value returned by the search for this move
+    exact: bool         # False: the search only proved "value <= score"
+    order_rank: int     # place in the order of the candidates (1 = tried first)
+    order_score: int    # the score that sorts the candidates before the search
 
 
 @dataclass
 class Analysis:
     depth: int
     radius: int
-    exact_root: bool
-    candidates: list[tuple[int, int]]   # root candidates, before legality
-    moves: list[RootMove]               # legal root moves, in the tried order
-    best: tuple[int, int] | None
-    nodes_per_level: dict[int, int]     # level 0 = the root position
+    top_k: tuple[int, int, int]        # (start, step, floor) ; (0, 0, 0): no limit
+    limit: int                         # moves the root may try (0 = no limit)
+    exact_scores: bool                 # every move searched again, full window
+    candidates: list[tuple[int, int]]  # cells around the stones, before legality
+    illegal: list[tuple[int, int]]     # candidates that are not legal moves
+    moves: list[RootMove]              # moves sent to the search, in order tried
+    not_sent: list[RootMove]           # legal candidates beyond the limit
+    best: tuple[int, int] | None       # the move the search chooses
+    nodes: int
     evaluations: int
     seconds: float
-    tree: list[Node]                    # tree[0] is the root
-    truncated: bool                     # True if the tree hit the size cap
+    exact_seconds: float = 0.0
+    follows_the_order: bool = True     # the search tried the moves in the order
+    # Order rank and score of every legal candidate, tried or not.
+    order: dict = field(default_factory=dict)
 
 
-def bound_kind(
-        node: Node
-) -> str:
-    """"exact", "upper" (the real value is <= score: every child failed low)
-    or "lower" (the real value is >= score: a beta cut happened)."""
+def root_limit(
+        top_k: tuple[int, int, int]
+) -> int:
+    """Moves that the root may try: K of layer 0, as in the search (never below
+    1 once a limit is set). 0 means no limit."""
 
-    if node.score is None:
-        return "exact"
-    if node.score <= node.alpha:
-        return "upper"
-    if node.score >= node.beta:
-        return "lower"
+    start, _, floor = top_k
+    if start <= 0:
+        return 0
 
-    return "exact"
+    return max(1, max(floor, start))
 
 
-def is_maximizing(
-        node: Node
-) -> bool:
-    """The side to move at the root is the AI: it maximizes at even levels."""
+def make_searcher(
+        weights: ai_engine.HeuristicWeights,
+        radius: int,
+        top_k: tuple[int, int, int]
+) -> ai_engine.Searcher:
 
-    return node.level % 2 == 0
-
-
-def find_node(
-        analysis: Analysis,
-        path: list[tuple[int, int]]
-) -> int | None:
-    """Index of the node reached from the root by the moves of `path`, or
-    None if the search never played this line."""
-
-    index = 0
-    for cell in path:
-        for child in analysis.tree[index].children:
-            if analysis.tree[child].cell == tuple(cell):
-                index = child
-                break
-        else:
-            return None
-
-    return index
+    return ai_engine.Searcher(weights, radius, top_k=ai_engine.TopK(*top_k))
 
 
-def best_child(
-        analysis: Analysis,
-        index: int
-) -> int | None:
-    """The child the side to move prefers (first one on a tie)."""
+def bound_flags(
+        scores: list[float]
+) -> list[bool]:
+    """For the scores of the root moves in the order they were tried: True when
+    the score is exact. The search tries each move with alpha = the best score
+    so far: a move that does not beat it only proves "value <= score"."""
 
-    node = analysis.tree[index]
-    if not node.children:
-        return None
-    pick = max if is_maximizing(node) else min
+    flags = []
+    best = -INFINITY
+    for score in scores:
+        flags.append(score > best)
+        best = max(best, score)
 
-    return pick(node.children, key=lambda child: analysis.tree[child].score)
-
-
-def principal_line(
-        analysis: Analysis,
-        index: int
-) -> list[tuple[int, int]]:
-    """The line of play from a node: its own move, then at each node the
-    preferred child, down to the leaves of the recorded tree."""
-
-    line = []
-    while True:
-        node = analysis.tree[index]
-        if node.cell is not None:
-            line.append(node.cell)
-        child = best_child(analysis, index)
-        if child is None:
-            return line
-        index = child
-
-
-def _best_move_exact(
-        board: Board,
-        weights: HeuristicWeights,
-        depth: int,
-        counted_minimax
-) -> tuple[int, int] | None:
-    """Same loop as best_move, but every root move is searched with the full
-    window (no alpha cut at the root): every score is exact."""
-
-    if depth < 1:
-        raise ValueError("depth must be at least 1")
-
-    ai_player = board.current_player
-    best = None
-    best_score = -INFINITY
-    for cell in list(minimax_module._moves_to_try(board)):
-        board.play(cell)
-        try:
-            score = counted_minimax(board, weights, depth - 1, ai_player)
-        finally:
-            board.undo()
-        if score > best_score:
-            best_score = score
-            best = (cell.row, cell.column)
-
-    return best
+    return flags
 
 
 def analyse(
         board: Board,
-        weights: HeuristicWeights,
+        weights: ai_engine.HeuristicWeights,
         depth: int,
-        radius: int = CANDIDATE_RADIUS,
-        exact_root: bool = False
+        radius: int,
+        top_k: tuple[int, int, int],
+        exact_scores: bool = False
 ) -> Analysis:
-    """Analyse the position for the current player. The board is left
-    exactly as it was. exact_root=False runs the real best_move (the scores
-    of the root moves that are not the best are then only bounds)."""
+    """Analyse the position for the player to move. The board is left exactly
+    as it was. exact_scores=True searches every root move again with the full
+    window (the scores are then exact values; each search is a call to the
+    Searcher on the position after the move, one level less)."""
 
-    root_length = len(board.history)
-    levels = {0: 1}
-    root_candidates = []
-    stats = {"evaluations": 0, "truncated": False}
-    tree = [Node(None, 0, -INFINITY, INFINITY)]
-    stack = [0]     # indices of the nodes being searched, the root first
+    if depth < 1:
+        raise ValueError("depth must be at least 1")
 
-    original_minimax = minimax_module.minimax
-    original_evaluate = minimax_module.evaluate
-    original_candidates = minimax_module.candidate_cells
+    core = board._core
+    ai_player = board.current_player
 
-    def counted_candidates(b):
-        cells = original_candidate_cells(b, radius)
-        if len(b.history) == root_length and not root_candidates:
-            root_candidates.extend((c.row, c.column) for c in cells)
-        return cells
-
-    def counted_evaluate(b, w, player):
-        stats["evaluations"] += 1
-        tree[stack[-1]].own_leaves += 1
-        return original_evaluate(b, w, player)
-
-    def counted_minimax(b, w, remaining, ai_player,
-                        alpha=-INFINITY, beta=INFINITY):
-        level = len(b.history) - root_length
-        levels[level] = levels.get(level, 0) + 1
-        if len(tree) >= MAX_RECORDED_NODES:
-            stats["truncated"] = True
-            return original_minimax(b, w, remaining, ai_player, alpha, beta)
-
-        row, col, _ = b.history[-1]
-        index = len(tree)
-        node = Node((row, col), level, alpha, beta)
-        tree.append(node)
-        tree[stack[-1]].children.append(index)
-        stack.append(index)
-        started = time.perf_counter()
-        try:
-            score = original_minimax(b, w, remaining, ai_player, alpha, beta)
-        finally:
-            stack.pop()
-        node.score = score
-        node.seconds = time.perf_counter() - started
-        node.nodes = 1 + sum(tree[child].nodes for child in node.children)
-        node.leaves = node.own_leaves + sum(
-            tree[child].leaves for child in node.children)
-
-        return score
-
-    minimax_module.minimax = counted_minimax
-    minimax_module.evaluate = counted_evaluate
-    minimax_module.candidate_cells = counted_candidates
-    try:
-        start = time.perf_counter()
-        if exact_root:
-            # minimax_module.best_move converts the weights itself; here the
-            # search is started by hand, so the C++ weights are needed.
-            best = _best_move_exact(
-                board, convert_weights(weights), depth, counted_minimax
-            )
+    candidates = list(ai_engine.candidate_cells(core, radius))
+    ordered = ai_engine.order_moves(core, candidates, weights)
+    legal = []
+    illegal = []
+    order = {}
+    for cell in ordered:
+        if board.is_legal(Cell(*cell)):
+            legal.append(cell)
+            order[cell] = (len(legal), ai_engine.score_move(
+                core, cell[0], cell[1], weights))
         else:
-            cell = minimax_module.best_move(board, weights, depth)
-            best = None if cell is None else (cell.row, cell.column)
-        seconds = time.perf_counter() - start
-    finally:
-        minimax_module.minimax = original_minimax
-        minimax_module.evaluate = original_evaluate
-        minimax_module.candidate_cells = original_candidates
+            illegal.append(cell)
+
+    searcher = make_searcher(weights, radius, top_k)
+    started = time.perf_counter()
+    best_cell = board.best_move(searcher, depth)
+    seconds = time.perf_counter() - started
+    root_scores = searcher.root_scores()
+    nodes, evaluations = searcher.stats()
+
+    scores = [score for _, _, score in root_scores]
+    exact = bound_flags(scores)
+    exact_seconds = 0.0
+    if exact_scores:
+        started = time.perf_counter()
+        scores = []
+        for row, column, _ in root_scores:
+            board.play(Cell(row, column))
+            try:
+                scores.append(searcher.score(core, depth - 1, ai_player))
+            finally:
+                board.undo()
+        exact_seconds = time.perf_counter() - started
+        exact = [True] * len(scores)
 
     moves = []
-    for child in tree[0].children:
-        node = tree[child]
-        moves.append(RootMove(
-            node.cell,
-            node.score,
-            bound_kind(node) == "exact",
-            node.nodes,
-            node.leaves,
-            node.seconds
-        ))
+    for (row, column, _), score, is_exact in zip(root_scores, scores, exact):
+        rank, order_score = order.get((row, column), (0, 0))
+        moves.append(RootMove((row, column), score, is_exact, rank, order_score))
+
+    sent = {move.cell for move in moves}
+    not_sent = [
+        RootMove(cell, 0.0, False, rank, order_score)
+        for cell, (rank, order_score) in order.items()
+        if cell not in sent
+    ]
+    # The moves the search was given are the first ones of the order.
+    follows_the_order = [move.order_rank for move in moves] == sorted(
+        move.order_rank for move in moves
+    )
 
     return Analysis(
         depth,
         radius,
-        exact_root,
-        root_candidates,
+        top_k,
+        root_limit(top_k),
+        exact_scores,
+        [tuple(cell) for cell in candidates],
+        [tuple(cell) for cell in illegal],
         moves,
-        best,
-        levels,
-        stats["evaluations"],
+        not_sent,
+        None if best_cell is None else (best_cell.row, best_cell.column),
+        nodes,
+        evaluations,
         seconds,
-        tree,
-        stats["truncated"]
+        exact_seconds,
+        follows_the_order,
+        order
     )
+
+
+def expected_line(
+        board: Board,
+        weights: ai_engine.HeuristicWeights,
+        depth: int,
+        radius: int,
+        top_k: tuple[int, int, int],
+        first_move: tuple[int, int]
+) -> list[tuple[int, int]]:
+    """The line of play after `first_move`: at each step the Searcher is asked
+    for the best reply, with one level less. The board is left as it was. It
+    is a new question each time, so the line can differ from the one the
+    original search had in mind."""
+
+    searcher = make_searcher(weights, radius, top_k)
+    line = [tuple(first_move)]
+    played = 0
+    try:
+        board.play(Cell(*first_move))
+        played += 1
+        for remaining in range(depth - 1, 0, -1):
+            if board.winner() is not None or board.is_full():
+                break
+            reply = board.best_move(searcher, remaining)
+            if reply is None:
+                break
+            line.append((reply.row, reply.column))
+            board.play(reply)
+            played += 1
+    finally:
+        for _ in range(played):
+            board.undo()
+
+    return line

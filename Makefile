@@ -59,6 +59,10 @@ build: configure
 run: build
 	PYTHONPATH=$(BUILD_DIR) $(PYTHON) -m src.gomoku
 
+# Debug tool: make debug [LOG=logs/game_X.log]  (no LOG: an empty board)
+debug: build
+	PYTHONPATH=$(BUILD_DIR) $(PYTHON) -m src.debug.gomoku_debug $(if $(LOG),"$(LOG)")
+
 tests: build
 	PYTHONPATH=.:$(BUILD_DIR) $(PYTHON) -m pytest -v -s
 
@@ -99,6 +103,7 @@ help:
 	@echo "  configure - Configure the CMake project"
 	@echo "  build     - Compile the C++ module"
 	@echo "  run       - Launch the game"
+	@echo "  debug     - Launch the debug tool (make debug LOG=logs/game_X.log)"
 	@echo "  tests     - Run tests"
 	@echo "  train     - Launch the genetic algorithm"
 	@echo "  evaluate  - Evaluate trained weights"
@@ -106,4 +111,4 @@ help:
 	@echo "  fclean    - Remove build files, caches and venv"
 	@echo "  re        - Rebuild everything"
 
-.PHONY: all venv install activate configure build run tests train evaluate clean fclean re help
+.PHONY: all venv install activate configure build run debug tests train evaluate clean fclean re help

@@ -1,7 +1,10 @@
+import os
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import ai_engine
 from src.game.Board import Board
+from src.game.Cell import Cell
+from src.game.opponent_profile import OpponentProfile
 from src.helpers.computation import (
     compute_forbidden,
     compute_result
@@ -12,10 +15,15 @@ from src.helpers.game_log import (
     save_game_log
 )
 from src.helpers.initialisation import iniatilze_game
+from src.helpers.openings import STANDARD, Opening, pick_opening
 from src.helpers.ui import LEVELS
 
 # The suggestion always uses the strongest level, whatever the level of the AI.
 HINT_DEPTH = LEVELS[-1][1]
+
+# With GOMOKU_SHOW_PROFILE set, the profile of the opponent is printed in the
+# terminal (the note of each move of the human, the weights at each AI turn).
+SHOW_PROFILE = bool(os.environ.get("GOMOKU_SHOW_PROFILE"))
 
 
 @dataclass
@@ -33,22 +41,32 @@ class GameState:
     hint: tuple[int, int] | None = None
     hint_time: float | None = None
     hint_requested: bool = False
+    # Profile of the human (captures he takes) : None in hotseat. profile_log
+    # keeps the profile before each AI move, for the game log (like ai_times).
+    profile: OpponentProfile | None = None
+    profile_log: list[dict] = field(default_factory=list)
+    # Start rule (Standard, Pro, Swap, Swap2) and the opening drawn for it: its
+    # moves are the first moves of the game (None: the board started empty).
+    opening_rule: str = STANDARD
+    opening: Opening | None = None
 
     @classmethod
     def new(
             cls,
             ai_player: int | None,
-            config: ai_engine.Config | None = None
+            config: ai_engine.Config | None = None,
+            opening_rule: str = STANDARD
     ) -> "GameState":
         """New game. `config`: the settings (depth, radius of the candidate
-        cells, top-K, heuristic weights); by default the ones of gomoku.conf."""
+        cells, top-K, heuristic weights); by default the ones of gomoku.conf.
+        `opening_rule`: the start rule; with Pro, Swap or Swap2 the game starts
+        after an opening drawn from openings/ (it is White's turn)."""
 
         if config is None:
             config = load_config()
         board, result, forbidden = iniatilze_game()
-        # The search lives in C++ (same algorithm as src/ai/minimax.py). One
-        # searcher for the whole game: it keeps nothing between two searches.
-        # Also in hotseat: it gives the move suggestions.
+        # One searcher for the whole game: it keeps nothing between two
+        # searches. Also in hotseat: it gives the move suggestions.
         searcher = ai_engine.Searcher(
             config.weights,
             config.candidate_radius,
@@ -59,7 +77,12 @@ class GameState:
             )
         )
 
-        return cls(
+        # The profile only exists against the AI.
+        profile = (
+            OpponentProfile(config.weights) if ai_player is not None else None
+        )
+
+        state = cls(
             board,
             result,
             forbidden,
@@ -67,8 +90,47 @@ class GameState:
             new_log_path(),
             ai_player,
             config.depth,
-            searcher
+            searcher,
+            profile=profile,
+            opening_rule=opening_rule
         )
+        state._start_opening()
+
+        return state
+
+    @property
+    def opening_length(self) -> int:
+        """Moves of the opening at the start of the game (0 for Standard)."""
+
+        return 0 if self.opening is None else len(self.opening.moves)
+
+    def _start_opening(
+            self
+    ) -> None:
+        """Play the opening of the chosen rule on an empty board. Nothing for
+        Standard, and no failure when the rule has no usable file or when an
+        opening cannot be played: the game then starts on an empty board."""
+
+        self.opening = None
+        opening = pick_opening(self.opening_rule)
+        if opening is None:
+            return
+        board = Board()
+        try:
+            for row, column in opening.moves:
+                board.play(Cell(row, column))
+        except ValueError:
+            return
+        self.board = board
+        self.opening = opening
+        self.refresh()
+
+    def can_undo(
+            self
+    ) -> bool:
+        """There is a move to take back: the moves of the opening are not."""
+
+        return len(self.board.history) > self.opening_length
 
     def is_ai_turn(
             self
@@ -82,6 +144,19 @@ class GameState:
             and self.board.current_player == self.ai_player
         )
 
+    def play_human(
+            self,
+            cell: Cell
+    ) -> None:
+        """Joue le coup de l'humain. Le profil le note AVANT : apres le coup,
+        les pierres capturees ont disparu."""
+
+        if self.profile is not None and self.board.is_legal(cell):
+            self.profile.record(self.board, cell, self.board.current_player)
+            if SHOW_PROFILE:
+                print(self.profile.describe_last_note(cell), flush=True)
+        self.board.play(cell)
+
     def undo_for_human(
             self
     ) -> None:
@@ -92,11 +167,13 @@ class GameState:
         moyenne et le journal ne comptent que les coups encore sur le
         plateau."""
 
+        if not self.can_undo():
+            return
         self._undo_one()
         if (
             self.ai_player is not None
             and self.board.current_player == self.ai_player
-            and self.board.history
+            and self.can_undo()
         ):
             self._undo_one()
 
@@ -105,15 +182,23 @@ class GameState:
     ) -> None:
         """Annule un coup. Apres l'annulation la main revient a la couleur qui
         avait joue ce coup : si c'est celle de l'IA, c'etait un coup de l'IA
-        et son temps part avec lui."""
+        et son temps part avec lui. Sinon c'etait un coup de l'humain et la
+        note du profil part avec lui."""
 
         self.board.undo()
-        if (
-            self.ai_player is not None
-            and self.board.current_player == self.ai_player
-            and self.ai_times
+        # The profile logged before an AI move that is no longer on the board.
+        while (
+            self.profile_log
+            and self.profile_log[-1]["move"] > len(self.board.history)
         ):
-            self.ai_times.pop()
+            self.profile_log.pop()
+        if self.ai_player is None:
+            return
+        if self.board.current_player == self.ai_player:
+            if self.ai_times:
+                self.ai_times.pop()
+        elif self.profile is not None:
+            self.profile.forget_last()
 
     def save_log(
             self
@@ -124,7 +209,9 @@ class GameState:
             self.board,
             self.ai_player,
             self.ai_times,
-            self.depth
+            self.depth,
+            self.profile_log,
+            None if self.opening is None else self.opening.label
         )
 
     def restart(
@@ -135,10 +222,16 @@ class GameState:
         self.save_log()
         self.board = Board()
         self.ai_times = []
+        self.profile_log = []
+        if self.profile is not None:
+            self.profile.reset()
+        self.searcher.reset_opponent_weights()
         self.hint = None
         self.hint_time = None
         self.hint_requested = False
         self.log_path = new_log_path()
+        # A new opening of the same rule (none for Standard).
+        self._start_opening()
 
     def refresh(
             self
@@ -169,8 +262,11 @@ class GameState:
             self
     ) -> None:
         """Cherche le meilleur coup du joueur courant (profondeur HINT_DEPTH)
-        et note le temps que ca a pris."""
+        et note le temps que ca a pris. Les poids du profil sont ceux de
+        l'adversaire de l'IA (l'humain) : ici le joueur qui cherche est
+        l'humain, on revient aux poids de base."""
 
+        self.searcher.reset_opponent_weights()
         start = time.perf_counter()
         cell = self.board.best_move(self.searcher, HINT_DEPTH)
         self.hint_time = time.perf_counter() - start
@@ -185,6 +281,15 @@ class GameState:
             raise RuntimeError("no AI plays in this game")
 
         self.hint = None
+        if self.profile is not None:
+            # Before the timer : computing the weights is not search time.
+            self.searcher.set_opponent_weights(self.profile.weights())
+            # "move" : the number of the AI move that is about to be played.
+            self.profile_log.append(
+                {"move": len(self.board.history) + 1, **self.profile.summary()}
+            )
+            if SHOW_PROFILE:
+                print(self.profile.describe(), flush=True)
         start = time.perf_counter()
         cell = self.board.best_move(self.searcher, self.depth)
         self.ai_times.append(time.perf_counter() - start)

@@ -63,7 +63,9 @@ def main(
                     # The level only sets the depth: the other settings of
                     # gomoku.conf are those of every level.
                     config.depth = settings.depth
-                    state = GameState.new(settings.ai_player, config)
+                    state = GameState.new(
+                        settings.ai_player, config, settings.opening_rule
+                    )
                 clock.tick(FPS)
                 continue
 

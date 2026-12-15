@@ -35,7 +35,7 @@ def handle_click(
         return changed
 
     if layout.undo_panel_button.collidepoint(pos):
-        if state.board.history:
+        if state.can_undo():
             state.undo_for_human()
             changed = True
         return changed
@@ -47,7 +47,7 @@ def handle_click(
             cell = Cell(*cell)
 
             if state.board.is_legal(cell):
-                state.board.play(cell)
+                state.play_human(cell)
 
                 changed = True
 

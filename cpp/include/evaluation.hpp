@@ -34,6 +34,7 @@ void player_evaluation(
 float evaluation(
     const std::vector<std::vector<int>>&,
     const HeuristicWeights&,
+    const HeuristicWeights&,
     const std::array<int, 2>&,
     CellState
 );
