@@ -12,17 +12,25 @@ de `gomoku.conf` (poids, rayon, limite de coups par nœud). Il affiche ce que le
 
 ## Lancer
 
-Depuis le dossier du dépôt (celui qui contient `src/`), module C++ compilé et
-accessible (`PYTHONPATH`), environnement virtuel activé :
+Depuis la racine du dépôt (celle qui contient `src/` et le `Makefile`) :
 
 ```bash
-python3 -m src.debug.gomoku_debug logs/game_2026-12-11_16-43-55.log
+make debug LOG=logs/game_2026-12-11_16-43-55.log
 ```
 
-Sans argument, l'outil démarre sur un plateau vide :
+Sans `LOG`, l'outil démarre sur un plateau vide :
 
 ```bash
-python3 -m src.debug.gomoku_debug
+make debug
+```
+
+`make debug` compile le module C++ si besoin (comme `make run`), puis lance
+l'outil avec le `.venv` du dépôt. Sans `make`, depuis la racine du dépôt, module
+C++ compilé et accessible (`PYTHONPATH`), environnement virtuel activé :
+
+```bash
+PYTHONPATH=cpp/build python3 -m src.debug.gomoku_debug logs/game_2026-12-11_16-43-55.log
+PYTHONPATH=cpp/build python3 -m src.debug.gomoku_debug    # plateau vide
 ```
 
 Les journaux sont écrits par le jeu dans `logs/` (une partie par fichier, avec la
