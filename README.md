@@ -80,17 +80,18 @@ The goal is to build a Gomoku engine that follows the project's rules and an AI 
 ## 🎮 Game Features
 
 The game is played on a 19×19 board and implements the following rules:
-- Five in a row: align five or more stones to win.
-- Captures: capture pairs of opponent stones by flanking them with your own stones.
-- Capture victory: capture ten opponent stones to win.
-- Endgame capture: account for possible captures that could break a winning alignment.
-- Double-three restriction: moves that create two free-three alignments are forbidden.
+- **Five in a row**: align five or more stones to win.
+- **Captures**: capture pairs of opponent stones by flanking them with your own stones.
+- **Capture victory**: capture ten opponent stones to win.
+- **Endgame capture**: account for possible captures that could break a winning alignment.
+- **Double-three restriction**: moves that create two free-three alignments are forbidden.
 
 The graphical interface provides several ways to play:
-- Hot seat: play against another human on the same computer.
-- Play against AI: choose between four difficulty levels.
-- Choose your color: play as Black or White.
-- Starting positions: choose between four different opening configurations.
+- **Hot seat**: play against another human on the same computer.
+- **Play against AI**: choose between four difficulty levels.
+- **Choose your color**: play as Black or White.
+- **Starting positions**: choose between four different opening configurations.
+- **Blitz mode**: play with a time limit for each move.
 
 ---
 
