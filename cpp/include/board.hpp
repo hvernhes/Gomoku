@@ -16,8 +16,8 @@ inline constexpr int BOARD_SIZE = NUMBER_OF_CELLS * NUMBER_OF_CELLS;
 // A move captures at most 2 stones in each of the 8 directions.
 inline constexpr int MAX_CAPTURED_PER_MOVE = 16;
 
-// Same order as DIRECTIONS in board.py: the order of the captured stones
-// (and so of the history) must be the same as in the Python version.
+// The order of the captured stones (and so of the history) follows this
+// order: the captures of a move are listed direction by direction.
 inline constexpr std::array<std::pair<int, int>, 8> DIRECTIONS {{
     {-1, -1}, {-1, 0}, {-1, 1},
     {0, -1},           {0, 1},

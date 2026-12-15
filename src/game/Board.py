@@ -312,54 +312,6 @@ class Board:
 
         return self._core.to_lists()
 
-    # Helpers of the old Python board, used by the move ordering and the tests.
-
-    def _is_free(
-            self,
-            cell: Cell
-    ) -> bool:
-        return self._core.is_free(cell.row, cell.column)
-
-    def _run_length(
-            self,
-            row: int,
-            col: int,
-            d_row: int,
-            d_col: int,
-            player: int
-    ) -> int:
-        return self._core.run_length(row, col, d_row, d_col, player)
-
-    def _find_captured(
-            self,
-            cell: Cell,
-            player: int
-    ) -> list[Cell]:
-        return [
-            Cell(row, col)
-            for row, col in self._core.find_captured(
-                cell.row,
-                cell.column,
-                player
-            )
-        ]
-
-    def _count_free_threes(
-            self,
-            row: int,
-            col: int,
-            player: int
-    ) -> int:
-        return self._core.count_free_threes(row, col, player)
-
-    def _can_stop_five(
-            self,
-            five_row: int,
-            five_col: int,
-            five_player: int
-    ) -> bool:
-        return self._core.can_stop_five(five_row, five_col, five_player)
-
     def __str__(
             self
     ) -> str:
