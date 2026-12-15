@@ -76,9 +76,6 @@ run: build
 debug: build
 	PYTHONPATH=$(BUILD_DIR) $(PYTHON) -m src.debug.gomoku_debug $(if $(LOG),"$(LOG)")
 
-tests: build
-	PYTHONPATH=.:$(BUILD_DIR) $(PYTHON) -m pytest -v -s
-
 train: build
 	PYTHONPATH=$(BUILD_DIR) $(PYTHON) -m src.genetic.train.genetic_algorithm
 
@@ -91,7 +88,7 @@ evaluate: build
 
 clean:
 	rm -rf $(BUILD_DIR)
-	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov
+	rm -rf .mypy_cache .ruff_cache htmlcov
 	rm -f .coverage
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +
 	find . -type f -name '*.py[co]' -exec rm -f {} +
@@ -118,11 +115,10 @@ help:
 	@echo "  build     - Compile the C++ module"
 	@echo "  run       - Launch the game"
 	@echo "  debug     - Launch the debug tool (make debug LOG=logs/game_X.log)"
-	@echo "  tests     - Run tests"
 	@echo "  train     - Launch the genetic algorithm"
 	@echo "  evaluate  - Evaluate trained weights"
 	@echo "  clean     - Remove build files and caches"
 	@echo "  fclean    - Remove build files, caches and venv"
 	@echo "  re        - Rebuild everything"
 
-.PHONY: all venv install activate configure build run debug tests train evaluate clean fclean re help
+.PHONY: all venv install activate configure build run debug train evaluate clean fclean re help

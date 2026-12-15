@@ -37,13 +37,6 @@ PYTHONPATH=cpp/build python3 -m src.gomoku              # menu
 PYTHONPATH=cpp/build python3 -m src.gomoku --hotseat    # deux humains, sans passer par le menu
 ```
 
-Tests (ceux de `tests/` ; `pytest` n'est pas dans `requirements.txt`) :
-
-```bash
-pip install pytest
-make tests
-```
-
 ## Réglages de l'IA : `gomoku.conf`
 
 Le fichier `gomoku.conf` (à la racine du dépôt) règle l'IA sans toucher au
@@ -135,7 +128,6 @@ Then, launch the game:
 - `make debug LOG=logs/game_X.log` — open the debug mode using a game log.
 - `make train` — train the AI using the genetic algorithm to optimize its heuristic weights.
 - `make evaluate` — evaluate and compare trained AI weights against the original AI and a fixed opponent.
-- `make tests` — run the test suite.
 
 Run `make help` to see all available commands.
 
