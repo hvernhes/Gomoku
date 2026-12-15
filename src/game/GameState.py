@@ -15,6 +15,7 @@ from src.helpers.game_log import (
     save_game_log
 )
 from src.helpers.initialisation import iniatilze_game
+from src.helpers.openings import STANDARD, Opening, pick_opening
 from src.helpers.ui import LEVELS
 
 # The suggestion always uses the strongest level, whatever the level of the AI.
@@ -44,22 +45,28 @@ class GameState:
     # keeps the profile before each AI move, for the game log (like ai_times).
     profile: OpponentProfile | None = None
     profile_log: list[dict] = field(default_factory=list)
+    # Start rule (Standard, Pro, Swap, Swap2) and the opening drawn for it: its
+    # moves are the first moves of the game (None: the board started empty).
+    opening_rule: str = STANDARD
+    opening: Opening | None = None
 
     @classmethod
     def new(
             cls,
             ai_player: int | None,
-            config: ai_engine.Config | None = None
+            config: ai_engine.Config | None = None,
+            opening_rule: str = STANDARD
     ) -> "GameState":
         """New game. `config`: the settings (depth, radius of the candidate
-        cells, top-K, heuristic weights); by default the ones of gomoku.conf."""
+        cells, top-K, heuristic weights); by default the ones of gomoku.conf.
+        `opening_rule`: the start rule; with Pro, Swap or Swap2 the game starts
+        after an opening drawn from openings/ (it is White's turn)."""
 
         if config is None:
             config = load_config()
         board, result, forbidden = iniatilze_game()
-        # The search lives in C++ (same algorithm as src/ai/minimax.py). One
-        # searcher for the whole game: it keeps nothing between two searches.
-        # Also in hotseat: it gives the move suggestions.
+        # One searcher for the whole game: it keeps nothing between two
+        # searches. Also in hotseat: it gives the move suggestions.
         searcher = ai_engine.Searcher(
             config.weights,
             config.candidate_radius,
@@ -75,7 +82,7 @@ class GameState:
             OpponentProfile(config.weights) if ai_player is not None else None
         )
 
-        return cls(
+        state = cls(
             board,
             result,
             forbidden,
@@ -84,8 +91,46 @@ class GameState:
             ai_player,
             config.depth,
             searcher,
-            profile=profile
+            profile=profile,
+            opening_rule=opening_rule
         )
+        state._start_opening()
+
+        return state
+
+    @property
+    def opening_length(self) -> int:
+        """Moves of the opening at the start of the game (0 for Standard)."""
+
+        return 0 if self.opening is None else len(self.opening.moves)
+
+    def _start_opening(
+            self
+    ) -> None:
+        """Play the opening of the chosen rule on an empty board. Nothing for
+        Standard, and no failure when the rule has no usable file or when an
+        opening cannot be played: the game then starts on an empty board."""
+
+        self.opening = None
+        opening = pick_opening(self.opening_rule)
+        if opening is None:
+            return
+        board = Board()
+        try:
+            for row, column in opening.moves:
+                board.play(Cell(row, column))
+        except ValueError:
+            return
+        self.board = board
+        self.opening = opening
+        self.refresh()
+
+    def can_undo(
+            self
+    ) -> bool:
+        """There is a move to take back: the moves of the opening are not."""
+
+        return len(self.board.history) > self.opening_length
 
     def is_ai_turn(
             self
@@ -122,11 +167,13 @@ class GameState:
         moyenne et le journal ne comptent que les coups encore sur le
         plateau."""
 
+        if not self.can_undo():
+            return
         self._undo_one()
         if (
             self.ai_player is not None
             and self.board.current_player == self.ai_player
-            and self.board.history
+            and self.can_undo()
         ):
             self._undo_one()
 
@@ -163,7 +210,8 @@ class GameState:
             self.ai_player,
             self.ai_times,
             self.depth,
-            self.profile_log
+            self.profile_log,
+            None if self.opening is None else self.opening.label
         )
 
     def restart(
@@ -182,6 +230,8 @@ class GameState:
         self.hint_time = None
         self.hint_requested = False
         self.log_path = new_log_path()
+        # A new opening of the same rule (none for Standard).
+        self._start_opening()
 
     def refresh(
             self

@@ -41,12 +41,15 @@ def save_game_log(
         ai_player: int | None,
         ai_times: list[float],
         depth: int | None = None,
-        profile_log: list[dict] | None = None
+        profile_log: list[dict] | None = None,
+        opening: str | None = None
 ) -> None:
     """Ecrit la partie telle qu'elle est (le fichier est ecrase) : coups,
     captures, resultat s'il y en a un, plateau final, temps de l'IA et, s'il y
-    en a un, le profil de l'adversaire avant chaque coup de l'IA.
-    Ne fait rien si aucun coup n'a ete joue."""
+    en a un, le profil de l'adversaire avant chaque coup de l'IA. `opening`
+    (ex. "pro (pro_3)") est ecrit dans l'en-tete ; les coups de l'ouverture
+    sont les premiers coups de la liste. Ne fait rien si aucun coup n'a ete
+    joue."""
 
     if not board.history:
         return
@@ -55,7 +58,9 @@ def save_game_log(
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as log_file:
             log_file.write(
-                _format_game(board, ai_player, ai_times, depth, profile_log)
+                _format_game(
+                    board, ai_player, ai_times, depth, profile_log, opening
+                )
             )
     except OSError:
         pass
@@ -66,7 +71,8 @@ def _format_game(
         ai_player: int | None,
         ai_times: list[float],
         depth: int | None,
-        profile_log: list[dict] | None = None
+        profile_log: list[dict] | None = None,
+        opening: str | None = None
 ) -> str:
 
     if ai_player is None:
@@ -75,6 +81,8 @@ def _format_game(
         mode = f"human vs AI, AI plays {PLAYER_NAMES[ai_player]}"
         if depth is not None:
             mode += f", depth {depth}"
+    if opening:
+        mode += f", opening: {opening}"
 
     lines = [
         f"Game log - saved {datetime.now():%Y-%m-%d %H:%M:%S}"

@@ -35,7 +35,7 @@ def handle_click(
         return changed
 
     if layout.undo_panel_button.collidepoint(pos):
-        if state.board.history:
+        if state.can_undo():
             state.undo_for_human()
             changed = True
         return changed
