@@ -12,7 +12,7 @@ from board_constants import (
 from src.game.Board import Board
 from src.game.Cell import Cell
 from src.helpers.computation import intersection_to_pixel
-from src.helpers.ui import get_stone_color
+from src.helpers.ui_helpers import get_stone_color
 from window_constants import (
     BOARD_MARGIN,
     CELL_SIZE,

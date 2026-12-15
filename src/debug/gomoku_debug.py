@@ -42,11 +42,11 @@ from src.helpers.computation import (
     pixel_to_intersection
 )
 from src.helpers.config import load_config
-from src.helpers.ui import (
+from src.helpers.ui_helpers import (
     get_player_name,
     get_stone_color
 )
-from src.ui.board import draw_board
+from src.ui.board_drawing import draw_board
 from window_constants import (
     CELL_SIZE,
     FPS,

@@ -6,7 +6,7 @@ from src.helpers.computation import (
     compute_winning_cells,
     pixel_to_intersection
 )
-from src.ui.board import (
+from src.ui.board_drawing import (
     draw_board,
     draw_ghost
 )

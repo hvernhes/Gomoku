@@ -113,7 +113,7 @@ def initialize_display(
     return screen, fonts, ghosts, clock, ui_layout
 
 
-def iniatilze_game(
+def initialize_game(
 ) -> tuple[Board, None | str | int, list[tuple[int, int]]]:
 
     board = Board()

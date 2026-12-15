@@ -6,7 +6,7 @@ from board_constants import (
     WHITE
 )
 from src.game.Board import Board
-from src.helpers.ui import (
+from src.helpers.ui_helpers import (
     get_level_name,
     get_player_name,
     get_stone_color

@@ -15,9 +15,9 @@ from src.helpers.game_log import (
     new_log_path,
     save_game_log
 )
-from src.helpers.initialisation import iniatilze_game
+from src.helpers.initialisation import initialize_game
 from src.helpers.openings import STANDARD, Opening, pick_opening
-from src.helpers.ui import BLITZ_SECONDS, LEVELS
+from src.helpers.ui_helpers import BLITZ_SECONDS, LEVELS
 
 # The suggestion always uses the strongest level, whatever the level of the AI.
 HINT_DEPTH = LEVELS[-1][1]
@@ -83,7 +83,7 @@ class GameState:
 
         if config is None:
             config = load_config()
-        board, result, forbidden = iniatilze_game()
+        board, result, forbidden = initialize_game()
         # One searcher for the whole game: it keeps nothing between two
         # searches. Also in hotseat: it gives the move suggestions.
         searcher = ai_engine.Searcher(
