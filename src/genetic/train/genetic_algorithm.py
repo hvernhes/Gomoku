@@ -10,6 +10,8 @@
 #    Tu modifies aleatoirement quelques poids pour introduire de nouvelles possibilites.
 import copy
 import json
+import time
+from datetime import datetime
 from dataclasses import asdict
 from pathlib import Path
 from src.ai.weights import (
@@ -151,7 +153,9 @@ def main(
 
     grids = get_starting_grids()
 
+    training_start = time.perf_counter()
     for generation in range(1, EPOCHS + 1):
+        generation_start = time.perf_counter()
         opponents = generate_opponents(
             reference,
             opponent_archive
@@ -176,6 +180,13 @@ def main(
             best_fitness,
             average_fitness,
             best_historical_fitness,
+        )
+
+        now = time.perf_counter()
+        print(
+            f"   time: {now - generation_start:.0f}s | "
+            f"total: {now - training_start:.0f}s | "
+            f"at {datetime.now():%H:%M:%S}"
         )
 
         ranked = sorted(

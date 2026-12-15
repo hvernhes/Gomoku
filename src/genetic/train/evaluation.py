@@ -24,11 +24,11 @@ def play_game(
     searchers = {
         ai_engine.CellState.BLACK: ai_engine.Searcher(
             convert_weights(player1),
-            top_k=ai_engine.TopK(start=10, step=1, floor=4)
+            top_k=ai_engine.TopK(start=8, step=1, floor=4)
         ),
         ai_engine.CellState.WHITE: ai_engine.Searcher(
             convert_weights(player2),
-            top_k=ai_engine.TopK(start=10, step=1, floor=4)
+            top_k=ai_engine.TopK(start=8, step=1, floor=4)
         ),
     }
     while not board.is_full():
